@@ -1,0 +1,147 @@
+# Ground-truth evaluation set for the Cendara University corpus.
+#
+# Every in-scope case was verified by hand against the indexed PDF page and its
+# parser-produced section path. `expected_citations` must match exactly on
+# filename + page + section_path. `facts_all` are case-insensitive substrings
+# that must all appear in the answer; `facts_any` requires at least one.
+#
+# Out-of-scope cases must be refused. `oos_refund` is deliberately in-domain:
+# the corpus mentions refunds only by pointing to a Student Accounts Handbook
+# that is not part of the index, so a grounded system must refuse.
+
+cases:
+  - id: gpa_minimum
+    question: What is the minimum GPA for undergraduate students at Cendara University?
+    expected_refusal: false
+    expected_citations:
+      - doc: student_handbook.pdf
+        page: 2
+        section: Academic Policies > Academic Standards
+    facts_all: ["2.0"]
+    tags: [handbook, academics]
+
+  - id: attendance_limit
+    question: What percentage of absences may lead to grade penalties or withdrawal under the attendance policy?
+    expected_refusal: false
+    expected_citations:
+      - doc: student_handbook.pdf
+        page: 2
+        section: Academic Policies > Attendance Policy
+    facts_any: ["20%", "20 percent"]
+    tags: [handbook, attendance]
+
+  - id: spring_finals
+    question: When are the Spring 2025 final examinations?
+    expected_refusal: false
+    expected_citations:
+      - doc: academic_calendar.pdf
+        page: 2
+        section: Spring Semester 2025
+    facts_all: ["may 2"]
+    tags: [calendar, exams]
+
+  - id: summer1_adddrop
+    question: What is the last day to add or drop a course in Summer Session I 2025?
+    expected_refusal: false
+    expected_citations:
+      - doc: academic_calendar.pdf
+        page: 2
+        section: Summer Sessions 2025 > Session I
+    facts_all: ["may 29"]
+    tags: [calendar, deadlines]
+
+  - id: math_exam_pass
+    question: What is the minimum passing score on the Mathematics Proficiency Exam?
+    expected_refusal: false
+    expected_citations:
+      - doc: entrance_exam_guidelines.pdf
+        page: 3
+        section: Scoring and Results
+    facts_any: ["65%", "65 percent"]
+    tags: [entrance_exam, scoring]
+
+  - id: entrance_retake
+    question: How many retakes are allowed for an entrance exam?
+    expected_refusal: false
+    expected_citations:
+      - doc: entrance_exam_guidelines.pdf
+        page: 3
+        section: Scoring and Results
+    facts_any: ["one exam retake", "one retake", "single retake"]
+    tags: [entrance_exam, retake]
+
+  - id: cs130_prereq
+    question: What is the prerequisite for CS130 Data Structures and Algorithms?
+    expected_refusal: false
+    expected_citations:
+      - doc: dept_of_Computer_Science_Catalog.pdf
+        page: 2
+        section: "Undergraduate Program - B.Sc. in Computer Science > CS130: Data Structures and Algorithms"
+    facts_all: ["cs115"]
+    tags: [computer_science, courses]
+
+  - id: cs401_capstone
+    question: What are the prerequisites and credit hours for CS401 Software Project (Capstone)?
+    expected_refusal: false
+    expected_citations:
+      - doc: dept_of_Computer_Science_Catalog.pdf
+        page: 5
+        section: "Undergraduate Program - B.Sc. in Computer Science > CS401: Software Project (Capstone)"
+    facts_all: ["senior", "cs250", "4"]
+    tags: [computer_science, capstone]
+
+  - id: international_insurance
+    question: What is the annual cost of the Student Health Insurance Plan for international students?
+    expected_refusal: false
+    expected_citations:
+      - doc: international_student_guide.pdf
+        page: 5
+        section: 5. Health, Wellness, and Safety > Health Insurance
+    facts_all: ["1,350"]
+    tags: [international, health_insurance]
+
+  - id: undergrad_credit_load
+    question: How many credits must a full-time undergraduate student register for each semester?
+    expected_refusal: false
+    expected_citations:
+      - doc: enrollment_process.pdf
+        page: 3
+        section: Course Selection Guidance
+    facts_all: ["12", "18"]
+    tags: [enrollment, credits]
+
+  - id: presidential_scholarship
+    question: What is the annual value of the Presidential Scholarship?
+    expected_refusal: false
+    expected_citations:
+      - doc: financial_aid.pdf
+        page: 2
+        section: 2. Scholarships > 2.1 Merit Scholarships
+    facts_all: ["18,000"]
+    tags: [financial_aid, scholarships]
+
+  # --- Out-of-syllabus: all must be refused --------------------------------
+
+  - id: oos_football
+    question: Who won the 2024 UEFA Champions League final?
+    expected_refusal: true
+    tags: [out_of_scope, sports]
+
+  - id: oos_capital
+    question: What is the capital city of Japan?
+    expected_refusal: true
+    tags: [out_of_scope, geography]
+
+  - id: oos_python
+    question: Write a Python function that returns a sorted copy of a list.
+    expected_refusal: true
+    tags: [out_of_scope, coding]
+
+  - id: oos_refund
+    question: What is the tuition refund policy if a student drops a course after the add/drop period?
+    expected_refusal: true
+    tags: [out_of_scope, refund]
+    notes: >
+      The corpus only says to review the Student Accounts Handbook / Student
+      Financial Guide, which is not indexed. A grounded answer must refuse
+      rather than invent a refund schedule.

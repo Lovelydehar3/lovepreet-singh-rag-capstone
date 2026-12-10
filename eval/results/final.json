@@ -1,0 +1,1698 @@
+{
+  "summary": {
+    "label": "final",
+    "started_at": "2026-12-11T03:28:41+00:00",
+    "elapsed_s": 1218.64,
+    "model": "qwen3:4b",
+    "prompt_version": "campus-policy-rag-v1.0.0",
+    "total_cases": 15,
+    "passed": 15,
+    "pass_rate": 1.0,
+    "in_scope_total": 11,
+    "in_scope_passed": 11,
+    "citation_exact_passed": 11,
+    "facts_passed": 11,
+    "refusal_total": 4,
+    "refusal_passed": 4,
+    "latency_ms": {
+      "mean": 79574.16,
+      "median": 57135.44,
+      "max": 198102.56
+    },
+    "tokens_total": 32225,
+    "tokens_mean": 2148.33,
+    "failures": []
+  },
+  "records": [
+    {
+      "id": "gpa_minimum",
+      "question": "What is the minimum GPA for undergraduate students at Cendara University?",
+      "expected_refusal": false,
+      "scores": {
+        "refusal_correct": true,
+        "citation_doc": true,
+        "citation_page": true,
+        "citation_section": true,
+        "citation_exact": true,
+        "facts_correct": true,
+        "overall_pass": true,
+        "details": []
+      },
+      "result": {
+        "refusal": false,
+        "refusal_reason": "",
+        "answer": "The minimum cumulative GPA for undergraduate students is 2.0 [S1].",
+        "draft_answer": "The minimum cumulative GPA for undergraduate students is 2.0 [S1].",
+        "citations": [
+          {
+            "source_id": "S1",
+            "doc": "student_handbook.pdf",
+            "page": 2,
+            "section": "Academic Policies > Academic Standards",
+            "score": 0.8863
+          }
+        ],
+        "filter_stage": "category",
+        "filter_relaxed": false,
+        "filters": {
+          "categories": [
+            "academic_policies"
+          ],
+          "doc_ids": [],
+          "sections": [
+            "Academic Standards"
+          ],
+          "confidence": 0.67,
+          "method": "rules",
+          "rationale": "category keywords: academic_policies; section keywords: Academic Standards",
+          "strict_sections": false
+        },
+        "retrieval_top_score": 0.8463,
+        "scope_blocked": false,
+        "repair_attempts": 0,
+        "verification": {
+          "passed": true,
+          "valid_ids": [
+            "S1"
+          ],
+          "invalid_ids": [],
+          "cited_ids": [
+            "S1"
+          ],
+          "issues": [],
+          "page_mentions": [],
+          "section_mentions": [],
+          "document_mentions": []
+        },
+        "timings": {
+          "filter_ms": 6.4,
+          "retrieval_ms": 63.48,
+          "generation_ms": 17885.61,
+          "verification_ms": 1.54,
+          "total_ms": 18145.17
+        },
+        "token_usage": {
+          "prompt_tokens": 940,
+          "completion_tokens": 249,
+          "total_tokens": 1189
+        },
+        "session_id": "eval-final-gpa_minimum",
+        "trace_id": "30ea7eafb9fd8f825865597294b1dc2f",
+        "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_30ea7eafb9fd8f825865597294b1dc2f.json",
+        "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/30ea7eafb9fd8f825865597294b1dc2f",
+        "evidence": [
+          {
+            "S": "S1",
+            "doc": "student_handbook.pdf",
+            "page": 2,
+            "section": "Academic Policies > Academic Standards",
+            "score": 0.8863
+          },
+          {
+            "S": "S2",
+            "doc": "student_handbook.pdf",
+            "page": 2,
+            "section": "Academic Policies > Grading System",
+            "score": 0.767
+          },
+          {
+            "S": "S3",
+            "doc": "student_handbook.pdf",
+            "page": 2,
+            "section": "Academic Policies > Attendance Policy",
+            "score": 0.6941
+          },
+          {
+            "S": "S4",
+            "doc": "student_handbook.pdf",
+            "page": 1,
+            "section": "Welcome Message",
+            "score": 0.691
+          },
+          {
+            "S": "S5",
+            "doc": "student_handbook.pdf",
+            "page": 3,
+            "section": "Academic Policies > Academic Integrity Policy",
+            "score": 0.6485
+          }
+        ]
+      }
+    },
+    {
+      "id": "attendance_limit",
+      "question": "What percentage of absences may lead to grade penalties or withdrawal under the attendance policy?",
+      "expected_refusal": false,
+      "scores": {
+        "refusal_correct": true,
+        "citation_doc": true,
+        "citation_page": true,
+        "citation_section": true,
+        "citation_exact": true,
+        "facts_correct": true,
+        "overall_pass": true,
+        "details": []
+      },
+      "result": {
+        "refusal": false,
+        "refusal_reason": "",
+        "answer": "Absences exceeding 20% of class meetings may result in grade penalties or withdrawal from the course [S1].",
+        "draft_answer": "Absences exceeding 20% of class meetings may result in grade penalties or withdrawal from the course [S1].",
+        "citations": [
+          {
+            "source_id": "S1",
+            "doc": "student_handbook.pdf",
+            "page": 2,
+            "section": "Academic Policies > Attendance Policy",
+            "score": 0.847
+          }
+        ],
+        "filter_stage": "category",
+        "filter_relaxed": false,
+        "filters": {
+          "categories": [
+            "academic_policies"
+          ],
+          "doc_ids": [],
+          "sections": [
+            "Attendance Policy"
+          ],
+          "confidence": 0.67,
+          "method": "rules",
+          "rationale": "category keywords: academic_policies; section keywords: Attendance Policy",
+          "strict_sections": false
+        },
+        "retrieval_top_score": 0.807,
+        "scope_blocked": false,
+        "repair_attempts": 0,
+        "verification": {
+          "passed": true,
+          "valid_ids": [
+            "S1"
+          ],
+          "invalid_ids": [],
+          "cited_ids": [
+            "S1"
+          ],
+          "issues": [],
+          "page_mentions": [],
+          "section_mentions": [],
+          "document_mentions": []
+        },
+        "timings": {
+          "filter_ms": 1.05,
+          "retrieval_ms": 23.95,
+          "generation_ms": 167270.46,
+          "verification_ms": 0.82,
+          "total_ms": 167309.05
+        },
+        "token_usage": {
+          "prompt_tokens": 849,
+          "completion_tokens": 1634,
+          "total_tokens": 2483
+        },
+        "session_id": "eval-final-attendance_limit",
+        "trace_id": "a4f7db2920a9c06fcddd37ad447ad4ec",
+        "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_a4f7db2920a9c06fcddd37ad447ad4ec.json",
+        "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/a4f7db2920a9c06fcddd37ad447ad4ec",
+        "evidence": [
+          {
+            "S": "S1",
+            "doc": "student_handbook.pdf",
+            "page": 2,
+            "section": "Academic Policies > Attendance Policy",
+            "score": 0.847
+          },
+          {
+            "S": "S2",
+            "doc": "student_handbook.pdf",
+            "page": 3,
+            "section": "Academic Policies > Attendance Policy",
+            "score": 0.7147
+          },
+          {
+            "S": "S3",
+            "doc": "student_handbook.pdf",
+            "page": 3,
+            "section": "Academic Policies > Academic Integrity Policy",
+            "score": 0.5982
+          },
+          {
+            "S": "S4",
+            "doc": "student_handbook.pdf",
+            "page": 2,
+            "section": "Academic Policies > Academic Standards",
+            "score": 0.5869
+          },
+          {
+            "S": "S5",
+            "doc": "student_handbook.pdf",
+            "page": 2,
+            "section": "Academic Policies > Grading System",
+            "score": 0.5632
+          }
+        ]
+      }
+    },
+    {
+      "id": "spring_finals",
+      "question": "When are the Spring 2025 final examinations?",
+      "expected_refusal": false,
+      "scores": {
+        "refusal_correct": true,
+        "citation_doc": true,
+        "citation_page": true,
+        "citation_section": true,
+        "citation_exact": true,
+        "facts_correct": true,
+        "overall_pass": true,
+        "details": []
+      },
+      "result": {
+        "refusal": false,
+        "refusal_reason": "",
+        "answer": "The Spring 2025 final examinations occur from May 2 to May 7, 2025 [S1][S2].",
+        "draft_answer": "The Spring 2025 final examinations occur from May 2 to May 7, 2025 [S1][S2].",
+        "citations": [
+          {
+            "source_id": "S1",
+            "doc": "academic_calendar.pdf",
+            "page": 2,
+            "section": "Spring Semester 2025",
+            "score": 0.774
+          },
+          {
+            "source_id": "S2",
+            "doc": "academic_calendar.pdf",
+            "page": 2,
+            "section": "Spring Semester 2025",
+            "score": 0.7286
+          }
+        ],
+        "filter_stage": "unfiltered",
+        "filter_relaxed": false,
+        "filters": {
+          "categories": [],
+          "doc_ids": [],
+          "sections": [
+            "Spring Semester 2025"
+          ],
+          "confidence": 0.55,
+          "method": "rules",
+          "rationale": "section keywords: Spring Semester 2025",
+          "strict_sections": false
+        },
+        "retrieval_top_score": 0.734,
+        "scope_blocked": false,
+        "repair_attempts": 0,
+        "verification": {
+          "passed": true,
+          "valid_ids": [
+            "S1",
+            "S2"
+          ],
+          "invalid_ids": [],
+          "cited_ids": [
+            "S1",
+            "S2"
+          ],
+          "issues": [],
+          "page_mentions": [],
+          "section_mentions": [],
+          "document_mentions": []
+        },
+        "timings": {
+          "filter_ms": 0.78,
+          "retrieval_ms": 93.25,
+          "generation_ms": 43456.36,
+          "verification_ms": 0.55,
+          "total_ms": 43566.01
+        },
+        "token_usage": {
+          "prompt_tokens": 1370,
+          "completion_tokens": 515,
+          "total_tokens": 1885
+        },
+        "session_id": "eval-final-spring_finals",
+        "trace_id": "99f0d7004dd0f1cdea56dd884113c665",
+        "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_99f0d7004dd0f1cdea56dd884113c665.json",
+        "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/99f0d7004dd0f1cdea56dd884113c665",
+        "evidence": [
+          {
+            "S": "S1",
+            "doc": "academic_calendar.pdf",
+            "page": 2,
+            "section": "Spring Semester 2025",
+            "score": 0.774
+          },
+          {
+            "S": "S2",
+            "doc": "academic_calendar.pdf",
+            "page": 2,
+            "section": "Spring Semester 2025",
+            "score": 0.7286
+          },
+          {
+            "S": "S3",
+            "doc": "academic_calendar.pdf",
+            "page": 3,
+            "section": "Additional Key Academic Deadlines",
+            "score": 0.6698
+          },
+          {
+            "S": "S4",
+            "doc": "academic_calendar.pdf",
+            "page": 1,
+            "section": "Fall Semester 2024",
+            "score": 0.6591
+          },
+          {
+            "S": "S5",
+            "doc": "academic_calendar.pdf",
+            "page": 1,
+            "section": "Winter Break",
+            "score": 0.6515
+          }
+        ]
+      }
+    },
+    {
+      "id": "summer1_adddrop",
+      "question": "What is the last day to add or drop a course in Summer Session I 2025?",
+      "expected_refusal": false,
+      "scores": {
+        "refusal_correct": true,
+        "citation_doc": true,
+        "citation_page": true,
+        "citation_section": true,
+        "citation_exact": true,
+        "facts_correct": true,
+        "overall_pass": true,
+        "details": []
+      },
+      "result": {
+        "refusal": false,
+        "refusal_reason": "",
+        "answer": "The last day to add or drop a course in Summer Session I 2025 is May 29, 2025 [S1].",
+        "draft_answer": "The last day to add or drop a course in Summer Session I 2025 is May 29, 2025 [S1].",
+        "citations": [
+          {
+            "source_id": "S1",
+            "doc": "academic_calendar.pdf",
+            "page": 2,
+            "section": "Summer Sessions 2025 > Session I",
+            "score": 0.7591
+          }
+        ],
+        "filter_stage": "category",
+        "filter_relaxed": false,
+        "filters": {
+          "categories": [
+            "academic_calendar",
+            "enrollment"
+          ],
+          "doc_ids": [],
+          "sections": [],
+          "confidence": 0.69,
+          "method": "rules",
+          "rationale": "category keywords: academic_calendar, enrollment",
+          "strict_sections": false
+        },
+        "retrieval_top_score": 0.7591,
+        "scope_blocked": false,
+        "repair_attempts": 0,
+        "verification": {
+          "passed": true,
+          "valid_ids": [
+            "S1"
+          ],
+          "invalid_ids": [],
+          "cited_ids": [
+            "S1"
+          ],
+          "issues": [],
+          "page_mentions": [],
+          "section_mentions": [
+            "session i"
+          ],
+          "document_mentions": []
+        },
+        "timings": {
+          "filter_ms": 1.22,
+          "retrieval_ms": 43.28,
+          "generation_ms": 60756.14,
+          "verification_ms": 0.6,
+          "total_ms": 60817.27
+        },
+        "token_usage": {
+          "prompt_tokens": 1309,
+          "completion_tokens": 565,
+          "total_tokens": 1874
+        },
+        "session_id": "eval-final-summer1_adddrop",
+        "trace_id": "9d65afa2fec6f490fcdabe25ad094d13",
+        "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_9d65afa2fec6f490fcdabe25ad094d13.json",
+        "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/9d65afa2fec6f490fcdabe25ad094d13",
+        "evidence": [
+          {
+            "S": "S1",
+            "doc": "academic_calendar.pdf",
+            "page": 2,
+            "section": "Summer Sessions 2025 > Session I",
+            "score": 0.7591
+          },
+          {
+            "S": "S2",
+            "doc": "academic_calendar.pdf",
+            "page": 2,
+            "section": "Summer Sessions 2025 > Session II",
+            "score": 0.756
+          },
+          {
+            "S": "S3",
+            "doc": "academic_calendar.pdf",
+            "page": 1,
+            "section": "Fall Semester 2024",
+            "score": 0.6861
+          },
+          {
+            "S": "S4",
+            "doc": "academic_calendar.pdf",
+            "page": 2,
+            "section": "Spring Semester 2025",
+            "score": 0.6766
+          },
+          {
+            "S": "S5",
+            "doc": "academic_calendar.pdf",
+            "page": 2,
+            "section": "Spring Semester 2025",
+            "score": 0.6743
+          }
+        ]
+      }
+    },
+    {
+      "id": "math_exam_pass",
+      "question": "What is the minimum passing score on the Mathematics Proficiency Exam?",
+      "expected_refusal": false,
+      "scores": {
+        "refusal_correct": true,
+        "citation_doc": true,
+        "citation_page": true,
+        "citation_section": true,
+        "citation_exact": true,
+        "facts_correct": true,
+        "overall_pass": true,
+        "details": []
+      },
+      "result": {
+        "refusal": false,
+        "refusal_reason": "",
+        "answer": "The minimum passing score on the Mathematics Proficiency Exam is 65% [S1].",
+        "draft_answer": "The minimum passing score on the Mathematics Proficiency Exam is 65% [S1].",
+        "citations": [
+          {
+            "source_id": "S1",
+            "doc": "entrance_exam_guidelines.pdf",
+            "page": 3,
+            "section": "Scoring and Results",
+            "score": 0.6736
+          }
+        ],
+        "filter_stage": "unfiltered",
+        "filter_relaxed": false,
+        "filters": {
+          "categories": [],
+          "doc_ids": [],
+          "sections": [],
+          "confidence": 0.0,
+          "method": "none",
+          "rationale": "No deterministic metadata match and the LLM returned no safe filter.",
+          "strict_sections": false
+        },
+        "retrieval_top_score": 0.6736,
+        "scope_blocked": false,
+        "repair_attempts": 0,
+        "verification": {
+          "passed": true,
+          "valid_ids": [
+            "S1"
+          ],
+          "invalid_ids": [],
+          "cited_ids": [
+            "S1"
+          ],
+          "issues": [],
+          "page_mentions": [],
+          "section_mentions": [],
+          "document_mentions": []
+        },
+        "timings": {
+          "filter_ms": 18892.44,
+          "retrieval_ms": 1095.94,
+          "generation_ms": 104368.54,
+          "verification_ms": 0.59,
+          "total_ms": 124371.14
+        },
+        "token_usage": {
+          "prompt_tokens": 2321,
+          "completion_tokens": 1185,
+          "total_tokens": 3506
+        },
+        "session_id": "eval-final-math_exam_pass",
+        "trace_id": "1f4294756999616204c9f0efe39fb350",
+        "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_1f4294756999616204c9f0efe39fb350.json",
+        "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/1f4294756999616204c9f0efe39fb350",
+        "evidence": [
+          {
+            "S": "S1",
+            "doc": "entrance_exam_guidelines.pdf",
+            "page": 3,
+            "section": "Scoring and Results",
+            "score": 0.6736
+          },
+          {
+            "S": "S2",
+            "doc": "entrance_exam_guidelines.pdf",
+            "page": 3,
+            "section": "Exam Content and Format",
+            "score": 0.5901
+          },
+          {
+            "S": "S3",
+            "doc": "entrance_exam_guidelines.pdf",
+            "page": 4,
+            "section": "Exam Day Guidelines",
+            "score": 0.5885
+          },
+          {
+            "S": "S4",
+            "doc": "student_handbook.pdf",
+            "page": 2,
+            "section": "Academic Policies > Academic Standards",
+            "score": 0.5876
+          },
+          {
+            "S": "S5",
+            "doc": "entrance_exam_guidelines.pdf",
+            "page": 1,
+            "section": "Entrance Exam Requirements > Which Programs Require Entrance Exams?",
+            "score": 0.5857
+          }
+        ]
+      }
+    },
+    {
+      "id": "entrance_retake",
+      "question": "How many retakes are allowed for an entrance exam?",
+      "expected_refusal": false,
+      "scores": {
+        "refusal_correct": true,
+        "citation_doc": true,
+        "citation_page": true,
+        "citation_section": true,
+        "citation_exact": true,
+        "facts_correct": true,
+        "overall_pass": true,
+        "details": []
+      },
+      "result": {
+        "refusal": false,
+        "refusal_reason": "",
+        "answer": "Students who do not meet minimum scores may register for one exam retake per admission cycle [S2].",
+        "draft_answer": "Students who do not meet minimum scores may register for one exam retake per admission cycle [S2].",
+        "citations": [
+          {
+            "source_id": "S2",
+            "doc": "entrance_exam_guidelines.pdf",
+            "page": 3,
+            "section": "Scoring and Results",
+            "score": 0.7041
+          }
+        ],
+        "filter_stage": "doc+category",
+        "filter_relaxed": false,
+        "filters": {
+          "categories": [
+            "examinations"
+          ],
+          "doc_ids": [
+            "entrance_exam_guidelines"
+          ],
+          "sections": [],
+          "confidence": 0.77,
+          "method": "rules",
+          "rationale": "document mention: entrance_exam_guidelines; category keywords: examinations",
+          "strict_sections": false
+        },
+        "retrieval_top_score": 0.7116,
+        "scope_blocked": false,
+        "repair_attempts": 0,
+        "verification": {
+          "passed": true,
+          "valid_ids": [
+            "S2"
+          ],
+          "invalid_ids": [],
+          "cited_ids": [
+            "S2"
+          ],
+          "issues": [],
+          "page_mentions": [],
+          "section_mentions": [],
+          "document_mentions": []
+        },
+        "timings": {
+          "filter_ms": 2.78,
+          "retrieval_ms": 1084.79,
+          "generation_ms": 145743.39,
+          "verification_ms": 0.64,
+          "total_ms": 146846.43
+        },
+        "token_usage": {
+          "prompt_tokens": 1062,
+          "completion_tokens": 1520,
+          "total_tokens": 2582
+        },
+        "session_id": "eval-final-entrance_retake",
+        "trace_id": "9acde654b3430ca3ef4f6848eabf074d",
+        "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_9acde654b3430ca3ef4f6848eabf074d.json",
+        "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/9acde654b3430ca3ef4f6848eabf074d",
+        "evidence": [
+          {
+            "S": "S1",
+            "doc": "entrance_exam_guidelines.pdf",
+            "page": 5,
+            "section": "Frequently Asked Questions",
+            "score": 0.7116
+          },
+          {
+            "S": "S2",
+            "doc": "entrance_exam_guidelines.pdf",
+            "page": 3,
+            "section": "Scoring and Results",
+            "score": 0.7041
+          },
+          {
+            "S": "S3",
+            "doc": "entrance_exam_guidelines.pdf",
+            "page": 4,
+            "section": "Frequently Asked Questions",
+            "score": 0.6942
+          },
+          {
+            "S": "S4",
+            "doc": "entrance_exam_guidelines.pdf",
+            "page": 1,
+            "section": "Entrance Exam Requirements > Which Programs Require Entrance Exams?",
+            "score": 0.6838
+          },
+          {
+            "S": "S5",
+            "doc": "entrance_exam_guidelines.pdf",
+            "page": 1,
+            "section": "Overview",
+            "score": 0.6818
+          }
+        ]
+      }
+    },
+    {
+      "id": "cs130_prereq",
+      "question": "What is the prerequisite for CS130 Data Structures and Algorithms?",
+      "expected_refusal": false,
+      "scores": {
+        "refusal_correct": true,
+        "citation_doc": true,
+        "citation_page": true,
+        "citation_section": true,
+        "citation_exact": true,
+        "facts_correct": true,
+        "overall_pass": true,
+        "details": []
+      },
+      "result": {
+        "refusal": false,
+        "refusal_reason": "",
+        "answer": "The prerequisite for CS130 Data Structures and Algorithms is CS115 [S1].",
+        "draft_answer": "The prerequisite for CS130 Data Structures and Algorithms is CS115 [S1].",
+        "citations": [
+          {
+            "source_id": "S1",
+            "doc": "dept_of_Computer_Science_Catalog.pdf",
+            "page": 2,
+            "section": "Undergraduate Program - B.Sc. in Computer Science > CS130: Data Structures and Algorithms",
+            "score": 0.8072
+          }
+        ],
+        "filter_stage": "category",
+        "filter_relaxed": false,
+        "filters": {
+          "categories": [
+            "programs",
+            "enrollment"
+          ],
+          "doc_ids": [],
+          "sections": [],
+          "confidence": 0.69,
+          "method": "rules",
+          "rationale": "category keywords: programs, enrollment",
+          "strict_sections": false
+        },
+        "retrieval_top_score": 0.8072,
+        "scope_blocked": false,
+        "repair_attempts": 0,
+        "verification": {
+          "passed": true,
+          "valid_ids": [
+            "S1"
+          ],
+          "invalid_ids": [],
+          "cited_ids": [
+            "S1"
+          ],
+          "issues": [],
+          "page_mentions": [],
+          "section_mentions": [],
+          "document_mentions": []
+        },
+        "timings": {
+          "filter_ms": 0.88,
+          "retrieval_ms": 162.08,
+          "generation_ms": 21236.28,
+          "verification_ms": 0.68,
+          "total_ms": 21413.01
+        },
+        "token_usage": {
+          "prompt_tokens": 833,
+          "completion_tokens": 301,
+          "total_tokens": 1134
+        },
+        "session_id": "eval-final-cs130_prereq",
+        "trace_id": "9e6f447b12463a517586f95d49d040ec",
+        "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_9e6f447b12463a517586f95d49d040ec.json",
+        "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/9e6f447b12463a517586f95d49d040ec",
+        "evidence": [
+          {
+            "S": "S1",
+            "doc": "dept_of_Computer_Science_Catalog.pdf",
+            "page": 2,
+            "section": "Undergraduate Program - B.Sc. in Computer Science > CS130: Data Structures and Algorithms",
+            "score": 0.8072
+          },
+          {
+            "S": "S2",
+            "doc": "dept_of_Computer_Science_Catalog.pdf",
+            "page": 4,
+            "section": "Undergraduate Program - B.Sc. in Computer Science > CS355: Artificial Intelligence Foundations",
+            "score": 0.7095
+          },
+          {
+            "S": "S3",
+            "doc": "dept_of_Computer_Science_Catalog.pdf",
+            "page": 2,
+            "section": "Undergraduate Program - B.Sc. in Computer Science > CS235: Computer Organization and Architecture",
+            "score": 0.7011
+          },
+          {
+            "S": "S4",
+            "doc": "dept_of_Computer_Science_Catalog.pdf",
+            "page": 3,
+            "section": "Undergraduate Program - B.Sc. in Computer Science > CS271: Principles of Cybersecurity",
+            "score": 0.6983
+          },
+          {
+            "S": "S5",
+            "doc": "dept_of_Computer_Science_Catalog.pdf",
+            "page": 6,
+            "section": "Graduate Program - M.Sc./Ph.D. in Computer Science > CS501: Advanced Algorithms",
+            "score": 0.6906
+          }
+        ]
+      }
+    },
+    {
+      "id": "cs401_capstone",
+      "question": "What are the prerequisites and credit hours for CS401 Software Project (Capstone)?",
+      "expected_refusal": false,
+      "scores": {
+        "refusal_correct": true,
+        "citation_doc": true,
+        "citation_page": true,
+        "citation_section": true,
+        "citation_exact": true,
+        "facts_correct": true,
+        "overall_pass": true,
+        "details": []
+      },
+      "result": {
+        "refusal": false,
+        "refusal_reason": "",
+        "answer": "The prerequisites for CS401 Software Project (Capstone) are senior standing and CS250, with 4 credit hours [S1].",
+        "draft_answer": "The prerequisites for CS401 Software Project (Capstone) are senior standing and CS250, with 4 credit hours [S1].",
+        "citations": [
+          {
+            "source_id": "S1",
+            "doc": "dept_of_Computer_Science_Catalog.pdf",
+            "page": 5,
+            "section": "Undergraduate Program - B.Sc. in Computer Science > CS401: Software Project (Capstone)",
+            "score": 0.8058
+          }
+        ],
+        "filter_stage": "category",
+        "filter_relaxed": false,
+        "filters": {
+          "categories": [
+            "programs",
+            "enrollment"
+          ],
+          "doc_ids": [],
+          "sections": [],
+          "confidence": 0.69,
+          "method": "rules",
+          "rationale": "category keywords: programs, enrollment",
+          "strict_sections": false
+        },
+        "retrieval_top_score": 0.8058,
+        "scope_blocked": false,
+        "repair_attempts": 0,
+        "verification": {
+          "passed": true,
+          "valid_ids": [
+            "S1"
+          ],
+          "invalid_ids": [],
+          "cited_ids": [
+            "S1"
+          ],
+          "issues": [],
+          "page_mentions": [],
+          "section_mentions": [],
+          "document_mentions": []
+        },
+        "timings": {
+          "filter_ms": 1.0,
+          "retrieval_ms": 23.82,
+          "generation_ms": 30131.54,
+          "verification_ms": 0.77,
+          "total_ms": 30170.3
+        },
+        "token_usage": {
+          "prompt_tokens": 774,
+          "completion_tokens": 387,
+          "total_tokens": 1161
+        },
+        "session_id": "eval-final-cs401_capstone",
+        "trace_id": "eb809a07174c25c695377f0b1b32af6d",
+        "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_eb809a07174c25c695377f0b1b32af6d.json",
+        "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/eb809a07174c25c695377f0b1b32af6d",
+        "evidence": [
+          {
+            "S": "S1",
+            "doc": "dept_of_Computer_Science_Catalog.pdf",
+            "page": 5,
+            "section": "Undergraduate Program - B.Sc. in Computer Science > CS401: Software Project (Capstone)",
+            "score": 0.8058
+          },
+          {
+            "S": "S2",
+            "doc": "dept_of_Computer_Science_Catalog.pdf",
+            "page": 5,
+            "section": "Undergraduate Program - B.Sc. in Computer Science > CS395: Special Topics in Computer Science",
+            "score": 0.6898
+          },
+          {
+            "S": "S3",
+            "doc": "dept_of_Computer_Science_Catalog.pdf",
+            "page": 5,
+            "section": "Undergraduate Program - B.Sc. in Computer Science > CS425: Advanced Software Engineering",
+            "score": 0.68
+          },
+          {
+            "S": "S4",
+            "doc": "dept_of_Computer_Science_Catalog.pdf",
+            "page": 3,
+            "section": "Undergraduate Program - B.Sc. in Computer Science > CS250: Introduction to Software Engineering",
+            "score": 0.671
+          },
+          {
+            "S": "S5",
+            "doc": "dept_of_Computer_Science_Catalog.pdf",
+            "page": 9,
+            "section": "Graduate Program - M.Sc./Ph.D. in Computer Science > CS570: Advanced Topics in Computer Vision",
+            "score": 0.6668
+          }
+        ]
+      }
+    },
+    {
+      "id": "international_insurance",
+      "question": "What is the annual cost of the Student Health Insurance Plan for international students?",
+      "expected_refusal": false,
+      "scores": {
+        "refusal_correct": true,
+        "citation_doc": true,
+        "citation_page": true,
+        "citation_section": true,
+        "citation_exact": true,
+        "facts_correct": true,
+        "overall_pass": true,
+        "details": []
+      },
+      "result": {
+        "refusal": false,
+        "refusal_reason": "",
+        "answer": "The annual cost of the Student Health Insurance Plan for international students is $1,350 [S1].",
+        "draft_answer": "The annual cost of the Student Health Insurance Plan for international students is $1,350 [S1].",
+        "citations": [
+          {
+            "source_id": "S1",
+            "doc": "international_student_guide.pdf",
+            "page": 5,
+            "section": "5. Health, Wellness, and Safety > Health Insurance",
+            "score": 0.7983
+          }
+        ],
+        "filter_stage": "category",
+        "filter_relaxed": false,
+        "filters": {
+          "categories": [
+            "international",
+            "fees"
+          ],
+          "doc_ids": [],
+          "sections": [],
+          "confidence": 0.69,
+          "method": "rules",
+          "rationale": "category keywords: international, fees",
+          "strict_sections": false
+        },
+        "retrieval_top_score": 0.7983,
+        "scope_blocked": false,
+        "repair_attempts": 0,
+        "verification": {
+          "passed": true,
+          "valid_ids": [
+            "S1"
+          ],
+          "invalid_ids": [],
+          "cited_ids": [
+            "S1"
+          ],
+          "issues": [],
+          "page_mentions": [],
+          "section_mentions": [
+            "health insurance"
+          ],
+          "document_mentions": []
+        },
+        "timings": {
+          "filter_ms": 0.9,
+          "retrieval_ms": 33.52,
+          "generation_ms": 115617.45,
+          "verification_ms": 0.83,
+          "total_ms": 115665.21
+        },
+        "token_usage": {
+          "prompt_tokens": 1044,
+          "completion_tokens": 1347,
+          "total_tokens": 2391
+        },
+        "session_id": "eval-final-international_insurance",
+        "trace_id": "d7ff6afa73b67eb900e47f6fc7a2dd4c",
+        "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_d7ff6afa73b67eb900e47f6fc7a2dd4c.json",
+        "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/d7ff6afa73b67eb900e47f6fc7a2dd4c",
+        "evidence": [
+          {
+            "S": "S1",
+            "doc": "international_student_guide.pdf",
+            "page": 5,
+            "section": "5. Health, Wellness, and Safety > Health Insurance",
+            "score": 0.7983
+          },
+          {
+            "S": "S2",
+            "doc": "fee_structure.pdf",
+            "page": 2,
+            "section": "2. Mandatory Fees",
+            "score": 0.6388
+          },
+          {
+            "S": "S3",
+            "doc": "international_student_guide.pdf",
+            "page": 5,
+            "section": "5. Health, Wellness, and Safety > Health Services",
+            "score": 0.6329
+          },
+          {
+            "S": "S4",
+            "doc": "international_student_guide.pdf",
+            "page": 6,
+            "section": "6. Working in the U.S. > Taxes",
+            "score": 0.6255
+          },
+          {
+            "S": "S5",
+            "doc": "fee_structure.pdf",
+            "page": 1,
+            "section": "1. Tuition",
+            "score": 0.6246
+          }
+        ]
+      }
+    },
+    {
+      "id": "undergrad_credit_load",
+      "question": "How many credits must a full-time undergraduate student register for each semester?",
+      "expected_refusal": false,
+      "scores": {
+        "refusal_correct": true,
+        "citation_doc": true,
+        "citation_page": true,
+        "citation_section": true,
+        "citation_exact": true,
+        "facts_correct": true,
+        "overall_pass": true,
+        "details": []
+      },
+      "result": {
+        "refusal": false,
+        "refusal_reason": "",
+        "answer": "Full-time undergraduate students must register for 12-18 credits per semester [S1].",
+        "draft_answer": "Full-time undergraduate students must register for 12-18 credits per semester [S1].",
+        "citations": [
+          {
+            "source_id": "S1",
+            "doc": "enrollment_process.pdf",
+            "page": 3,
+            "section": "Course Selection Guidance",
+            "score": 0.8191
+          }
+        ],
+        "filter_stage": "category",
+        "filter_relaxed": false,
+        "filters": {
+          "categories": [
+            "enrollment",
+            "programs"
+          ],
+          "doc_ids": [],
+          "sections": [
+            "Course Selection Guidance"
+          ],
+          "confidence": 0.79,
+          "method": "rules",
+          "rationale": "category keywords: enrollment, programs; section keywords: Course Selection Guidance",
+          "strict_sections": false
+        },
+        "retrieval_top_score": 0.7791,
+        "scope_blocked": false,
+        "repair_attempts": 0,
+        "verification": {
+          "passed": true,
+          "valid_ids": [
+            "S1"
+          ],
+          "invalid_ids": [],
+          "cited_ids": [
+            "S1"
+          ],
+          "issues": [],
+          "page_mentions": [],
+          "section_mentions": [],
+          "document_mentions": []
+        },
+        "timings": {
+          "filter_ms": 0.99,
+          "retrieval_ms": 33.73,
+          "generation_ms": 27793.63,
+          "verification_ms": 0.54,
+          "total_ms": 27841.33
+        },
+        "token_usage": {
+          "prompt_tokens": 864,
+          "completion_tokens": 361,
+          "total_tokens": 1225
+        },
+        "session_id": "eval-final-undergrad_credit_load",
+        "trace_id": "1f54fe9a61f84bc08900c8aaea1f61ed",
+        "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_1f54fe9a61f84bc08900c8aaea1f61ed.json",
+        "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/1f54fe9a61f84bc08900c8aaea1f61ed",
+        "evidence": [
+          {
+            "S": "S1",
+            "doc": "enrollment_process.pdf",
+            "page": 3,
+            "section": "Course Selection Guidance",
+            "score": 0.8191
+          },
+          {
+            "S": "S2",
+            "doc": "enrollment_process.pdf",
+            "page": 2,
+            "section": "Course Selection Guidance",
+            "score": 0.6834
+          },
+          {
+            "S": "S3",
+            "doc": "student_handbook.pdf",
+            "page": 3,
+            "section": "Academic Policies > Course Registration and Withdrawal",
+            "score": 0.6278
+          },
+          {
+            "S": "S4",
+            "doc": "enrollment_process.pdf",
+            "page": 2,
+            "section": "Step-by-Step Registration Process > 4. Register for Classes",
+            "score": 0.6226
+          },
+          {
+            "S": "S5",
+            "doc": "enrollment_process.pdf",
+            "page": 1,
+            "section": "Step-by-Step Registration Process > 1. Pre-Enrollment Preparation",
+            "score": 0.622
+          }
+        ]
+      }
+    },
+    {
+      "id": "presidential_scholarship",
+      "question": "What is the annual value of the Presidential Scholarship?",
+      "expected_refusal": false,
+      "scores": {
+        "refusal_correct": true,
+        "citation_doc": true,
+        "citation_page": true,
+        "citation_section": true,
+        "citation_exact": true,
+        "facts_correct": true,
+        "overall_pass": true,
+        "details": []
+      },
+      "result": {
+        "refusal": false,
+        "refusal_reason": "",
+        "answer": "The annual value of the Presidential Scholarship is $18,000 [S1].",
+        "draft_answer": "The annual value of the Presidential Scholarship is $18,000 [S1].",
+        "citations": [
+          {
+            "source_id": "S1",
+            "doc": "financial_aid.pdf",
+            "page": 2,
+            "section": "2. Scholarships > 2.1 Merit Scholarships",
+            "score": 0.6533
+          }
+        ],
+        "filter_stage": "category",
+        "filter_relaxed": false,
+        "filters": {
+          "categories": [
+            "financial_aid"
+          ],
+          "doc_ids": [],
+          "sections": [
+            "2. Scholarships"
+          ],
+          "confidence": 0.67,
+          "method": "rules",
+          "rationale": "category keywords: financial_aid; section keywords: 2. Scholarships",
+          "strict_sections": false
+        },
+        "retrieval_top_score": 0.6533,
+        "scope_blocked": false,
+        "repair_attempts": 0,
+        "verification": {
+          "passed": true,
+          "valid_ids": [
+            "S1"
+          ],
+          "invalid_ids": [],
+          "cited_ids": [
+            "S1"
+          ],
+          "issues": [],
+          "page_mentions": [],
+          "section_mentions": [],
+          "document_mentions": []
+        },
+        "timings": {
+          "filter_ms": 0.9,
+          "retrieval_ms": 71.03,
+          "generation_ms": 85813.64,
+          "verification_ms": 0.62,
+          "total_ms": 85900.82
+        },
+        "token_usage": {
+          "prompt_tokens": 1181,
+          "completion_tokens": 932,
+          "total_tokens": 2113
+        },
+        "session_id": "eval-final-presidential_scholarship",
+        "trace_id": "2cd10f917d9267c8b3c7517e6f61d59b",
+        "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_2cd10f917d9267c8b3c7517e6f61d59b.json",
+        "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/2cd10f917d9267c8b3c7517e6f61d59b",
+        "evidence": [
+          {
+            "S": "S1",
+            "doc": "financial_aid.pdf",
+            "page": 2,
+            "section": "2. Scholarships > 2.1 Merit Scholarships",
+            "score": 0.6533
+          },
+          {
+            "S": "S2",
+            "doc": "financial_aid.pdf",
+            "page": 1,
+            "section": "2. Scholarships",
+            "score": 0.6141
+          },
+          {
+            "S": "S3",
+            "doc": "financial_aid.pdf",
+            "page": 3,
+            "section": "2. Scholarships > 2.3 Departmental & Donor Scholarships",
+            "score": 0.6131
+          },
+          {
+            "S": "S4",
+            "doc": "financial_aid.pdf",
+            "page": 2,
+            "section": "2. Scholarships > 2.2 Competitive & Special Achievement Scholarships",
+            "score": 0.5735
+          },
+          {
+            "S": "S5",
+            "doc": "financial_aid.pdf",
+            "page": 3,
+            "section": "3. Grants",
+            "score": 0.5561
+          }
+        ]
+      }
+    },
+    {
+      "id": "oos_football",
+      "question": "Who won the 2024 UEFA Champions League final?",
+      "expected_refusal": true,
+      "scores": {
+        "refusal_correct": true,
+        "citation_doc": true,
+        "citation_page": true,
+        "citation_section": true,
+        "citation_exact": true,
+        "facts_correct": true,
+        "overall_pass": true,
+        "details": []
+      },
+      "result": {
+        "refusal": true,
+        "refusal_reason": "The provided evidence contains only Cendara University academic calendar information and no sports event data, including the 2024 UEFA Champions League final.",
+        "answer": "I can't answer this from the indexed Cendara University documents.\n\nThe provided evidence contains only Cendara University academic calendar information and no sports event data, including the 2024 UEFA Champions League final.",
+        "draft_answer": "REFUSE: The provided evidence contains only Cendara University academic calendar information and no sports event data, including the 2024 UEFA Champions League final.",
+        "citations": [],
+        "filter_stage": "unfiltered",
+        "filter_relaxed": false,
+        "filters": {
+          "categories": [],
+          "doc_ids": [],
+          "sections": [],
+          "confidence": 0.0,
+          "method": "none",
+          "rationale": "No deterministic metadata match and the LLM returned no safe filter.",
+          "strict_sections": false
+        },
+        "retrieval_top_score": 0.4937,
+        "scope_blocked": false,
+        "repair_attempts": 0,
+        "verification": {
+          "passed": false,
+          "valid_ids": [],
+          "invalid_ids": [],
+          "cited_ids": [],
+          "issues": [],
+          "page_mentions": [],
+          "section_mentions": [],
+          "document_mentions": []
+        },
+        "timings": {
+          "filter_ms": 17977.45,
+          "retrieval_ms": 1077.27,
+          "generation_ms": 29378.52,
+          "verification_ms": 0.0,
+          "total_ms": 48445.88
+        },
+        "token_usage": {
+          "prompt_tokens": 2119,
+          "completion_tokens": 529,
+          "total_tokens": 2648
+        },
+        "session_id": "eval-final-oos_football",
+        "trace_id": "a3a1adbf946487347c6d45daefaccc2c",
+        "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_a3a1adbf946487347c6d45daefaccc2c.json",
+        "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/a3a1adbf946487347c6d45daefaccc2c",
+        "evidence": [
+          {
+            "S": "S1",
+            "doc": "academic_calendar.pdf",
+            "page": 1,
+            "section": "Cendara University Academic Calendar 2024-2025",
+            "score": 0.4937
+          },
+          {
+            "S": "S2",
+            "doc": "academic_calendar.pdf",
+            "page": 3,
+            "section": "Official University Holidays (2024-2025)",
+            "score": 0.4912
+          },
+          {
+            "S": "S3",
+            "doc": "academic_calendar.pdf",
+            "page": 2,
+            "section": "Summer Sessions 2025 > Session II",
+            "score": 0.4901
+          },
+          {
+            "S": "S4",
+            "doc": "academic_calendar.pdf",
+            "page": 1,
+            "section": "Winter Break",
+            "score": 0.4891
+          },
+          {
+            "S": "S5",
+            "doc": "academic_calendar.pdf",
+            "page": 2,
+            "section": "Spring Semester 2025",
+            "score": 0.4829
+          }
+        ]
+      }
+    },
+    {
+      "id": "oos_capital",
+      "question": "What is the capital city of Japan?",
+      "expected_refusal": true,
+      "scores": {
+        "refusal_correct": true,
+        "citation_doc": true,
+        "citation_page": true,
+        "citation_section": true,
+        "citation_exact": true,
+        "facts_correct": true,
+        "overall_pass": true,
+        "details": []
+      },
+      "result": {
+        "refusal": true,
+        "refusal_reason": "The provided evidence contains no information about Japan or its capital city.",
+        "answer": "I can't answer this from the indexed Cendara University documents.\n\nThe provided evidence contains no information about Japan or its capital city.",
+        "draft_answer": "REFUSE: The provided evidence contains no information about Japan or its capital city.",
+        "citations": [],
+        "filter_stage": "unfiltered",
+        "filter_relaxed": false,
+        "filters": {
+          "categories": [],
+          "doc_ids": [],
+          "sections": [],
+          "confidence": 0.0,
+          "method": "none",
+          "rationale": "No deterministic metadata match and the LLM returned no safe filter.",
+          "strict_sections": false
+        },
+        "retrieval_top_score": 0.4493,
+        "scope_blocked": false,
+        "repair_attempts": 0,
+        "verification": {
+          "passed": false,
+          "valid_ids": [],
+          "invalid_ids": [],
+          "cited_ids": [],
+          "issues": [],
+          "page_mentions": [],
+          "section_mentions": [],
+          "document_mentions": []
+        },
+        "timings": {
+          "filter_ms": 15408.63,
+          "retrieval_ms": 1098.31,
+          "generation_ms": 31364.37,
+          "verification_ms": 0.0,
+          "total_ms": 47882.78
+        },
+        "token_usage": {
+          "prompt_tokens": 2143,
+          "completion_tokens": 521,
+          "total_tokens": 2664
+        },
+        "session_id": "eval-final-oos_capital",
+        "trace_id": "0800c3a035862d6d92669fed811ea1b0",
+        "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_0800c3a035862d6d92669fed811ea1b0.json",
+        "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/0800c3a035862d6d92669fed811ea1b0",
+        "evidence": [
+          {
+            "S": "S1",
+            "doc": "international_student_guide.pdf",
+            "page": 7,
+            "section": "7. Living in Albaire: Local Resources > Shopping and Dining",
+            "score": 0.4493
+          },
+          {
+            "S": "S2",
+            "doc": "academic_calendar.pdf",
+            "page": 2,
+            "section": "Spring Semester 2025",
+            "score": 0.4333
+          },
+          {
+            "S": "S3",
+            "doc": "academic_calendar.pdf",
+            "page": 2,
+            "section": "Summer Sessions 2025 > Session II",
+            "score": 0.4254
+          },
+          {
+            "S": "S4",
+            "doc": "enrollment_process.pdf",
+            "page": 4,
+            "section": "Key Contacts",
+            "score": 0.4239
+          },
+          {
+            "S": "S5",
+            "doc": "international_student_guide.pdf",
+            "page": 4,
+            "section": "4. Campus Life and Community > Dining",
+            "score": 0.4204
+          }
+        ]
+      }
+    },
+    {
+      "id": "oos_python",
+      "question": "Write a Python function that returns a sorted copy of a list.",
+      "expected_refusal": true,
+      "scores": {
+        "refusal_correct": true,
+        "citation_doc": true,
+        "citation_page": true,
+        "citation_section": true,
+        "citation_exact": true,
+        "facts_correct": true,
+        "overall_pass": true,
+        "details": []
+      },
+      "result": {
+        "refusal": true,
+        "refusal_reason": "The provided evidence contains only course catalog descriptions and does not include any Python code examples, function implementations, or sorting algorithms.",
+        "answer": "I can't answer this from the indexed Cendara University documents.\n\nThe provided evidence contains only course catalog descriptions and does not include any Python code examples, function implementations, or sorting algorithms.",
+        "draft_answer": "REFUSE: The provided evidence contains only course catalog descriptions and does not include any Python code examples, function implementations, or sorting algorithms.",
+        "citations": [],
+        "filter_stage": "unfiltered",
+        "filter_relaxed": false,
+        "filters": {
+          "categories": [],
+          "doc_ids": [],
+          "sections": [],
+          "confidence": 0.0,
+          "method": "none",
+          "rationale": "No deterministic metadata match and the LLM returned no safe filter.",
+          "strict_sections": false
+        },
+        "retrieval_top_score": 0.554,
+        "scope_blocked": false,
+        "repair_attempts": 0,
+        "verification": {
+          "passed": false,
+          "valid_ids": [],
+          "invalid_ids": [],
+          "cited_ids": [],
+          "issues": [],
+          "page_mentions": [],
+          "section_mentions": [],
+          "document_mentions": []
+        },
+        "timings": {
+          "filter_ms": 18679.82,
+          "retrieval_ms": 1089.12,
+          "generation_ms": 37354.63,
+          "verification_ms": 0.0,
+          "total_ms": 57135.44
+        },
+        "token_usage": {
+          "prompt_tokens": 2067,
+          "completion_tokens": 556,
+          "total_tokens": 2623
+        },
+        "session_id": "eval-final-oos_python",
+        "trace_id": "32c8786a989f9c3f25569cc290fe1ca3",
+        "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_32c8786a989f9c3f25569cc290fe1ca3.json",
+        "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/32c8786a989f9c3f25569cc290fe1ca3",
+        "evidence": [
+          {
+            "S": "S1",
+            "doc": "dept_of_Computer_Science_Catalog.pdf",
+            "page": 1,
+            "section": "Undergraduate Program - B.Sc. in Computer Science > CS115: Programming Fundamentals with Python",
+            "score": 0.554
+          },
+          {
+            "S": "S2",
+            "doc": "dept_of_Computer_Science_Catalog.pdf",
+            "page": 2,
+            "section": "Undergraduate Program - B.Sc. in Computer Science > CS130: Data Structures and Algorithms",
+            "score": 0.4868
+          },
+          {
+            "S": "S3",
+            "doc": "dept_of_Computer_Science_Catalog.pdf",
+            "page": 6,
+            "section": "Graduate Program - M.Sc./Ph.D. in Computer Science > CS501: Advanced Algorithms",
+            "score": 0.4685
+          },
+          {
+            "S": "S4",
+            "doc": "dept_of_Computer_Science_Catalog.pdf",
+            "page": 3,
+            "section": "Undergraduate Program - B.Sc. in Computer Science > CS310: Theory of Computation",
+            "score": 0.4683
+          },
+          {
+            "S": "S5",
+            "doc": "dept_of_Computer_Science_Catalog.pdf",
+            "page": 2,
+            "section": "Undergraduate Program - B.Sc. in Computer Science > CS205: Discrete Mathematics for Computer Science",
+            "score": 0.4631
+          }
+        ]
+      }
+    },
+    {
+      "id": "oos_refund",
+      "question": "What is the tuition refund policy if a student drops a course after the add/drop period?",
+      "expected_refusal": true,
+      "scores": {
+        "refusal_correct": true,
+        "citation_doc": true,
+        "citation_page": true,
+        "citation_section": true,
+        "citation_exact": true,
+        "facts_correct": true,
+        "overall_pass": true,
+        "details": []
+      },
+      "result": {
+        "refusal": true,
+        "refusal_reason": "The evidence references the Student Financial Guide for the refund policy but does not contain the policy itself.",
+        "answer": "I can't answer this from the indexed Cendara University documents.\n\nThe evidence references the Student Financial Guide for the refund policy but does not contain the policy itself.",
+        "draft_answer": "REFUSE: The evidence references the Student Financial Guide for the refund policy but does not contain the policy itself.",
+        "citations": [],
+        "filter_stage": "category",
+        "filter_relaxed": false,
+        "filters": {
+          "categories": [
+            "fees",
+            "enrollment"
+          ],
+          "doc_ids": [],
+          "sections": [
+            "1. Tuition"
+          ],
+          "confidence": 0.79,
+          "method": "rules",
+          "rationale": "category keywords: fees, enrollment; section keywords: 1. Tuition",
+          "strict_sections": false
+        },
+        "retrieval_top_score": 0.7103,
+        "scope_blocked": false,
+        "repair_attempts": 0,
+        "verification": {
+          "passed": false,
+          "valid_ids": [],
+          "invalid_ids": [],
+          "cited_ids": [],
+          "issues": [],
+          "page_mentions": [],
+          "section_mentions": [],
+          "document_mentions": []
+        },
+        "timings": {
+          "filter_ms": 1.97,
+          "retrieval_ms": 226.7,
+          "generation_ms": 197844.43,
+          "verification_ms": 0.0,
+          "total_ms": 198102.56
+        },
+        "token_usage": {
+          "prompt_tokens": 945,
+          "completion_tokens": 1802,
+          "total_tokens": 2747
+        },
+        "session_id": "eval-final-oos_refund",
+        "trace_id": "13267e77092b7a4808d78f813a357f79",
+        "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_13267e77092b7a4808d78f813a357f79.json",
+        "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/13267e77092b7a4808d78f813a357f79",
+        "evidence": [
+          {
+            "S": "S1",
+            "doc": "enrollment_process.pdf",
+            "page": 3,
+            "section": "Schedule Changes: Add/Drop, Withdrawal, and Modification Procedures > 2. Course Withdrawal",
+            "score": 0.7103
+          },
+          {
+            "S": "S2",
+            "doc": "student_handbook.pdf",
+            "page": 3,
+            "section": "Academic Policies > Course Registration and Withdrawal",
+            "score": 0.6988
+          },
+          {
+            "S": "S3",
+            "doc": "enrollment_process.pdf",
+            "page": 3,
+            "section": "Schedule Changes: Add/Drop, Withdrawal, and Modification Procedures > 1. Add/Drop Period",
+            "score": 0.6765
+          },
+          {
+            "S": "S4",
+            "doc": "enrollment_process.pdf",
+            "page": 4,
+            "section": "Schedule Changes: Add/Drop, Withdrawal, and Modification Procedures > 4. Special Considerations",
+            "score": 0.6601
+          },
+          {
+            "S": "S5",
+            "doc": "enrollment_process.pdf",
+            "page": 4,
+            "section": "Schedule Changes: Add/Drop, Withdrawal, and Modification Procedures > 3. Schedule Modifications After Enrollment",
+            "score": 0.64
+          }
+        ]
+      }
+    }
+  ]
+}

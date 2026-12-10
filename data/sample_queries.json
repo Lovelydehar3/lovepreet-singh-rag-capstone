@@ -1,0 +1,55 @@
+[
+  {
+    "question": "What is the minimum GPA for undergraduate students at Cendara University?",
+    "expected_refusal": false,
+    "expected_citations": [
+      {
+        "doc": "student_handbook.pdf",
+        "page": 2,
+        "section": "Academic Policies > Academic Standards"
+      }
+    ],
+    "required_facts": ["2.0"]
+  },
+  {
+    "question": "When are the Spring 2025 final examinations?",
+    "expected_refusal": false,
+    "expected_citations": [
+      {
+        "doc": "academic_calendar.pdf",
+        "page": 2,
+        "section": "Spring Semester 2025"
+      }
+    ],
+    "required_facts": ["may 2"]
+  },
+  {
+    "question": "How many credits must a full-time undergraduate student register for each semester?",
+    "expected_refusal": false,
+    "expected_citations": [
+      {
+        "doc": "enrollment_process.pdf",
+        "page": 3,
+        "section": "Course Selection Guidance"
+      }
+    ],
+    "required_facts": ["12", "18"]
+  },
+  {
+    "question": "What is the annual value of the Presidential Scholarship?",
+    "expected_refusal": false,
+    "expected_citations": [
+      {
+        "doc": "financial_aid.pdf",
+        "page": 2,
+        "section": "2. Scholarships > 2.1 Merit Scholarships"
+      }
+    ],
+    "required_facts": ["18,000"]
+  },
+  {
+    "question": "What is the tuition refund policy if a student drops a course after the add/drop period?",
+    "expected_refusal": true,
+    "note": "The refund policy lives in a handbook that is not indexed."
+  }
+]

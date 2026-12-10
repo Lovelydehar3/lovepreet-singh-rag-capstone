@@ -1,0 +1,294 @@
+{
+  "cases": [
+    {
+      "id": "gpa_minimum",
+      "question": "What is the minimum GPA for undergraduate students at Cendara University?",
+      "expected_refusal": false,
+      "expected_citations": [
+        {
+          "doc": "student_handbook.pdf",
+          "page": 2,
+          "section": "Academic Policies > Academic Standards"
+        }
+      ],
+      "facts_all": [
+        "2.0"
+      ],
+      "facts_any": [],
+      "tags": [
+        "handbook",
+        "academics"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "attendance_limit",
+      "question": "What percentage of absences may lead to grade penalties or withdrawal under the attendance policy?",
+      "expected_refusal": false,
+      "expected_citations": [
+        {
+          "doc": "student_handbook.pdf",
+          "page": 2,
+          "section": "Academic Policies > Attendance Policy"
+        }
+      ],
+      "facts_all": [],
+      "facts_any": [
+        "20%",
+        "20 percent"
+      ],
+      "tags": [
+        "handbook",
+        "attendance"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "spring_finals",
+      "question": "When are the Spring 2025 final examinations?",
+      "expected_refusal": false,
+      "expected_citations": [
+        {
+          "doc": "academic_calendar.pdf",
+          "page": 2,
+          "section": "Spring Semester 2025"
+        }
+      ],
+      "facts_all": [
+        "may 2"
+      ],
+      "facts_any": [],
+      "tags": [
+        "calendar",
+        "exams"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "summer1_adddrop",
+      "question": "What is the last day to add or drop a course in Summer Session I 2025?",
+      "expected_refusal": false,
+      "expected_citations": [
+        {
+          "doc": "academic_calendar.pdf",
+          "page": 2,
+          "section": "Summer Sessions 2025 > Session I"
+        }
+      ],
+      "facts_all": [
+        "may 29"
+      ],
+      "facts_any": [],
+      "tags": [
+        "calendar",
+        "deadlines"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "math_exam_pass",
+      "question": "What is the minimum passing score on the Mathematics Proficiency Exam?",
+      "expected_refusal": false,
+      "expected_citations": [
+        {
+          "doc": "entrance_exam_guidelines.pdf",
+          "page": 3,
+          "section": "Scoring and Results"
+        }
+      ],
+      "facts_all": [],
+      "facts_any": [
+        "65%",
+        "65 percent"
+      ],
+      "tags": [
+        "entrance_exam",
+        "scoring"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "entrance_retake",
+      "question": "How many retakes are allowed for an entrance exam?",
+      "expected_refusal": false,
+      "expected_citations": [
+        {
+          "doc": "entrance_exam_guidelines.pdf",
+          "page": 3,
+          "section": "Scoring and Results"
+        }
+      ],
+      "facts_all": [],
+      "facts_any": [
+        "one exam retake",
+        "one retake",
+        "single retake"
+      ],
+      "tags": [
+        "entrance_exam",
+        "retake"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "cs130_prereq",
+      "question": "What is the prerequisite for CS130 Data Structures and Algorithms?",
+      "expected_refusal": false,
+      "expected_citations": [
+        {
+          "doc": "dept_of_Computer_Science_Catalog.pdf",
+          "page": 2,
+          "section": "Undergraduate Program - B.Sc. in Computer Science > CS130: Data Structures and Algorithms"
+        }
+      ],
+      "facts_all": [
+        "cs115"
+      ],
+      "facts_any": [],
+      "tags": [
+        "computer_science",
+        "courses"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "cs401_capstone",
+      "question": "What are the prerequisites and credit hours for CS401 Software Project (Capstone)?",
+      "expected_refusal": false,
+      "expected_citations": [
+        {
+          "doc": "dept_of_Computer_Science_Catalog.pdf",
+          "page": 5,
+          "section": "Undergraduate Program - B.Sc. in Computer Science > CS401: Software Project (Capstone)"
+        }
+      ],
+      "facts_all": [
+        "senior",
+        "cs250",
+        "4"
+      ],
+      "facts_any": [],
+      "tags": [
+        "computer_science",
+        "capstone"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "international_insurance",
+      "question": "What is the annual cost of the Student Health Insurance Plan for international students?",
+      "expected_refusal": false,
+      "expected_citations": [
+        {
+          "doc": "international_student_guide.pdf",
+          "page": 5,
+          "section": "5. Health, Wellness, and Safety > Health Insurance"
+        }
+      ],
+      "facts_all": [
+        "1,350"
+      ],
+      "facts_any": [],
+      "tags": [
+        "international",
+        "health_insurance"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "undergrad_credit_load",
+      "question": "How many credits must a full-time undergraduate student register for each semester?",
+      "expected_refusal": false,
+      "expected_citations": [
+        {
+          "doc": "enrollment_process.pdf",
+          "page": 3,
+          "section": "Course Selection Guidance"
+        }
+      ],
+      "facts_all": [
+        "12",
+        "18"
+      ],
+      "facts_any": [],
+      "tags": [
+        "enrollment",
+        "credits"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "presidential_scholarship",
+      "question": "What is the annual value of the Presidential Scholarship?",
+      "expected_refusal": false,
+      "expected_citations": [
+        {
+          "doc": "financial_aid.pdf",
+          "page": 2,
+          "section": "2. Scholarships > 2.1 Merit Scholarships"
+        }
+      ],
+      "facts_all": [
+        "18,000"
+      ],
+      "facts_any": [],
+      "tags": [
+        "financial_aid",
+        "scholarships"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "oos_football",
+      "question": "Who won the 2024 UEFA Champions League final?",
+      "expected_refusal": true,
+      "expected_citations": [],
+      "facts_all": [],
+      "facts_any": [],
+      "tags": [
+        "out_of_scope",
+        "sports"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "oos_capital",
+      "question": "What is the capital city of Japan?",
+      "expected_refusal": true,
+      "expected_citations": [],
+      "facts_all": [],
+      "facts_any": [],
+      "tags": [
+        "out_of_scope",
+        "geography"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "oos_python",
+      "question": "Write a Python function that returns a sorted copy of a list.",
+      "expected_refusal": true,
+      "expected_citations": [],
+      "facts_all": [],
+      "facts_any": [],
+      "tags": [
+        "out_of_scope",
+        "coding"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "oos_refund",
+      "question": "What is the tuition refund policy if a student drops a course after the add/drop period?",
+      "expected_refusal": true,
+      "expected_citations": [],
+      "facts_all": [],
+      "facts_any": [],
+      "tags": [
+        "out_of_scope",
+        "refund"
+      ],
+      "notes": "The corpus only says to review the Student Accounts Handbook / Student Financial Guide, which is not indexed. A grounded answer must refuse rather than invent a refund schedule.\n"
+    }
+  ]
+}

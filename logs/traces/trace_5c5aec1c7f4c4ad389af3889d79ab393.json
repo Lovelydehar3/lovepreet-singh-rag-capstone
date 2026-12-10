@@ -1,0 +1,158 @@
+{
+  "trace_id": "5c5aec1c7f4c4ad389af3889d79ab393",
+  "session_id": "eval-final-oos_python",
+  "tags": [
+    "eval",
+    "final",
+    "out_of_scope",
+    "coding"
+  ],
+  "created_at_utc": "2026-12-10T16:52:03+00:00",
+  "app": {
+    "model": "qwen3:4b",
+    "embedding_model": "nomic-embed-text",
+    "prompt_version": "campus-policy-rag-v1.0.0"
+  },
+  "langfuse": {
+    "enabled": false,
+    "trace_url": "",
+    "error": ""
+  },
+  "result": {
+    "question": "Write a Python function that returns a sorted copy of a list.",
+    "answer": "I can't answer this from the indexed Cendara University documents.\n\nThe provided evidence contains only course catalog descriptions and does not include any Python code examples, function definitions, or sorting algorithms.",
+    "draft_answer": "REFUSE: The provided evidence contains only course catalog descriptions and does not include any Python code examples, function definitions, or sorting algorithms.",
+    "refusal": true,
+    "refusal_reason": "The provided evidence contains only course catalog descriptions and does not include any Python code examples, function definitions, or sorting algorithms.",
+    "citations": [],
+    "evidence": [
+      {
+        "source_id": "S1",
+        "chunk_id": "cs_catalog-0002",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 1,
+        "section_path": "Undergraduate Program - B.Sc. in Computer Science > CS115: Programming Fundamentals with Python",
+        "section_leaf": "CS115: Programming Fundamentals with Python",
+        "text": "\u2022 Description: Introduction to structured problem-solving and algorithmic thinking using Python. Covers variable types, control structures, functions, simple data structures, and debugging practices. \u2022 Prerequisites: None \u2022 Credit Hours: 4",
+        "score": 0.554,
+        "distance": 0.446,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      },
+      {
+        "source_id": "S2",
+        "chunk_id": "cs_catalog-0003",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 2,
+        "section_path": "Undergraduate Program - B.Sc. in Computer Science > CS130: Data Structures and Algorithms",
+        "section_leaf": "CS130: Data Structures and Algorithms",
+        "text": "\u2022 Description: Concepts and implementation of fundamental data structures (lists, stacks, queues, trees, graphs) and basic algorithms (sorting, searching, recursion). Emphasis on algorithmic analysis and computational complexity. \u2022 Prerequisites: CS115 \u2022 Credit Hours: 3",
+        "score": 0.4868,
+        "distance": 0.5132,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      },
+      {
+        "source_id": "S3",
+        "chunk_id": "cs_catalog-0021",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 6,
+        "section_path": "Graduate Program - M.Sc./Ph.D. in Computer Science > CS501: Advanced Algorithms",
+        "section_leaf": "CS501: Advanced Algorithms",
+        "text": "\u2022 Description: | In-depth study of algorithm design and analysis, including greedy algo- | rithms, dynamic programming, network flows, NP-completeness, and ap- | proximation algorithms. \u2022 Prerequisites: Undergraduate algorithms or equivalent \u2022 Credit Hours: 3",
+        "score": 0.4685,
+        "distance": 0.5315,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      },
+      {
+        "source_id": "S4",
+        "chunk_id": "cs_catalog-0010",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 3,
+        "section_path": "Undergraduate Program - B.Sc. in Computer Science > CS310: Theory of Computation",
+        "section_leaf": "CS310: Theory of Computation",
+        "text": "\u2022 Description: | Study of automata, formal languages, Turing machines, decidability, and | computational complexity. \u2022 Prerequisites: CS205",
+        "score": 0.4683,
+        "distance": 0.5317,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      },
+      {
+        "source_id": "S5",
+        "chunk_id": "cs_catalog-0004",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 2,
+        "section_path": "Undergraduate Program - B.Sc. in Computer Science > CS205: Discrete Mathematics for Computer Science",
+        "section_leaf": "CS205: Discrete Mathematics for Computer Science",
+        "text": "\u2022 Description: Mathematical foundations including logic, set theory, combinatorics, graph theory, and proofs relevant to computer science applications. \u2022 Prerequisites: CS101 or instructor consent \u2022 Credit Hours: 3",
+        "score": 0.4631,
+        "distance": 0.5369,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      }
+    ],
+    "filters": {
+      "categories": [],
+      "doc_ids": [],
+      "sections": [],
+      "confidence": 0.0,
+      "method": "none",
+      "rationale": "No deterministic metadata match and the LLM returned no safe filter.",
+      "strict_sections": false
+    },
+    "filter_stage": "unfiltered",
+    "filter_relaxed": false,
+    "retrieval_top_score": 0.554,
+    "retrieval_attempts": [
+      {
+        "stage": "unfiltered",
+        "where": null,
+        "result_count": 12,
+        "top_score": 0.554,
+        "latency_ms": 4.24
+      }
+    ],
+    "scope_blocked": false,
+    "scope_reason": "",
+    "verification": {
+      "passed": false,
+      "valid_ids": [],
+      "invalid_ids": [],
+      "cited_ids": [],
+      "issues": [],
+      "page_mentions": [],
+      "section_mentions": [],
+      "document_mentions": []
+    },
+    "token_usage": {
+      "prompt_tokens": 2067,
+      "completion_tokens": 504,
+      "total_tokens": 2571
+    },
+    "timings": {
+      "filter_ms": 16755.33,
+      "retrieval_ms": 834.5,
+      "generation_ms": 32837.38,
+      "verification_ms": 0.0,
+      "total_ms": 50435.9
+    },
+    "session_id": "eval-final-oos_python",
+    "trace_id": "5c5aec1c7f4c4ad389af3889d79ab393",
+    "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_5c5aec1c7f4c4ad389af3889d79ab393.json",
+    "langfuse_trace_url": "",
+    "model": "qwen3:4b",
+    "prompt_version": "campus-policy-rag-v1.0.0",
+    "repair_attempts": 0
+  }
+}

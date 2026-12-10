@@ -1,0 +1,175 @@
+{
+  "trace_id": "0a8513bbfaac41f0a98c39d0b6dfb3b9",
+  "session_id": "ui-9d4bc81b0759",
+  "tags": [
+    "streamlit",
+    "campus-policy-rag"
+  ],
+  "created_at_utc": "2026-12-10T17:41:23+00:00",
+  "app": {
+    "model": "qwen3:4b",
+    "embedding_model": "nomic-embed-text",
+    "prompt_version": "campus-policy-rag-v1.0.0"
+  },
+  "langfuse": {
+    "enabled": false,
+    "trace_url": "",
+    "error": ""
+  },
+  "result": {
+    "question": "What is the tuition refund policy if a student drops a course after the add/drop period?\"",
+    "answer": "I can't answer this from the indexed Cendara University documents.\n\nThe provided evidence points to the Student Financial Guide for the tuition refund policy but does not contain the policy itself.",
+    "draft_answer": "REFUSE: The provided evidence points to the Student Financial Guide for the tuition refund policy but does not contain the policy itself.",
+    "refusal": true,
+    "refusal_reason": "The provided evidence points to the Student Financial Guide for the tuition refund policy but does not contain the policy itself.",
+    "citations": [],
+    "evidence": [
+      {
+        "source_id": "S1",
+        "chunk_id": "enrollment_process-0010",
+        "doc_id": "enrollment_process",
+        "doc_title": "Cendara University Enrollment Procedures",
+        "filename": "enrollment_process.pdf",
+        "category": "enrollment",
+        "page": 3,
+        "section_path": "Schedule Changes: Add/Drop, Withdrawal, and Modification Procedures > 2. Course Withdrawal",
+        "section_leaf": "2. Course Withdrawal",
+        "text": "\u2022 Withdrawing After Add/Drop: - Withdrawals permitted until designated mid-semester deadline (specific dates in Calendar). - Withdrawn courses appear as \"W\" on transcripts and may impact financial aid or athletic eligibility. \u2022 Process: - Access the \"Course Withdrawal\" form in MyCendara. - Obtain required electronic signatures from your advisor and instructor if specified. - Submit form and monitor status; confirmation will be sent to your email. - Review tuition refund policy for withdrawn courses in the Student Financial Guide.",
+        "score": 0.7068,
+        "distance": 0.2932,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/enrollment_process.pdf"
+      },
+      {
+        "source_id": "S2",
+        "chunk_id": "student_handbook-0007",
+        "doc_id": "student_handbook",
+        "doc_title": "Cendara University Student Handbook",
+        "filename": "student_handbook.pdf",
+        "category": "enrollment",
+        "page": 3,
+        "section_path": "Academic Policies > Course Registration and Withdrawal",
+        "section_leaf": "Course Registration and Withdrawal",
+        "text": "\u2022 Registration opens twice a year: May 10 for Fall, November 15 for Spring. \u2022 Add/Drop Period: First two weeks of the semester. \u2022 Withdrawal deadline: End of Week 10. W on transcript, no impact on GPA. \u2022 Late withdrawal requests require approval from the Dean of Students.",
+        "score": 0.6972,
+        "distance": 0.3028,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/student_handbook.pdf"
+      },
+      {
+        "source_id": "S3",
+        "chunk_id": "enrollment_process-0009",
+        "doc_id": "enrollment_process",
+        "doc_title": "Cendara University Enrollment Procedures",
+        "filename": "enrollment_process.pdf",
+        "category": "enrollment",
+        "page": 3,
+        "section_path": "Schedule Changes: Add/Drop, Withdrawal, and Modification Procedures > 1. Add/Drop Period",
+        "section_leaf": "1. Add/Drop Period",
+        "text": "\u2022 Timeframe: - Add/drop is permitted through the second week of classes in standard semesters (see Academic Calendar for exact dates). \u2022 How to Add/Drop: - Log in to MyCendara and access \"Enrollment Management.\" - Search and add available courses, or drop current ones directly from your schedule. - Changes are reflected instantly; always confirm your updated course list.",
+        "score": 0.677,
+        "distance": 0.323,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/enrollment_process.pdf"
+      },
+      {
+        "source_id": "S4",
+        "chunk_id": "enrollment_process-0012",
+        "doc_id": "enrollment_process",
+        "doc_title": "Cendara University Enrollment Procedures",
+        "filename": "enrollment_process.pdf",
+        "category": "enrollment",
+        "page": 4,
+        "section_path": "Schedule Changes: Add/Drop, Withdrawal, and Modification Procedures > 4. Special Considerations",
+        "section_leaf": "4. Special Considerations",
+        "text": "\u2022 Prerequisite Issues: If unable to register due to missing prerequisites, request a prerequisite override in consultation with your academic advisor and course instructor. \u2022 Academic Appeals: Academic appeals (for late add, late withdrawal, etc.) must be submitted with complete documentation to the Office of the Registrar for consideration.",
+        "score": 0.6582,
+        "distance": 0.3418,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/enrollment_process.pdf"
+      },
+      {
+        "source_id": "S5",
+        "chunk_id": "enrollment_process-0011",
+        "doc_id": "enrollment_process",
+        "doc_title": "Cendara University Enrollment Procedures",
+        "filename": "enrollment_process.pdf",
+        "category": "enrollment",
+        "page": 4,
+        "section_path": "Schedule Changes: Add/Drop, Withdrawal, and Modification Procedures > 3. Schedule Modifications After Enrollment",
+        "section_leaf": "3. Schedule Modifications After Enrollment",
+        "text": "- You may switch sections (e.g., different class times or instructors) within the same course during add/drop. \u2022 Switching Modality: - For hybrid/online classes, request a change in MyCendara or through your department as available. | \u2022 Overloads & Underloads: | - Approval from your advisor (and, for overloads, the Dean of your school) required to exceed maximum or fall below minimum credit limits.",
+        "score": 0.6412,
+        "distance": 0.3588,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/enrollment_process.pdf"
+      }
+    ],
+    "filters": {
+      "categories": [
+        "fees",
+        "enrollment"
+      ],
+      "doc_ids": [],
+      "sections": [
+        "1. Tuition"
+      ],
+      "confidence": 0.79,
+      "method": "rules",
+      "rationale": "category keywords: fees, enrollment; section keywords: 1. Tuition",
+      "strict_sections": false
+    },
+    "filter_stage": "category",
+    "filter_relaxed": false,
+    "retrieval_top_score": 0.7068,
+    "retrieval_attempts": [
+      {
+        "stage": "category",
+        "where": {
+          "category": {
+            "$in": [
+              "fees",
+              "enrollment"
+            ]
+          }
+        },
+        "result_count": 12,
+        "top_score": 0.7068,
+        "latency_ms": 19.84
+      },
+      {
+        "stage": "unfiltered",
+        "where": null,
+        "result_count": 12,
+        "top_score": 0.7068,
+        "latency_ms": 2.38
+      }
+    ],
+    "scope_blocked": false,
+    "scope_reason": "",
+    "verification": {
+      "passed": false,
+      "valid_ids": [],
+      "invalid_ids": [],
+      "cited_ids": [],
+      "issues": [],
+      "page_mentions": [],
+      "section_mentions": [],
+      "document_mentions": []
+    },
+    "token_usage": {
+      "prompt_tokens": 945,
+      "completion_tokens": 1562,
+      "total_tokens": 2507
+    },
+    "timings": {
+      "filter_ms": 2.49,
+      "retrieval_ms": 2660.01,
+      "generation_ms": 167929.96,
+      "verification_ms": 0.0,
+      "total_ms": 170618.96
+    },
+    "session_id": "ui-9d4bc81b0759",
+    "trace_id": "0a8513bbfaac41f0a98c39d0b6dfb3b9",
+    "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_0a8513bbfaac41f0a98c39d0b6dfb3b9.json",
+    "langfuse_trace_url": "",
+    "model": "qwen3:4b",
+    "prompt_version": "campus-policy-rag-v1.0.0",
+    "repair_attempts": 0
+  }
+}

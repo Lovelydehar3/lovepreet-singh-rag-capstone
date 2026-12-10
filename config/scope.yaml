@@ -1,0 +1,45 @@
+# Deterministic out-of-scope guard.
+#
+# The corpus only covers Cendara University policies. Questions about other
+# institutions or unrelated domains must be refused before retrieval, because
+# semantic search can otherwise surface a superficially similar Cendara chunk.
+#
+# Matching is case-insensitive and uses word boundaries.
+
+blocked_entities:
+  - "GNDEC"
+  - "Guru Nanak Dev Engineering College"
+  - "IIT"
+  - "NIT"
+  - "MIT"
+  - "Harvard"
+  - "Stanford"
+  - "Oxford"
+  - "Cambridge"
+  - "Delhi University"
+  - "Punjab Technical University"
+  - "Lovely Professional University"
+  - "Chandigarh University"
+  - "Thapar Institute"
+  - "Amity University"
+
+blocked_patterns:
+  - "weather"
+  - "cricket score"
+  - "fifa"
+  - "world cup"
+  - "stock price"
+  - "share price"
+  - "bitcoin"
+  - "cryptocurrency"
+  - "medical diagnosis"
+  - "diagnose"
+  - "symptoms"
+  - "write code"
+  - "python program"
+  - "javascript"
+  - "movie recommendation"
+  - "recipe"
+  - "capital of"
+  - "prime minister"
+  - "president of"

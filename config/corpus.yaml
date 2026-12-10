@@ -1,0 +1,250 @@
+# Corpus definition for the Campus Policy & Exam Rules Q&A capstone.
+#
+# Source: udayallu/RAG-Multi-Corpus (MIT License), Cendara University folder.
+# Cendara University is a fictional institution in a synthetic public dataset.
+# Only the PDF files are used: they carry real PDF page numbers and headings.
+# The upstream Markdown/CSV files contain facts that conflict with the PDFs,
+# so they are deliberately not used as ground truth.
+#
+# `section_hints` are exact heading strings reviewed against the PDFs. The
+# parser validates every hint against extracted text and warns if one is not
+# found. Hints are used to recover 10 pt subsection headings that cannot be
+# distinguished from body text by font size alone.
+
+academic_year: "2024-2025"
+source_repo: "https://github.com/udayallu/RAG-Multi-Corpus"
+source_license: "MIT"
+source_license_url: "https://github.com/udayallu/RAG-Multi-Corpus/blob/main/LICENSE"
+source_folder: "datasets/Cendara University/pdf"
+raw_base_url: "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf"
+
+documents:
+  - doc_id: student_handbook
+    title: "Cendara University Student Handbook"
+    filename: student_handbook.pdf
+    source_filename: student_handbook.pdf
+    category: academic_policies
+    page_count: 7
+    description: "Academic standards, grading, attendance, integrity, registration/withdrawal, campus life, conduct, safety, and student services."
+    skip_sections:
+      - "Table of Contents"
+    category_rules:
+      - match: "Course Registration and Withdrawal"
+        category: enrollment
+      - match: "Campus Overview"
+        category: campus_life
+      - match: "Academic Policies"
+        category: academic_policies
+      - match: "Campus Life"
+        category: campus_life
+      - match: "Student Resources"
+        category: student_services
+      - match: "Code of Conduct"
+        category: conduct
+      - match: "Safety & Security"
+        category: safety
+      - match: "Diversity & Inclusion"
+        category: diversity
+      - match: "Important Contacts"
+        category: contacts
+    section_hints:
+      - "Welcome Message"
+      - "Campus Overview"
+      - "Academic Policies"
+      - "Academic Standards"
+      - "Grading System"
+      - "Attendance Policy"
+      - "Academic Integrity Policy"
+      - "Course Registration and Withdrawal"
+      - "Campus Life"
+      - "Student Organizations"
+      - "Residence Life"
+      - "Dining Services"
+      - "Campus Events"
+      - "Athletics & Recreation"
+      - "Student Resources"
+      - "Library Services"
+      - "Health & Wellness Center"
+      - "Counseling Services"
+      - "Career Development"
+      - "Technology Support"
+      - "Code of Conduct"
+      - "Safety & Security"
+      - "Diversity & Inclusion"
+      - "Important Contacts"
+
+  - doc_id: academic_calendar
+    title: "Cendara University Academic Calendar 2024-2025"
+    filename: academic_calendar.pdf
+    source_filename: academic_calendar.pdf
+    category: academic_calendar
+    page_count: 3
+    description: "Semester dates, registration periods, final examinations, holidays, and key academic deadlines."
+    section_hints:
+      - "Fall Semester 2024"
+      - "Winter Break"
+      - "Spring Semester 2025"
+      - "Summer Sessions 2025"
+      - "Session I"
+      - "Session II"
+      - "Official University Holidays (2024-2025)"
+      - "Additional Key Academic Deadlines"
+      - "Contact Information"
+
+  - doc_id: entrance_exam_guidelines
+    title: "Cendara University Entrance Exam Information"
+    filename: entrance_exam_guidelines.pdf
+    source_filename: entrance_exxam_guidelines.pdf
+    category: examinations
+    page_count: 5
+    description: "Programs requiring entrance exams, registration, dates, content, scoring, and exam-day rules."
+    section_hints:
+      - "Overview"
+      - "Entrance Exam Requirements"
+      - "Which Programs Require Entrance Exams?"
+      - "Exam Registration Process"
+      - "Exam Dates and Locations"
+      - "Exam Content and Format"
+      - "Scoring and Results"
+      - "Exam Day Guidelines"
+      - "Frequently Asked Questions"
+      - "Key Contacts for Exam Inquiries"
+
+  - doc_id: enrollment_process
+    title: "Cendara University Enrollment Procedures"
+    filename: enrollment_process.pdf
+    source_filename: enrollment_process.pdf
+    category: enrollment
+    page_count: 5
+    description: "Step-by-step registration, course selection, credit load, add/drop, withdrawal, and schedule changes."
+    section_hints:
+      - "Step-by-Step Registration Process"
+      - "Course Selection Guidance"
+      - "Schedule Changes: Add/Drop, Withdrawal, and Modification Procedures"
+      - "Key Contacts"
+      - "Frequently Asked Questions"
+
+  - doc_id: fee_structure
+    title: "Cendara University Undergraduate and Graduate Fee Structure"
+    filename: fee_structure.pdf
+    source_filename: fee_structure.pdf
+    category: fees
+    page_count: 4
+    description: "Tuition ranges, mandatory fees, room and board, other estimated expenses, and billing notes."
+    section_hints:
+      - "1. Tuition"
+      - "2. Mandatory Fees"
+      - "3. Room (Housing)"
+      - "4. Board (Meal Plans)"
+      - "5. Additional/Estimated Expenses"
+      - "6. Summary Table: Sample Undergraduate Annual Budget"
+      - "7. Important Notes"
+
+  - doc_id: financial_aid
+    title: "Cendara University Financial Aid Guide"
+    filename: financial_aid.pdf
+    source_filename: financial_aid.pdf
+    category: financial_aid
+    page_count: 7
+    description: "Scholarships, grants, loans, work-study, application procedures, eligibility, and aid contacts."
+    section_hints:
+      - "1. Types of Financial Aid"
+      - "2. Scholarships"
+      - "2.1 Merit Scholarships"
+      - "2.2 Competitive & Special Achievement Scholarships"
+      - "2.3 Departmental & Donor Scholarships"
+      - "3. Grants"
+      - "4. Loans"
+      - "4.1 Federal Student Loans (U.S. citizens/permanent residents)"
+      - "4.2 Institutional Loan Programs (Domestic & International)"
+      - "5. Work-Study Employment"
+      - "6. Application Procedures"
+      - "7. Additional Financial Support Resources"
+      - "8. Frequently Asked Questions"
+      - "9. Contacts & Further Information"
+
+  - doc_id: program_catalog
+    title: "Cendara University Academic Programs Summary"
+    filename: program_catalog.pdf
+    source_filename: program_catalog.pdf
+    category: programs
+    page_count: 6
+    description: "Schools, departments, degrees offered, specialized programs, and academic opportunities."
+    section_hints:
+      - "Overview"
+      - "Schools and Departments"
+      - "Degrees Offered"
+      - "Specialized Programs"
+      - "Cendara University Program Catalog"
+      - "School of Arts & Humanities"
+      - "School of Sciences"
+      - "School of Engineering & Technology"
+      - "School of Social Sciences"
+      - "School of Business"
+      - "School of Education"
+      - "School of Health Sciences"
+      - "Additional Academic Opportunities"
+
+  - doc_id: cs_catalog
+    title: "Cendara University Department of Computer Science Catalog 2024-2025"
+    filename: dept_of_Computer_Science_Catalog.pdf
+    source_filename: dept_of_Computer_Science_Catalog.pdf
+    category: programs
+    page_count: 9
+    description: "Computer Science undergraduate and graduate programs, tracks, course descriptions, prerequisites, and credits."
+    section_hints:
+      - "Department of Computer Science"
+      - "Undergraduate Program - B.Sc. in Computer Science"
+      - "Tracks Offered"
+      - "Course Listings"
+      - "Electives by Track"
+      - "Graduate Program - M.Sc./Ph.D. in Computer Science"
+      - "Contact"
+
+  - doc_id: international_student_guide
+    title: "Cendara University International Student Guide"
+    filename: international_student_guide.pdf
+    source_filename: international_student_guide.pdf
+    category: international
+    page_count: 8
+    description: "Arrival, immigration, visa status, academic expectations, campus life, health, employment, and local resources."
+    skip_sections:
+      - "Contents"
+    section_hints:
+      - "Welcome Letter from the Office of Global Engagement"
+      - "Contents"
+      - "1. Arrival and Orientation"
+      - "Pre-Arrival Checklist"
+      - "Transportation to Campus"
+      - "International Student Orientation"
+      - "2. Immigration and Legal Matters"
+      - "Visa Status Requirements"
+      - "SEVIS Registration"
+      - "Travel/Leave of Absence"
+      - "Common Immigration Violations"
+      - "3. Academic Expectations and Support"
+      - "The American Classroom"
+      - "Grading System"
+      - "Academic Support Services"
+      - "Important Dates (Fall 2024)"
+      - "4. Campus Life and Community"
+      - "Living On Campus"
+      - "Dining"
+      - "Student Organizations"
+      - "Cultural Programs"
+      - "5. Health, Wellness, and Safety"
+      - "Health Insurance"
+      - "Health Services"
+      - "Campus Safety"
+      - "6. Working in the U.S."
+      - "On-Campus Employment"
+      - "Off-Campus Employment"
+      - "Taxes"
+      - "7. Living in Albaire: Local Resources"
+      - "Housing"
+      - "Banking"
+      - "Transportation"
+      - "Shopping and Dining"
+      - "Religious & Cultural Centers"
+      - "8. Key Contacts and Offices"
+      - "Final Tips for Success"

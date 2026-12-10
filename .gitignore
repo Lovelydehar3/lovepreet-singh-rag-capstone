@@ -1,0 +1,24 @@
+# Virtual environment
+.venv/
+
+# Local environment file (keep .env.example as template)
+.env
+
+# Tooling artifacts (e.g. fetched skills)
+.agents/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.cache/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Rebuild inputs (PDFs, source manifest, processed chunks, Chroma index)
+data/processed/
+data/chroma/

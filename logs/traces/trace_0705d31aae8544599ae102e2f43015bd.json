@@ -1,0 +1,188 @@
+{
+  "trace_id": "0705d31aae8544599ae102e2f43015bd",
+  "session_id": "eval-baseline-international_insurance",
+  "tags": [
+    "eval",
+    "baseline",
+    "international",
+    "health_insurance"
+  ],
+  "created_at_utc": "2026-12-10T08:37:51+00:00",
+  "app": {
+    "model": "qwen3:4b",
+    "embedding_model": "nomic-embed-text",
+    "prompt_version": "campus-policy-rag-v1.0.0"
+  },
+  "langfuse": {
+    "enabled": false,
+    "trace_url": "",
+    "error": ""
+  },
+  "result": {
+    "question": "What is the annual cost of the Student Health Insurance Plan for international students?",
+    "answer": "The annual cost of the Cendara University Student Health Insurance Plan for international students is $1,350 [S1].",
+    "draft_answer": "The annual cost of the Cendara University Student Health Insurance Plan for international students is $1,350 [S1].",
+    "refusal": false,
+    "refusal_reason": "",
+    "citations": [
+      {
+        "source_id": "S1",
+        "doc_id": "international_student_guide",
+        "doc_title": "Cendara University International Student Guide",
+        "filename": "international_student_guide.pdf",
+        "category": "international",
+        "page": 5,
+        "section_path": "5. Health, Wellness, and Safety > Health Insurance",
+        "section_leaf": "Health Insurance",
+        "snippet": "All international students are required to enroll in the Cendara University Student Health Insurance Plan (SHIP): \u2022 Coverage: On-campus Health Center services, local hospitals, mental health counseling, prescriptions, emergency care. \u2022 Annual Cost (2024-2025): $1,350 \u2022 Waivers: Available if you have comparable insurance.",
+        "score": 0.7983,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/international_student_guide.pdf"
+      }
+    ],
+    "evidence": [
+      {
+        "source_id": "S1",
+        "chunk_id": "international_student_guide-0018",
+        "doc_id": "international_student_guide",
+        "doc_title": "Cendara University International Student Guide",
+        "filename": "international_student_guide.pdf",
+        "category": "international",
+        "page": 5,
+        "section_path": "5. Health, Wellness, and Safety > Health Insurance",
+        "section_leaf": "Health Insurance",
+        "text": "All international students are required to enroll in the Cendara University Student Health Insurance Plan (SHIP): \u2022 Coverage: On-campus Health Center services, local hospitals, mental health counseling, prescriptions, emergency care. \u2022 Annual Cost (2024-2025): $1,350 \u2022 Waivers: Available if you have comparable insurance.",
+        "score": 0.7983,
+        "distance": 0.2017,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/international_student_guide.pdf"
+      },
+      {
+        "source_id": "S2",
+        "chunk_id": "fee_structure-0003",
+        "doc_id": "fee_structure",
+        "doc_title": "Cendara University Undergraduate and Graduate Fee Structure",
+        "filename": "fee_structure.pdf",
+        "category": "fees",
+        "page": 2,
+        "section_path": "2. Mandatory Fees",
+        "section_leaf": "2. Mandatory Fees",
+        "text": "Fee Category Annual | Range | Description Health Services Fee $175 - $350 | On-campus health clinic, mental health | support | Library Fee | $90 - $140 | Library resources and special collections | Registration Fee | $70 - $120 | Course registration and records | management | New Student | Orientation $120 - $200 One-time, for all first-time enrollees",
+        "score": 0.6388,
+        "distance": 0.3612,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/fee_structure.pdf"
+      },
+      {
+        "source_id": "S3",
+        "chunk_id": "international_student_guide-0019",
+        "doc_id": "international_student_guide",
+        "doc_title": "Cendara University International Student Guide",
+        "filename": "international_student_guide.pdf",
+        "category": "international",
+        "page": 5,
+        "section_path": "5. Health, Wellness, and Safety > Health Services",
+        "section_leaf": "Health Services",
+        "text": "\u2022 Campus Health Center: Primary care, vaccinations, urgent care, and referral services. Open Monday-Friday, 8:00 a.m.-5:30 p.m. \u2022 Counseling Services: Free, confidential counseling with multicultural staff, plus support groups for international students. \u2022 Accessibility Services: Academic accommodations and assistive technology support.",
+        "score": 0.6329,
+        "distance": 0.3671,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/international_student_guide.pdf"
+      },
+      {
+        "source_id": "S4",
+        "chunk_id": "international_student_guide-0024",
+        "doc_id": "international_student_guide",
+        "doc_title": "Cendara University International Student Guide",
+        "filename": "international_student_guide.pdf",
+        "category": "international",
+        "page": 6,
+        "section_path": "6. Working in the U.S. > Taxes",
+        "section_leaf": "Taxes",
+        "text": "\u2022 All international students, even those without income, must file Form 8843 annually. \u2022 Guidance webinars available each spring (see global.cendara.edu/taxinfo).",
+        "score": 0.6255,
+        "distance": 0.3745,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/international_student_guide.pdf"
+      },
+      {
+        "source_id": "S5",
+        "chunk_id": "fee_structure-0001",
+        "doc_id": "fee_structure",
+        "doc_title": "Cendara University Undergraduate and Graduate Fee Structure",
+        "filename": "fee_structure.pdf",
+        "category": "fees",
+        "page": 1,
+        "section_path": "1. Tuition",
+        "section_leaf": "1. Tuition",
+        "text": "Tuition varies by degree level and academic program. The following ranges represent annual full-time enrollment (24-30 credits undergraduate, 18-24 credits graduate): Program/Degree Tuition Range (Per Year) Bachelor of Arts/Science/Engineering | $24,000 - $29,000 | Bachelor of Business | Administration/Nursing $26,000 - $32,000 Bachelor of Education | $23,500 - $26,500 | Master of Arts/Science/Engineering | $13,500 - $18,200 | Master of Business | Administration/Public Health $17,800 - $21,400 Doctor of Philosophy (Ph.D.) | $16,500 - $23,000 | Graduate Certificate Programs | $9,800 - $12,500 (per certificate) \u2022 Part-Time Tuition: Calculated per credit hour, typically $900 - $1,200/credit (undergraduate); $1,050 - $1,500/credit (graduate) \u2022 International students: Add $2,000 - $5,000 annually for certain programs",
+        "score": 0.6246,
+        "distance": 0.3754,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/fee_structure.pdf"
+      }
+    ],
+    "filters": {
+      "categories": [
+        "international",
+        "fees"
+      ],
+      "doc_ids": [],
+      "sections": [],
+      "confidence": 0.69,
+      "method": "rules",
+      "rationale": "category keywords: international, fees",
+      "strict_sections": false
+    },
+    "filter_stage": "category",
+    "filter_relaxed": false,
+    "retrieval_top_score": 0.7983,
+    "retrieval_attempts": [
+      {
+        "stage": "category",
+        "where": {
+          "category": {
+            "$in": [
+              "international",
+              "fees"
+            ]
+          }
+        },
+        "result_count": 12,
+        "top_score": 0.7983,
+        "latency_ms": 5.92
+      }
+    ],
+    "scope_blocked": false,
+    "scope_reason": "",
+    "verification": {
+      "passed": true,
+      "valid_ids": [
+        "S1"
+      ],
+      "invalid_ids": [],
+      "cited_ids": [
+        "S1"
+      ],
+      "issues": [],
+      "page_mentions": [],
+      "section_mentions": [
+        "health insurance"
+      ],
+      "document_mentions": []
+    },
+    "token_usage": {
+      "prompt_tokens": 1040,
+      "completion_tokens": 312,
+      "total_tokens": 1352
+    },
+    "timings": {
+      "filter_ms": 1.27,
+      "retrieval_ms": 25.14,
+      "generation_ms": 29470.57,
+      "verification_ms": 0.63,
+      "total_ms": 29506.56
+    },
+    "session_id": "eval-baseline-international_insurance",
+    "trace_id": "0705d31aae8544599ae102e2f43015bd",
+    "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_0705d31aae8544599ae102e2f43015bd.json",
+    "langfuse_trace_url": "",
+    "model": "qwen3:4b",
+    "prompt_version": "campus-policy-rag-v1.0.0",
+    "repair_attempts": 0
+  }
+}

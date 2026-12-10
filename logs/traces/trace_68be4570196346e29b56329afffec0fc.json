@@ -1,0 +1,195 @@
+{
+  "trace_id": "68be4570196346e29b56329afffec0fc",
+  "session_id": "eval-final-undergrad_credit_load",
+  "tags": [
+    "eval",
+    "final",
+    "enrollment",
+    "credits"
+  ],
+  "created_at_utc": "2026-12-10T10:13:33+00:00",
+  "app": {
+    "model": "qwen3:4b",
+    "embedding_model": "nomic-embed-text",
+    "prompt_version": "campus-policy-rag-v1.0.0"
+  },
+  "langfuse": {
+    "enabled": false,
+    "trace_url": "",
+    "error": ""
+  },
+  "result": {
+    "question": "How many credits must a full-time undergraduate student register for each semester?",
+    "answer": "Full-time undergraduate students must register for 12-18 credits per semester [S1].",
+    "draft_answer": "Full-time undergraduate students must register for 12-18 credits per semester [S1].",
+    "refusal": false,
+    "refusal_reason": "",
+    "citations": [
+      {
+        "source_id": "S1",
+        "doc_id": "enrollment_process",
+        "doc_title": "Cendara University Enrollment Procedures",
+        "filename": "enrollment_process.pdf",
+        "category": "enrollment",
+        "page": 3,
+        "section_path": "Course Selection Guidance",
+        "section_leaf": "Course Selection Guidance",
+        "snippet": "- Credit Load: Full-time undergraduates must register for 12-18 credits per semester; graduates for 9-15 credits, unless otherwise autho- | rized. | \u2022 Special Programs: | - Participation in Honors College, Sustainable Technology Initiative, or international programs may have unique registration steps. Contact the relevant coordinator for details. \u2022 Waitlists: - If a desired course is full, add yourself to its waitlist. Notification of available seats is sent via your university email.",
+        "score": 0.8191,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/enrollment_process.pdf"
+      }
+    ],
+    "evidence": [
+      {
+        "source_id": "S1",
+        "chunk_id": "enrollment_process-0008",
+        "doc_id": "enrollment_process",
+        "doc_title": "Cendara University Enrollment Procedures",
+        "filename": "enrollment_process.pdf",
+        "category": "enrollment",
+        "page": 3,
+        "section_path": "Course Selection Guidance",
+        "section_leaf": "Course Selection Guidance",
+        "text": "- Credit Load: Full-time undergraduates must register for 12-18 credits per semester; graduates for 9-15 credits, unless otherwise autho- | rized. | \u2022 Special Programs: | - Participation in Honors College, Sustainable Technology Initiative, or international programs may have unique registration steps. Contact the relevant coordinator for details. \u2022 Waitlists: - If a desired course is full, add yourself to its waitlist. Notification of available seats is sent via your university email.",
+        "score": 0.8191,
+        "distance": 0.2209,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/enrollment_process.pdf"
+      },
+      {
+        "source_id": "S2",
+        "chunk_id": "enrollment_process-0007",
+        "doc_id": "enrollment_process",
+        "doc_title": "Cendara University Enrollment Procedures",
+        "filename": "enrollment_process.pdf",
+        "category": "enrollment",
+        "page": 2,
+        "section_path": "Course Selection Guidance",
+        "section_leaf": "Course Selection Guidance",
+        "text": "\u2022 Advising Support: | Undergraduate first-year and transfer students must meet with an advisor | to approve their initial schedule. Graduate students should consult with | their assigned faculty advisor. | \u2022 Selecting Courses: | - Requirements: Ensure all selected courses align with your major, concentration, and general education requirements. - Electives and Minors: Use available electives for minors, interdisciplinary certificates, or personal interest areas.",
+        "score": 0.6834,
+        "distance": 0.3566,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/enrollment_process.pdf"
+      },
+      {
+        "source_id": "S3",
+        "chunk_id": "student_handbook-0007",
+        "doc_id": "student_handbook",
+        "doc_title": "Cendara University Student Handbook",
+        "filename": "student_handbook.pdf",
+        "category": "enrollment",
+        "page": 3,
+        "section_path": "Academic Policies > Course Registration and Withdrawal",
+        "section_leaf": "Course Registration and Withdrawal",
+        "text": "\u2022 Registration opens twice a year: May 10 for Fall, November 15 for Spring. \u2022 Add/Drop Period: First two weeks of the semester. \u2022 Withdrawal deadline: End of Week 10. W on transcript, no impact on GPA. \u2022 Late withdrawal requests require approval from the Dean of Students.",
+        "score": 0.6278,
+        "distance": 0.3722,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/student_handbook.pdf"
+      },
+      {
+        "source_id": "S4",
+        "chunk_id": "enrollment_process-0005",
+        "doc_id": "enrollment_process",
+        "doc_title": "Cendara University Enrollment Procedures",
+        "filename": "enrollment_process.pdf",
+        "category": "enrollment",
+        "page": 2,
+        "section_path": "Step-by-Step Registration Process > 4. Register for Classes",
+        "section_leaf": "4. Register for Classes",
+        "text": "billing statement in the \"Student Finances\" section. - Pay tuition and fees by the posted deadlines (online payment, wire transfer, or in-person). - Failure to pay on time may result in deregistration.",
+        "score": 0.6226,
+        "distance": 0.3774,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/enrollment_process.pdf"
+      },
+      {
+        "source_id": "S5",
+        "chunk_id": "enrollment_process-0001",
+        "doc_id": "enrollment_process",
+        "doc_title": "Cendara University Enrollment Procedures",
+        "filename": "enrollment_process.pdf",
+        "category": "enrollment",
+        "page": 1,
+        "section_path": "Step-by-Step Registration Process > 1. Pre-Enrollment Preparation",
+        "section_leaf": "1. Pre-Enrollment Preparation",
+        "text": "\u2022 Review Academic Program Requirements Access your intended degree requirements via the Online Program Catalog or visit your departmental academic advisor. \u2022 Check Key Dates Refer to the Academic Calendar for application, registration, and add/drop deadlines. \u2022 Meet with Your Advisor (Strongly Recommended) Schedule an appointment through the Student Portal to discuss academic planning, transfer credits, prerequisites, and individualized schedules.",
+        "score": 0.622,
+        "distance": 0.378,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/enrollment_process.pdf"
+      }
+    ],
+    "filters": {
+      "categories": [
+        "enrollment",
+        "programs"
+      ],
+      "doc_ids": [],
+      "sections": [
+        "Course Selection Guidance"
+      ],
+      "confidence": 0.79,
+      "method": "rules",
+      "rationale": "category keywords: enrollment, programs; section keywords: Course Selection Guidance",
+      "strict_sections": false
+    },
+    "filter_stage": "category",
+    "filter_relaxed": false,
+    "retrieval_top_score": 0.7791,
+    "retrieval_attempts": [
+      {
+        "stage": "category",
+        "where": {
+          "category": {
+            "$in": [
+              "enrollment",
+              "programs"
+            ]
+          }
+        },
+        "result_count": 12,
+        "top_score": 0.7791,
+        "latency_ms": 4.74
+      },
+      {
+        "stage": "unfiltered",
+        "where": null,
+        "result_count": 12,
+        "top_score": 0.7791,
+        "latency_ms": 3.12
+      }
+    ],
+    "scope_blocked": false,
+    "scope_reason": "",
+    "verification": {
+      "passed": true,
+      "valid_ids": [
+        "S1"
+      ],
+      "invalid_ids": [],
+      "cited_ids": [
+        "S1"
+      ],
+      "issues": [],
+      "page_mentions": [],
+      "section_mentions": [],
+      "document_mentions": []
+    },
+    "token_usage": {
+      "prompt_tokens": 864,
+      "completion_tokens": 922,
+      "total_tokens": 1786
+    },
+    "timings": {
+      "filter_ms": 1.25,
+      "retrieval_ms": 33.37,
+      "generation_ms": 74181.45,
+      "verification_ms": 0.36,
+      "total_ms": 74223.89
+    },
+    "session_id": "eval-final-undergrad_credit_load",
+    "trace_id": "68be4570196346e29b56329afffec0fc",
+    "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_68be4570196346e29b56329afffec0fc.json",
+    "langfuse_trace_url": "",
+    "model": "qwen3:4b",
+    "prompt_version": "campus-policy-rag-v1.0.0",
+    "repair_attempts": 0
+  }
+}

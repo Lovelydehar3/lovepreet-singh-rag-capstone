@@ -1,0 +1,158 @@
+{
+  "trace_id": "7b15926ee6f14f988d4f90a91b7dc5eb",
+  "session_id": "eval-final-oos_capital",
+  "tags": [
+    "eval",
+    "final",
+    "out_of_scope",
+    "geography"
+  ],
+  "created_at_utc": "2026-12-10T08:58:50+00:00",
+  "app": {
+    "model": "qwen3:4b",
+    "embedding_model": "nomic-embed-text",
+    "prompt_version": "campus-policy-rag-v1.0.0"
+  },
+  "langfuse": {
+    "enabled": false,
+    "trace_url": "",
+    "error": ""
+  },
+  "result": {
+    "question": "What is the capital city of Japan?",
+    "answer": "I can't answer this from the indexed Cendara University documents.\n\nThe evidence contains no information about Japan's capital city.",
+    "draft_answer": "REFUSE: The evidence contains no information about Japan's capital city.",
+    "refusal": true,
+    "refusal_reason": "The evidence contains no information about Japan's capital city.",
+    "citations": [],
+    "evidence": [
+      {
+        "source_id": "S1",
+        "chunk_id": "international_student_guide-0028",
+        "doc_id": "international_student_guide",
+        "doc_title": "Cendara University International Student Guide",
+        "filename": "international_student_guide.pdf",
+        "category": "international",
+        "page": 7,
+        "section_path": "7. Living in Albaire: Local Resources > Shopping and Dining",
+        "section_leaf": "Shopping and Dining",
+        "text": "\u2022 Albaire Market (international groceries) \u2022 Ginkgo Plaza (clothing, electronics, bookstores) \u2022 Restaurants: Taste of Seoul, El Mercado, Le Petit Boulanger, Mumbai Spice, and many more",
+        "score": 0.4493,
+        "distance": 0.5507,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/international_student_guide.pdf"
+      },
+      {
+        "source_id": "S2",
+        "chunk_id": "academic_calendar-0004",
+        "doc_id": "academic_calendar",
+        "doc_title": "Cendara University Academic Calendar 2024-2025",
+        "filename": "academic_calendar.pdf",
+        "category": "academic_calendar",
+        "page": 2,
+        "section_path": "Spring Semester 2025",
+        "section_leaf": "Spring Semester 2025",
+        "text": "| Final Examinations | May 8, 2025 | Spring Semester Ends / Residence Halls Close | (12:00 PM) | May 14, 2025 | Final Grades Due (Faculty Submission Deadline) | May 17, 2025 | Spring Commencement Ceremony",
+        "score": 0.4333,
+        "distance": 0.5667,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/academic_calendar.pdf"
+      },
+      {
+        "source_id": "S3",
+        "chunk_id": "academic_calendar-0006",
+        "doc_id": "academic_calendar",
+        "doc_title": "Cendara University Academic Calendar 2024-2025",
+        "filename": "academic_calendar.pdf",
+        "category": "academic_calendar",
+        "page": 2,
+        "section_path": "Summer Sessions 2025 > Session II",
+        "section_leaf": "Session II",
+        "text": "Date Event July 1, 2025 | Session II Begins | July 3, 2025 | Last Day to Add/Drop Courses | July 4, 2025 | Independence Day (Closed) | July 30, 2025 | Session II Ends",
+        "score": 0.4254,
+        "distance": 0.5746,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/academic_calendar.pdf"
+      },
+      {
+        "source_id": "S4",
+        "chunk_id": "enrollment_process-0013",
+        "doc_id": "enrollment_process",
+        "doc_title": "Cendara University Enrollment Procedures",
+        "filename": "enrollment_process.pdf",
+        "category": "enrollment",
+        "page": 4,
+        "section_path": "Key Contacts",
+        "section_leaf": "Key Contacts",
+        "text": "Office | Email | Phone | Location Office of Admissions admissions@cendara.edu 555-402-1021 | Beckett Hall, | Room 101 | Registrar's Office | registrar@cendara.edu | 555-402- | 1022 | Beckett Hall, | Room 202 | Academic Advising | Center advising@cendara.edu | 555-402- | 1145 | Pearson | Building, Room | 12 | Financial Services | finance@cendara.edu | 555-402- | 1064 | Kendry Hall, | Room 8 | International Student | Services intlservices@cendara.edu555-402-1098 | Beckett Hall, | Room 310",
+        "score": 0.4239,
+        "distance": 0.5761,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/enrollment_process.pdf"
+      },
+      {
+        "source_id": "S5",
+        "chunk_id": "international_student_guide-0015",
+        "doc_id": "international_student_guide",
+        "doc_title": "Cendara University International Student Guide",
+        "filename": "international_student_guide.pdf",
+        "category": "international",
+        "page": 4,
+        "section_path": "4. Campus Life and Community > Dining",
+        "section_leaf": "Dining",
+        "text": "\u2022 Dining Commons: Diverse menu with global cuisine options (vegetarian, | halal, gluten-free available). | \u2022 Campus Caf\u00e9s: Java Junction and The Garden Table offer coffee, snacks, | and study space.",
+        "score": 0.4204,
+        "distance": 0.5796,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/international_student_guide.pdf"
+      }
+    ],
+    "filters": {
+      "categories": [],
+      "doc_ids": [],
+      "sections": [],
+      "confidence": 0.0,
+      "method": "none",
+      "rationale": "No deterministic metadata match and the LLM returned no safe filter.",
+      "strict_sections": false
+    },
+    "filter_stage": "unfiltered",
+    "filter_relaxed": false,
+    "retrieval_top_score": 0.4493,
+    "retrieval_attempts": [
+      {
+        "stage": "unfiltered",
+        "where": null,
+        "result_count": 12,
+        "top_score": 0.4493,
+        "latency_ms": 3.82
+      }
+    ],
+    "scope_blocked": false,
+    "scope_reason": "",
+    "verification": {
+      "passed": false,
+      "valid_ids": [],
+      "invalid_ids": [],
+      "cited_ids": [],
+      "issues": [],
+      "page_mentions": [],
+      "section_mentions": [],
+      "document_mentions": []
+    },
+    "token_usage": {
+      "prompt_tokens": 2135,
+      "completion_tokens": 514,
+      "total_tokens": 2649
+    },
+    "timings": {
+      "filter_ms": 15096.59,
+      "retrieval_ms": 814.86,
+      "generation_ms": 27350.99,
+      "verification_ms": 0.0,
+      "total_ms": 43269.34
+    },
+    "session_id": "eval-final-oos_capital",
+    "trace_id": "7b15926ee6f14f988d4f90a91b7dc5eb",
+    "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_7b15926ee6f14f988d4f90a91b7dc5eb.json",
+    "langfuse_trace_url": "",
+    "model": "qwen3:4b",
+    "prompt_version": "campus-policy-rag-v1.0.0",
+    "repair_attempts": 0
+  }
+}

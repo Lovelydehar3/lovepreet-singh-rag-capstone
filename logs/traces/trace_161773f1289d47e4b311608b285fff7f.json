@@ -1,0 +1,195 @@
+{
+  "trace_id": "161773f1289d47e4b311608b285fff7f",
+  "session_id": "eval-final-summer1_adddrop",
+  "tags": [
+    "eval",
+    "final",
+    "calendar",
+    "deadlines"
+  ],
+  "created_at_utc": "2026-12-10T08:47:52+00:00",
+  "app": {
+    "model": "qwen3:4b",
+    "embedding_model": "nomic-embed-text",
+    "prompt_version": "campus-policy-rag-v1.0.0"
+  },
+  "langfuse": {
+    "enabled": false,
+    "trace_url": "",
+    "error": ""
+  },
+  "result": {
+    "question": "What is the last day to add or drop a course in Summer Session I 2025?",
+    "answer": "The last day to add or drop a course in Summer Session I 2025 is May 29, 2025 [S1].",
+    "draft_answer": "The last day to add or drop a course in Summer Session I 2025 is May 29, 2025 [S1].",
+    "refusal": false,
+    "refusal_reason": "",
+    "citations": [
+      {
+        "source_id": "S1",
+        "doc_id": "academic_calendar",
+        "doc_title": "Cendara University Academic Calendar 2024-2025",
+        "filename": "academic_calendar.pdf",
+        "category": "academic_calendar",
+        "page": 2,
+        "section_path": "Summer Sessions 2025 > Session I",
+        "section_leaf": "Session I",
+        "snippet": "Date Event May 27, 2025 | Session I Begins | May 29, 2025 | Last Day to Add/Drop Courses | June 19, 2025 | Juneteenth Holiday | June 27, 2025 | Session I Ends",
+        "score": 0.7591,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/academic_calendar.pdf"
+      }
+    ],
+    "evidence": [
+      {
+        "source_id": "S1",
+        "chunk_id": "academic_calendar-0005",
+        "doc_id": "academic_calendar",
+        "doc_title": "Cendara University Academic Calendar 2024-2025",
+        "filename": "academic_calendar.pdf",
+        "category": "academic_calendar",
+        "page": 2,
+        "section_path": "Summer Sessions 2025 > Session I",
+        "section_leaf": "Session I",
+        "text": "Date Event May 27, 2025 | Session I Begins | May 29, 2025 | Last Day to Add/Drop Courses | June 19, 2025 | Juneteenth Holiday | June 27, 2025 | Session I Ends",
+        "score": 0.7591,
+        "distance": 0.2409,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/academic_calendar.pdf"
+      },
+      {
+        "source_id": "S2",
+        "chunk_id": "academic_calendar-0006",
+        "doc_id": "academic_calendar",
+        "doc_title": "Cendara University Academic Calendar 2024-2025",
+        "filename": "academic_calendar.pdf",
+        "category": "academic_calendar",
+        "page": 2,
+        "section_path": "Summer Sessions 2025 > Session II",
+        "section_leaf": "Session II",
+        "text": "Date Event July 1, 2025 | Session II Begins | July 3, 2025 | Last Day to Add/Drop Courses | July 4, 2025 | Independence Day (Closed) | July 30, 2025 | Session II Ends",
+        "score": 0.756,
+        "distance": 0.244,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/academic_calendar.pdf"
+      },
+      {
+        "source_id": "S3",
+        "chunk_id": "academic_calendar-0001",
+        "doc_id": "academic_calendar",
+        "doc_title": "Cendara University Academic Calendar 2024-2025",
+        "filename": "academic_calendar.pdf",
+        "category": "academic_calendar",
+        "page": 1,
+        "section_path": "Fall Semester 2024",
+        "section_leaf": "Fall Semester 2024",
+        "text": "Date Event July 15 - August 11, | 2024 | Online Course Registration August 19, 2024 | Residence Halls Open | August 22, 2024 | New Student Orientation Begins | August 26, 2024 | First Day of Classes | September 2, 2024 | Last Day to Add/Drop Courses | September 23, 2024 | Census Date (Official Enrollment Confirmation) | October 11 - 13, 2024 | Midterm Break (No Classes) | October 17, 2024 | Midterm Grades Due | November 4, 2024 | Spring 2025 Registration Opens | November 21, 2024 | Last Day to Withdraw from a Course | November 28 - 29, 2024 | Thanksgiving Holiday (University Closed) | December 6, 2024 | Last Day of Classes | December 9 - 13, 2024 | Final Examinations | December 13, 2024 | End of Fall Semester / Residence Halls Close (5:00 | PM) | December 20, 2024 | Final Grades Due (Faculty Submission Deadline)",
+        "score": 0.6861,
+        "distance": 0.3139,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/academic_calendar.pdf"
+      },
+      {
+        "source_id": "S4",
+        "chunk_id": "academic_calendar-0003",
+        "doc_id": "academic_calendar",
+        "doc_title": "Cendara University Academic Calendar 2024-2025",
+        "filename": "academic_calendar.pdf",
+        "category": "academic_calendar",
+        "page": 2,
+        "section_path": "Spring Semester 2025",
+        "section_leaf": "Spring Semester 2025",
+        "text": "Date Event January 6, 2025 | Residence Halls Reopen | January 7, 2025 | New Student Orientation (Spring Entrants) | January 8, 2025 | First Day of Classes | January 15, 2025 | Last Day to Add/Drop Courses | January 17, 2025 | Last Day to Apply for Spring 2025 Graduation | February 3, 2025 | Census Date (Official Enrollment Confirmation) | February 17, 2025 | President's Day (University Closed) | March 17 - 21, 2025 | Spring Break (No Classes, University Offices Open | March 17-19) | March 27, 2025 | Midterm Grades Due | April 11, 2025 | Summer & Fall 2025 Registration Opens | April 17, 2025 | Last Day to Withdraw from a Course | April 24, 2025 | Undergraduate Research Symposium | April 30, 2025 | Last Day of Classes | May 2 - 7, 2025 | Final Examinations | May 8, 2025 | Spring Semester Ends / Residence Halls Close | (12:00 PM) | May 14, 2025 | Final Grades Due (Faculty Submission",
+        "score": 0.6766,
+        "distance": 0.3234,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/academic_calendar.pdf"
+      },
+      {
+        "source_id": "S5",
+        "chunk_id": "academic_calendar-0004",
+        "doc_id": "academic_calendar",
+        "doc_title": "Cendara University Academic Calendar 2024-2025",
+        "filename": "academic_calendar.pdf",
+        "category": "academic_calendar",
+        "page": 2,
+        "section_path": "Spring Semester 2025",
+        "section_leaf": "Spring Semester 2025",
+        "text": "| Final Examinations | May 8, 2025 | Spring Semester Ends / Residence Halls Close | (12:00 PM) | May 14, 2025 | Final Grades Due (Faculty Submission Deadline) | May 17, 2025 | Spring Commencement Ceremony",
+        "score": 0.6743,
+        "distance": 0.3257,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/academic_calendar.pdf"
+      }
+    ],
+    "filters": {
+      "categories": [
+        "academic_calendar",
+        "enrollment"
+      ],
+      "doc_ids": [],
+      "sections": [],
+      "confidence": 0.69,
+      "method": "rules",
+      "rationale": "category keywords: academic_calendar, enrollment",
+      "strict_sections": false
+    },
+    "filter_stage": "category",
+    "filter_relaxed": false,
+    "retrieval_top_score": 0.7591,
+    "retrieval_attempts": [
+      {
+        "stage": "category",
+        "where": {
+          "category": {
+            "$in": [
+              "academic_calendar",
+              "enrollment"
+            ]
+          }
+        },
+        "result_count": 12,
+        "top_score": 0.7591,
+        "latency_ms": 6.61
+      },
+      {
+        "stage": "unfiltered",
+        "where": null,
+        "result_count": 12,
+        "top_score": 0.7591,
+        "latency_ms": 3.14
+      }
+    ],
+    "scope_blocked": false,
+    "scope_reason": "",
+    "verification": {
+      "passed": true,
+      "valid_ids": [
+        "S1"
+      ],
+      "invalid_ids": [],
+      "cited_ids": [
+        "S1"
+      ],
+      "issues": [],
+      "page_mentions": [],
+      "section_mentions": [
+        "session i"
+      ],
+      "document_mentions": []
+    },
+    "token_usage": {
+      "prompt_tokens": 1305,
+      "completion_tokens": 604,
+      "total_tokens": 1909
+    },
+    "timings": {
+      "filter_ms": 1.58,
+      "retrieval_ms": 38.12,
+      "generation_ms": 64017.34,
+      "verification_ms": 0.59,
+      "total_ms": 64066.08
+    },
+    "session_id": "eval-final-summer1_adddrop",
+    "trace_id": "161773f1289d47e4b311608b285fff7f",
+    "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_161773f1289d47e4b311608b285fff7f.json",
+    "langfuse_trace_url": "",
+    "model": "qwen3:4b",
+    "prompt_version": "campus-policy-rag-v1.0.0",
+    "repair_attempts": 0
+  }
+}

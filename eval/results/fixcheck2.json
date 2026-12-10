@@ -1,0 +1,187 @@
+{
+  "summary": {
+    "label": "fixcheck2",
+    "started_at": "2026-12-10T09:44:02+00:00",
+    "elapsed_s": 334.04,
+    "model": "qwen3:4b",
+    "prompt_version": "campus-policy-rag-v1.0.0",
+    "total_cases": 1,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "in_scope_total": 1,
+    "in_scope_passed": 0,
+    "citation_exact_passed": 0,
+    "facts_passed": 0,
+    "refusal_total": 0,
+    "refusal_passed": 0,
+    "latency_ms": {
+      "mean": 334033.72,
+      "median": 334033.72,
+      "max": 334033.72
+    },
+    "tokens_total": 5815,
+    "tokens_mean": 5815.0,
+    "failures": [
+      {
+        "id": "entrance_retake",
+        "question": "How many retakes are allowed for an entrance exam?",
+        "details": [
+          "Pipeline refused an in-scope question.",
+          "Missing exact citation entrance_exam_guidelines.pdf p3 (Scoring and Results); got: none",
+          "None of the expected facts appeared: ['one exam retake', 'one retake', 'single retake']"
+        ]
+      }
+    ]
+  },
+  "records": [
+    {
+      "id": "entrance_retake",
+      "question": "How many retakes are allowed for an entrance exam?",
+      "expected_refusal": false,
+      "scores": {
+        "refusal_correct": false,
+        "citation_doc": false,
+        "citation_page": false,
+        "citation_section": false,
+        "citation_exact": false,
+        "facts_correct": false,
+        "overall_pass": false,
+        "details": [
+          "Pipeline refused an in-scope question.",
+          "Missing exact citation entrance_exam_guidelines.pdf p3 (Scoring and Results); got: none",
+          "None of the expected facts appeared: ['one exam retake', 'one retake', 'single retake']"
+        ]
+      },
+      "result": {
+        "refusal": true,
+        "refusal_reason": "The draft answer did not pass deterministic citation verification after one repair attempt. Paragraph 1 has no [S#] citation. Paragraph 3 has no [S#] citation. Paragraph 10 has no [S#] citation. Paragraph 12 has no [S#] citation. Paragraph 15 has no [S#] citation. Paragraph 16 has no [S#] citation. Paragraph 18 has no [S#] citation. Paragraph 21 has no [S#] citation. Paragraph 23 has no [S#] citation. Paragraph 25 has no [S#] citation. Paragraph 26 has no [S#] citation. Paragraph 28 has no [S#] citation. Paragraph 29 has no [S#] citation. Paragraph 30 has no [S#] citation. Paragraph 31 has no [S#] citation. Paragraph 32 has no [S#] citation. Paragraph 34 has no [S#] citation. Paragraph 36 has no [S#] citation. Paragraph 37 has no [S#] citation. Paragraph 39 has no [S#] citation. Paragraph 41 has no [S#] citation. Paragraph 43 has no [S#] citation.",
+        "answer": "I can't answer this from the indexed Cendara University documents.\n\nThe draft answer did not pass deterministic citation verification after one repair attempt. Paragraph 1 has no [S#] citation. Paragraph 3 has no [S#] citation. Paragraph 10 has no [S#] citation. Paragraph 12 has no [S#] citation. Paragraph 15 has no [S#] citation. Paragraph 16 has no [S#] citation. Paragraph 18 has no [S#] citation. Paragraph 21 has no [S#] citation. Paragraph 23 has no [S#] citation. Paragraph 25 has no [S#] citation. Paragraph 26 has no [S#] citation. Paragraph 28 has no [S#] citation. Paragraph 29 has no [S#] citation. Paragraph 30 has no [S#] citation. Paragraph 31 has no [S#] citation. Paragraph 32 has no [S#] citation. Paragraph 34 has no [S#] citation. Paragraph 36 has no [S#] citation. Paragraph 37 has no [S#] citation. Paragraph 39 has no [S#] citation. Paragraph 41 has no [S#] citation. Paragraph 43 has no [S#] citation.",
+        "draft_answer": "We are given the question: \"How many retakes are allowed for an entrance exam?\"\n\nWe have evidence from [S1] to [S5]. We must use ONLY the listed evidence and ONLY valid source IDs.\n\nLet's review the evidence:\n\n- [S1]: Page 5 of entrance_exam_guidelines.pdf. Mentions retake fees ($45 per exam) but does not specify the number of retakes allowed.\n\n- [S2]: Page 3 of entrance_exam_guidelines.pdf. Under \"Retake Policy\": \"Students who do not meet minimum scores may register for one exam retake per admission cycle. Requests for additional attempts require appeal to the Admissions Review Committee.\"\n\n- [S3]: Page 4. No information about retakes (only about make-up sessions).\n\n- [S4]: Page 1. Lists which programs require entrance exams, but no retake policy.\n\n- [S5]: Page 1. Overview, no retake information.\n\nThe only evidence that directly answers the question about the number of retakes is [S2]. It states that students who do not meet minimum scores may register for one exam retake per admission cycle.\n\nTherefore, the answer is: one retake is allowed per admission cycle.\n\nWe must phrase it as a factual sentence ending with the valid source ID [S2].\n\nWe cannot add any extra information. The evidence does not say anything about more than one retake without appeal, so we don't have to mention the appeal part for the count (the question is about how many are allowed, and the evidence says one without appeal, and additional attempts require appeal).\n\nThe answer should be concise: \"One retake is allowed per admission cycle [S2].\"\n\nWe must check if there is any other source that might provide more context? But the question is only about the number of retakes, and [S2] is the only source that gives the number.\n\nAlso, note that the evidence says \"per admission cycle\", so we include that.\n\nWe output exactly the corrected answer without any extra text.\n\nSo, the answer is: One retake is allowed per admission cycle [S2].\n\nBut let's make sure the phrasing is accurate. The evidence says: \"may register for one exam retake per admission cycle\". So, it's one retake per admission cycle.\n\nWe are not to invent page numbers or claims. We are only using [S2] for this claim.\n\nTherefore, the final answer is: One retake is allowed per admission cycle [S2].\n\nWe output only that string.\n\nNote: The instruction says \"every factual sentence must end with a valid [S#] citation\". Here, we have one sentence ending with [S2].\n\nAlso, the answer must be in the format without any extra text.\n\nSo, we write: One retake is allowed per admission cycle [S2]\n\nBut to be precise, the evidence says \"Students who do not meet minimum scores may register for one exam retake per admission cycle\". However, the question is \"how many retakes are allowed\", so we can state the number without the condition? But the evidence specifies the condition. However, the question doesn't ask for conditions, but the evidence says that one retake is allowed (with the condition that they don't meet minimum scores). Since the question is about the number, and the evidence states one, we can say one.\n\nBut note: the evidence says \"may register for one exam retake\", meaning it's allowed (but conditional). However, the answer is still one.\n\nWe can phrase it as: One retake is permitted per admission cycle [S2].\n\nBut the evidence uses \"may register\", so \"allowed\" is fine.\n\nI think it's acceptable.\n\nLet me see if the previous answer in the problem was repaired? The problem says: \"Rewrite the answer using ONLY the listed evidence and ONLY valid source IDs.\"\n\nThe previous answer was: \"First, I need to answer the question: ... \" but we are to rewrite the answer without that.\n\nWe are to output only the corrected answer.\n\nSo, I'll output: One retake is allowed per admission cycle [S2]\n\nBut note: the instruction says \"Remove any invalid citation, invented page number, or claim that is not supported by the cited evidence.\"\n\nWe have only [S2] as the source for this claim.\n\nAlso, the evidence does not say that this is the only retake allowed without appeal, but the question is \"how many retakes are allowed\" and the evidence says one (with the condition). So, we state one.\n\nWe don't have to say \"for students who do not meet minimum scores\" because the question is general? But the evidence is conditional. However, the answer we give is the number: one.\n\nTo be safe, we can state it as: One retake is allowed per admission cycle for students who do not meet minimum scores [S2]. But the problem says: \"every factual sentence must end with a valid [S#] citation\" and we don't want to add extra words that aren't in the evidence? Actually, the evidence says \"Students who do not meet minimum scores may register for one exam retake per admission cycle\". So, the condition is part of the evidence.\n\nBut the question is: \"How many retakes are allowed for an entrance exam?\" without specifying conditions. However, the evidence only gives the number in the context of not meeting minimum scores.\n\nBut the answer we give must be supported by the evidence. The evidence says that one retake is allowed (with the condition). So, we can say: One retake is allowed per admission cycle [S2].\n\nI think it's acceptable.\n\nAlternatively, to be precise: Students who do not meet minimum scores are allowed one retake per admission cycle [S2].\n\nBut the problem says: \"Answer using ONLY",
+        "citations": [],
+        "filter_stage": "doc+category",
+        "filter_relaxed": false,
+        "filters": {
+          "categories": [
+            "examinations"
+          ],
+          "doc_ids": [
+            "entrance_exam_guidelines"
+          ],
+          "sections": [],
+          "confidence": 0.77,
+          "method": "rules",
+          "rationale": "document mention: entrance_exam_guidelines; category keywords: examinations",
+          "strict_sections": false
+        },
+        "retrieval_top_score": 0.7116,
+        "scope_blocked": false,
+        "repair_attempts": 1,
+        "verification": {
+          "passed": false,
+          "valid_ids": [
+            "S1",
+            "S5",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "invalid_ids": [],
+          "cited_ids": [
+            "S1",
+            "S5",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "issues": [
+            "Paragraph 1 has no [S#] citation.",
+            "Paragraph 3 has no [S#] citation.",
+            "Paragraph 10 has no [S#] citation.",
+            "Paragraph 12 has no [S#] citation.",
+            "Paragraph 15 has no [S#] citation.",
+            "Paragraph 16 has no [S#] citation.",
+            "Paragraph 18 has no [S#] citation.",
+            "Paragraph 21 has no [S#] citation.",
+            "Paragraph 23 has no [S#] citation.",
+            "Paragraph 25 has no [S#] citation.",
+            "Paragraph 26 has no [S#] citation.",
+            "Paragraph 28 has no [S#] citation.",
+            "Paragraph 29 has no [S#] citation.",
+            "Paragraph 30 has no [S#] citation.",
+            "Paragraph 31 has no [S#] citation.",
+            "Paragraph 32 has no [S#] citation.",
+            "Paragraph 34 has no [S#] citation.",
+            "Paragraph 36 has no [S#] citation.",
+            "Paragraph 37 has no [S#] citation.",
+            "Paragraph 39 has no [S#] citation.",
+            "Paragraph 41 has no [S#] citation.",
+            "Paragraph 43 has no [S#] citation."
+          ],
+          "page_mentions": [
+            5,
+            3,
+            4,
+            1
+          ],
+          "section_mentions": [
+            "overview"
+          ],
+          "document_mentions": []
+        },
+        "timings": {
+          "filter_ms": 6.88,
+          "retrieval_ms": 4053.5,
+          "generation_ms": 329938.92,
+          "verification_ms": 3.24,
+          "total_ms": 334033.72
+        },
+        "token_usage": {
+          "prompt_tokens": 3415,
+          "completion_tokens": 2400,
+          "total_tokens": 5815
+        },
+        "session_id": "eval-fixcheck2-entrance_retake",
+        "trace_id": "df61cf83f02f4ccb898279bc45ed6171",
+        "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_df61cf83f02f4ccb898279bc45ed6171.json",
+        "langfuse_trace_url": "",
+        "evidence": [
+          {
+            "S": "S1",
+            "doc": "entrance_exam_guidelines.pdf",
+            "page": 5,
+            "section": "Frequently Asked Questions",
+            "score": 0.7116
+          },
+          {
+            "S": "S2",
+            "doc": "entrance_exam_guidelines.pdf",
+            "page": 3,
+            "section": "Scoring and Results",
+            "score": 0.7041
+          },
+          {
+            "S": "S3",
+            "doc": "entrance_exam_guidelines.pdf",
+            "page": 4,
+            "section": "Frequently Asked Questions",
+            "score": 0.6942
+          },
+          {
+            "S": "S4",
+            "doc": "entrance_exam_guidelines.pdf",
+            "page": 1,
+            "section": "Entrance Exam Requirements > Which Programs Require Entrance Exams?",
+            "score": 0.6838
+          },
+          {
+            "S": "S5",
+            "doc": "entrance_exam_guidelines.pdf",
+            "page": 1,
+            "section": "Overview",
+            "score": 0.6818
+          }
+        ]
+      }
+    }
+  ]
+}
