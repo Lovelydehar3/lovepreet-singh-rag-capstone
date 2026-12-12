@@ -5,8 +5,6 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import yaml
-
 from eval.run_eval import score_case
 from src.schemas import Citation, EvalCase, RAGResult
 
@@ -14,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _cases() -> list[EvalCase]:
-    payload = yaml.safe_load((ROOT / "eval" / "cases.yaml").read_text(encoding="utf-8"))
+    payload = json.loads((ROOT / "eval" / "dataset.json").read_text(encoding="utf-8"))
     return [EvalCase.model_validate(item) for item in payload["cases"]]
 
 
@@ -40,12 +38,12 @@ def _citation(
 
 def test_case_suite_shape_and_ground_truth_documents():
     cases = _cases()
-    assert len(cases) == 15
-    assert len({case.id for case in cases}) == 15
+    assert len(cases) == 18
+    assert len({case.id for case in cases}) == 18
 
     in_scope = [case for case in cases if not case.expected_refusal]
     refusals = [case for case in cases if case.expected_refusal]
-    assert len(in_scope) == 11
+    assert len(in_scope) == 14
     assert len(refusals) == 4
 
     manifest = json.loads(

@@ -6,8 +6,7 @@ Usage:
     python eval/run_eval.py --label final
     python eval/run_eval.py --only gpa_minimum,oos_refund
 
-The default case file is eval/dataset.json (JSON). eval/cases.yaml is also
-supported for backwards compatibility.
+The default case file is eval/dataset.json (JSON).
 
 Pass criteria:
     * in-scope: not refused, at least one returned citation matches the expected
@@ -38,20 +37,13 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import yaml  # noqa: E402
-
 from src.engine import PolicyRAG  # noqa: E402
 from src.schemas import EvalCase, EvalScores, RAGResult  # noqa: E402
 
 
 def load_cases(path: Path) -> list[EvalCase]:
-    text = path.read_text(encoding="utf-8")
-    if path.suffix.lower() == ".json":
-        payload = json.loads(text)
-        raw_cases = payload.get("cases", []) if isinstance(payload, dict) else payload
-    else:
-        payload = yaml.safe_load(text)
-        raw_cases = payload.get("cases", []) if isinstance(payload, dict) else payload
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    raw_cases = payload.get("cases", []) if isinstance(payload, dict) else payload
     return [EvalCase.model_validate(item) for item in raw_cases]
 
 

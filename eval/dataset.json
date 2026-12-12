@@ -239,6 +239,87 @@
       "notes": ""
     },
     {
+      "id": "withdraw_deadline",
+      "question": "What is the last day to withdraw from a course?",
+      "expected_refusal": false,
+      "expected_citations": [
+        {
+          "doc": "student_handbook.pdf",
+          "page": 3,
+          "section": "Academic Policies > Course Registration and Withdrawal"
+        },
+        {
+          "doc": "academic_calendar.pdf",
+          "page": 1,
+          "section": "Fall Semester 2024"
+        }
+      ],
+      "facts_all": [
+        "end of week 10",
+        "november 21, 2024"
+      ],
+      "facts_any": [],
+      "tags": [
+        "handbook",
+        "calendar",
+        "withdrawal"
+      ],
+      "notes": "General Week 10 rule from the handbook; Fall 2024 date from the calendar."
+    },
+    {
+      "id": "fall_registration",
+      "question": "When does Fall registration open?",
+      "expected_refusal": false,
+      "expected_citations": [
+        {
+          "doc": "student_handbook.pdf",
+          "page": 3,
+          "section": "Academic Policies > Course Registration and Withdrawal"
+        },
+        {
+          "doc": "academic_calendar.pdf",
+          "page": 1,
+          "section": "Fall Semester 2024"
+        }
+      ],
+      "facts_all": [
+        "may 10",
+        "july 15"
+      ],
+      "facts_any": [
+        "conflict",
+        "disagree"
+      ],
+      "tags": [
+        "handbook",
+        "calendar",
+        "registration"
+      ],
+      "notes": "The handbook says May 10 for Fall; the calendar says online registration runs July 15 to August 11, 2024. The answer must state both and note the conflict."
+    },
+    {
+      "id": "presidential_scholarship_or",
+      "question": "I have a 3.7 GPA, do I qualify for the Presidential Scholarship?",
+      "expected_refusal": false,
+      "expected_citations": [
+        {
+          "doc": "financial_aid.pdf",
+          "page": 2,
+          "section": "2. Scholarships > 2.1 Merit Scholarships"
+        }
+      ],
+      "facts_all": [
+        "3.95",
+        "1450"
+      ],
+      "facts_any": [],
+      "tags": [
+        "financial_aid",
+        "scholarships"
+      ],
+      "notes": "GPA 3.95, SAT 1450, ACT 33, or IB 40 are OR criteria; 3.7 GPA misses only the GPA option."
+    },
+    {
       "id": "oos_football",
       "question": "Who won the 2024 UEFA Champions League final?",
       "expected_refusal": true,

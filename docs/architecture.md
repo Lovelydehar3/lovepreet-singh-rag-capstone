@@ -140,7 +140,7 @@ evidence and the pipeline refuses.
 
 ## Evaluation
 
-`eval/cases.yaml` defines 15 cases: 11 in-scope (exact citation match and
+`eval/dataset.json` defines 18 cases: 14 in-scope (exact citation match and
 required facts) and 4 out-of-syllabus (must refuse). `eval/run_eval.py`
 writes JSON + Markdown per label in `eval/results/`. See
 [`eval/failure_case.md`](../eval/failure_case.md) for the failure write-up.

@@ -122,7 +122,7 @@ data/sample_queries.json   Sample queries with expected behavior
 data/source_manifest.json
 data/processed/        chunks.jsonl, ingest stats (rebuilt, gitignored)
 data/chroma/           persistent ChromaDB (rebuilt, gitignored)
-eval/                  dataset.json (15 ground-truth cases), cases.yaml (legacy), run_eval.py, results/
+eval/                  dataset.json (18 ground-truth cases), run_eval.py, results/
 logs/traces/           local JSON trace fallbacks
 scripts/               fetch_data.py, sync_langfuse_prompts.py
 src/                   config, schemas, prompts, engine, graph, filters, retriever,
@@ -141,8 +141,7 @@ Final run: **15/15 (100%)** - 11/11 in-scope, 11/11 exact citation matches,
 
 Failure details: [`eval/failure_case.md`](eval/failure_case.md).
 
-The evaluation dataset is `eval/dataset.json` (also mirrored from
-`eval/cases.yaml`). When Langfuse keys are set, `eval/run_eval.py`
+The evaluation dataset is `eval/dataset.json`. When Langfuse keys are set, `eval/run_eval.py`
 pushes the dataset (items + numeric scores: `overall_pass`,
 `citation_exact`, `refusal_correct`, `facts_correct`) to the Langfuse
 dataset `campus-policy-rag-eval`.
