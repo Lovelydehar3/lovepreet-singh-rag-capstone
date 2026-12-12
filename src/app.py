@@ -27,13 +27,9 @@ st.set_page_config(
 
 CSS = """
 <style>
-  .block-container { max-width: 1100px; padding-top: 2rem; }
+  .block-container { max-width: 1100px; padding-top: 3.75rem; }
   h1, h2, h3 { letter-spacing: -0.02em; }
-  .cp-kicker {
-    text-transform: uppercase; letter-spacing: .14em; font-size: .72rem;
-    color: #6b7280; font-weight: 700; margin-bottom: .35rem;
-  }
-  .cp-sub { color: #4b5563; margin-top: -.6rem; }
+  .cp-sub { color: #9ca3af; margin-top: -.6rem; }
   .cp-answer { font-size: 1.04rem; line-height: 1.65; }
   .cp-meta { color: #6b7280; font-size: .82rem; }
   .cp-card-title { font-weight: 700; margin-bottom: .15rem; }
@@ -133,7 +129,6 @@ def _diagnostics(result: RAGResult) -> None:
 
 settings = get_settings()
 
-st.markdown("<div class='cp-kicker'>Cendara University &middot; Evidence-grounded</div>", unsafe_allow_html=True)
 st.title("Campus Policy & Exam Rules Q&A")
 st.markdown(
     "<p class='cp-sub'>Answers come only from nine indexed university PDFs. "
@@ -188,9 +183,7 @@ with st.form("ask_form", clear_on_submit=False):
         height=90,
         label_visibility="collapsed",
     )
-    col_a, col_b = st.columns([1, 5])
-    submitted = col_a.form_submit_button("Ask", type="primary")
-    col_b.caption("Answers are limited to the indexed Cendara PDFs.")
+    submitted = st.form_submit_button("Ask", type="primary")
 
 st.markdown("**Try an example**")
 example_cols = st.columns(len(examples))

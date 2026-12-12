@@ -20,6 +20,33 @@ Batch 17)
 
 - GitHub: <https://github.com/Lovelydehar3>
 - LinkedIn: <https://www.linkedin.com/in/lovepreet-singh-6200c8287>
+## Track & Topic (declaration)
+
+- **Track:** RAG (standalone)
+- **Topic:** Campus Policy & Exam Rules Q&A
+- **Orchestration pattern:** Metadata-Filtered RAG + Citation Verifier (LangGraph)
+- **Ollama model:** `qwen3:4b` (`num_ctx=8192`) + `nomic-embed-text` embeddings
+- **Demo video (10 min):** <PASTE GOOGLE DRIVE LINK - "Anyone with the link can view">
+
+## One-command run
+
+```powershell
+ollama pull qwen3:4b; ollama pull nomic-embed-text; python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -e ".[dev]"; copy .env.example .env; .\.venv\Scripts\python.exe -m src.rag.ingest --reset; .\.venv\Scripts\streamlit.exe run src/app.py
+```
+
+(Ollama must be running: `ollama serve`. Add Langfuse keys to `.env` for tracing.)
+
+## Langfuse trace & eval proof summary
+
+| Item | Result | Where |
+| --- | --- | --- |
+| Eval dataset | 15 cases (11 in-scope, 4 out-of-syllabus) | `eval/dataset.json` |
+| Overall pass | 15/15 (100%) | `eval/results/final.md` |
+| Exact section/page citation match | 11/11 | `eval/results/final.json` |
+| Out-of-syllabus refusal | 4/4 | `eval/results/final.json` |
+| Langfuse Dataset run | `campus-policy-rag-eval` > run `final` | `python -m eval.langfuse_run --label final` |
+| Trace tree / latency / tokens / eval dashboard | screenshots | `docs/langfuse_traces/` |
+| Failure -> fix (with before/after traces) | 2 cases | `eval/failure_case.md` |
 
 ## Stack
 

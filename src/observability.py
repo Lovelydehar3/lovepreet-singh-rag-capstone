@@ -152,11 +152,15 @@ class QueryTrace:
         try:
             from langfuse import propagate_attributes
             from langfuse.langchain import CallbackHandler
+            from opentelemetry import trace as otel_trace
 
             self.langfuse_client = get_langfuse_client(self.settings)
             if self.langfuse_client is None:
                 return self
 
+            nested_in_trace = (
+                otel_trace.get_current_span().get_span_context().is_valid
+            )
             self._span_cm = self.langfuse_client.start_as_current_observation(
                 name="campus-policy-query",
                 as_type="span",
@@ -172,13 +176,16 @@ class QueryTrace:
             if getattr(self._root, "trace_id", None):
                 self.trace_id = str(self._root.trace_id)
 
-            self._propagate_cm = propagate_attributes(
-                session_id=self.session_id,
-                tags=self.tags,
-                trace_name="campus-policy-query",
-                environment=self.settings.app_env,
-                version=self.settings.prompt_version,
-            )
+            propagate_kwargs: dict[str, Any] = {
+                "session_id": self.session_id,
+                "tags": self.tags,
+                "environment": self.settings.app_env,
+                "version": self.settings.prompt_version,
+            }
+            if not nested_in_trace:
+                propagate_kwargs["trace_name"] = "campus-policy-query"
+
+            self._propagate_cm = propagate_attributes(**propagate_kwargs)
             self._propagate_cm.__enter__()
 
             self.langfuse_handler = CallbackHandler(

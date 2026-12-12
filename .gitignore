@@ -22,3 +22,4 @@ dist/
 # Rebuild inputs (PDFs, source manifest, processed chunks, Chroma index)
 data/processed/
 data/chroma/
+logs/
