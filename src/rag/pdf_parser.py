@@ -14,6 +14,7 @@ inventing a section.
 from __future__ import annotations
 
 import json
+import logging
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -32,6 +33,17 @@ from src.rag.text import (
 )
 from src.schemas import Chunk
 
+logger = logging.getLogger(__name__)
+
+_ENTRY_WRAP = "\x00"
+_MONTH_RE = re.compile(
+    r"\b(?:January|February|March|April|May|June|July|August|September|"
+    r"October|November|December)\b",
+    re.IGNORECASE,
+)
+_YEAR_END_RE = re.compile(r"\b(?:19|20)\d{2}\s*$")
+_YEAR_ONLY_RE = re.compile(r"^(?:19|20)\d{2}$")
+
 
 @dataclass
 class PageSection:
@@ -49,12 +61,19 @@ class ParseStats:
     missing_hints: list[str]
 
 
+def _clean_extracted_text(text: str) -> str:
+    """Repair the missing-glyph code point used for ``>=`` in the PDFs."""
+    return (text or "").replace("\uffff", "≥")
+
+
 def _block_text(block: dict[str, Any]) -> tuple[str, float]:
     lines = []
     max_size = 0.0
     for line in block.get("lines", []):
         spans = line.get("spans", [])
-        line_text = "".join(span.get("text", "") for span in spans).strip()
+        line_text = _clean_extracted_text(
+            "".join(span.get("text", "") for span in spans)
+        ).strip()
         if line_text:
             lines.append(line_text)
         for span in spans:
@@ -68,7 +87,244 @@ def _block_text(block: dict[str, Any]) -> tuple[str, float]:
         text = " | ".join(lines)
     else:
         text = join_lines(lines)
-    return normalize_text(text), max_size
+    return normalize_text(_clean_extracted_text(text)), max_size
+
+
+def _cell_lines(cell: str | None) -> list[str]:
+    return [
+        line.strip()
+        for line in _clean_extracted_text(cell or "").splitlines()
+        if line.strip()
+    ]
+
+
+def _date_complete(text: str) -> bool:
+    value = text.strip()
+    return bool(
+        _MONTH_RE.search(value)
+        and _YEAR_END_RE.search(value)
+        and not value.endswith((",", "-", "–", "—"))
+    )
+
+
+def _event_incomplete(text: str) -> bool:
+    return text.count("(") > text.count(")")
+
+
+def _is_event_continuation(text: str) -> bool:
+    value = text.strip()
+    return bool(value) and (value[0] in "([{" or value[0].islower())
+
+
+def _row_text(row: tuple[str | None, ...]) -> str:
+    lines: list[str] = []
+    for cell in row:
+        lines.extend(_cell_lines(cell))
+    return " | ".join(lines)
+
+
+def _table_text(rows: list[tuple[str | None, ...]]) -> str:
+    return "\n".join(text for row in rows if (text := _row_text(row)))
+
+
+def _is_date_event_table(rows: list[tuple[str | None, ...]]) -> bool:
+    if not rows or len(rows[0]) < 2:
+        return False
+    header = [
+        normalize_heading(_clean_extracted_text(cell or "")) for cell in rows[0][:2]
+    ]
+    return header == ["date", "event"]
+
+
+def _pair_table_rows(
+    rows: list[tuple[str | None, ...]], page_number: int
+) -> list[str] | None:
+    """Pair Date/Event cells into ``Event: Date`` entries.
+
+    Continuation lines are merged across rows before pairing. If any row cannot
+    be paired exactly, that row is emitted as its original text and a warning is
+    logged; if a continuation is left dangling, the whole table falls back.
+    """
+    if not _is_date_event_table(rows):
+        return None
+
+    dates_by_row: dict[int, list[str]] = {}
+    events_by_row: dict[int, list[str]] = {}
+    raw_rows: dict[int, str] = {}
+    pending_date = ""
+    pending_date_row: int | None = None
+    pending_event = ""
+    pending_event_row: int | None = None
+    last_event_row: int | None = None
+
+    for row_index, row in enumerate(rows[1:], start=1):
+        raw_rows[row_index] = _row_text(row)
+        date_lines = _cell_lines(row[0] if len(row) > 0 else "")
+        event_lines = _cell_lines(row[1] if len(row) > 1 else "")
+
+        for line in date_lines:
+            if pending_date:
+                pending_date = f"{pending_date} {line}".strip()
+                if _date_complete(pending_date):
+                    dates_by_row.setdefault(pending_date_row, []).append(pending_date)
+                    pending_date = ""
+                    pending_date_row = None
+                continue
+            if _YEAR_ONLY_RE.fullmatch(line):
+                logger.warning(
+                    "Date/Event table on page %d has an orphan year %r",
+                    page_number,
+                    line,
+                )
+                return None
+            if _date_complete(line):
+                dates_by_row.setdefault(row_index, []).append(line)
+            else:
+                pending_date = line
+                pending_date_row = row_index
+
+        for line in event_lines:
+            if pending_event:
+                pending_event = f"{pending_event} {line}".strip()
+                if not _event_incomplete(pending_event):
+                    events_by_row.setdefault(pending_event_row, []).append(pending_event)
+                    last_event_row = pending_event_row
+                    pending_event = ""
+                    pending_event_row = None
+                continue
+            if _is_event_continuation(line) and last_event_row is not None:
+                events = events_by_row[last_event_row]
+                events[-1] = f"{events[-1]} {line}".strip()
+                continue
+            if _event_incomplete(line):
+                pending_event = line
+                pending_event_row = row_index
+            else:
+                events_by_row.setdefault(row_index, []).append(line)
+                last_event_row = row_index
+
+    if pending_date or pending_event:
+        logger.warning(
+            "Date/Event table on page %d has an unpaired continuation "
+            "(date=%r, event=%r); using the original table text",
+            page_number,
+            pending_date,
+            pending_event,
+        )
+        return None
+
+    entries: list[str] = []
+    for row_index in sorted(set(dates_by_row) | set(events_by_row)):
+        dates = dates_by_row.get(row_index, [])
+        events = events_by_row.get(row_index, [])
+        if len(dates) != len(events):
+            logger.warning(
+                "Date/Event table on page %d row %d cannot pair %d dates with "
+                "%d events; using the original row text",
+                page_number,
+                row_index,
+                len(dates),
+                len(events),
+            )
+            fallback = raw_rows.get(row_index, "")
+            if fallback:
+                entries.append(fallback)
+            continue
+        entries.extend(
+            f"{event}: {date}" for date, event in zip(dates, events, strict=True)
+        )
+    return entries or None
+
+
+@dataclass
+class DateEventTable:
+    bbox: tuple[float, float, float, float]
+    entries: list[str]
+
+
+def _table_for_block(
+    block_bbox: tuple[float, float, float, float], tables: list[DateEventTable]
+) -> int | None:
+    ax0, ay0, ax1, ay1 = block_bbox
+    for index, table in enumerate(tables):
+        bx0, by0, bx1, by1 = table.bbox
+        if ax0 < bx1 and ax1 > bx0 and ay0 < by1 and ay1 > by0:
+            return index
+    return None
+
+
+def _date_event_tables(page: pymupdf.Page, page_number: int) -> list[DateEventTable]:
+    """Return paired Date/Event tables; other tables are left untouched."""
+    tables: list[DateEventTable] = []
+    for table in page.find_tables().tables:
+        rows = table.extract()
+        if not _is_date_event_table(rows):
+            continue
+        entries = _pair_table_rows(rows, page_number)
+        if entries is None:
+            fallback = _table_text(rows)
+            if not fallback:
+                continue
+            logger.warning(
+                "Date/Event table on page %d could not be paired exactly; "
+                "using its original text",
+                page_number,
+            )
+            entries = [fallback]
+        tables.append(
+            DateEventTable(
+                bbox=tuple(float(value) for value in table.bbox),
+                entries=entries,
+            )
+        )
+    return tables
+
+
+def _wrap_entries(entries: list[str]) -> str:
+    return "".join(f"{_ENTRY_WRAP}{entry}{_ENTRY_WRAP}" for entry in entries)
+
+
+def _pack_units(units: list[str], target_chars: int) -> list[str]:
+    chunks: list[str] = []
+    current: list[str] = []
+    current_len = 0
+    for raw_unit in units:
+        unit = raw_unit.strip()
+        if not unit:
+            continue
+        added = len(unit) + (2 if current else 0)
+        if current and current_len + added > target_chars:
+            chunks.append("\n\n".join(current))
+            current = [unit]
+            current_len = len(unit)
+        else:
+            current.append(unit)
+            current_len += added
+    if current:
+        chunks.append("\n\n".join(current))
+    return chunks
+
+
+def _chunk_section_text(
+    text: str, target_chars: int = 900, overlap_chars: int = 150
+) -> list[str]:
+    """Chunk prose normally while keeping wrapped table entries atomic."""
+    if _ENTRY_WRAP not in text:
+        return chunk_text(text, target_chars=target_chars, overlap_chars=overlap_chars)
+
+    units: list[str] = []
+    for index, part in enumerate(text.split(_ENTRY_WRAP)):
+        part = part.strip()
+        if not part:
+            continue
+        if index % 2:
+            units.append(part)
+        else:
+            units.extend(
+                chunk_text(part, target_chars=target_chars, overlap_chars=overlap_chars)
+            )
+    return _pack_units(units, target_chars)
+
 
 
 def _is_footer(text: str, y0: float, page_height: float) -> bool:
@@ -149,6 +405,8 @@ def parse_pdf(doc: dict[str, Any], settings: Settings | None = None) -> tuple[li
                 if block.get("type") == 0
             ]
             page_height = float(page.rect.height)
+            tables = _date_event_tables(page, page_index + 1)
+            used_tables: set[int] = set()
             buffer: list[str] = []
 
             def flush(page_number: int, section_stack: list[tuple[int, str]]) -> None:
@@ -172,6 +430,15 @@ def parse_pdf(doc: dict[str, Any], settings: Settings | None = None) -> tuple[li
 
                 y0 = float(block.get("bbox", (0, 0, 0, 0))[1])
                 if _is_footer(text, y0, page_height):
+                    continue
+
+                table_index = _table_for_block(
+                    tuple(block.get("bbox", (0, 0, 0, 0))), tables
+                )
+                if table_index is not None:
+                    if table_index not in used_tables:
+                        used_tables.add(table_index)
+                        buffer.append(_wrap_entries(tables[table_index].entries))
                     continue
 
                 level = _detect_heading(
@@ -227,7 +494,7 @@ def parse_pdf(doc: dict[str, Any], settings: Settings | None = None) -> tuple[li
 
         section_keys.add(path)
         category = assign_category(doc, path)
-        for piece in chunk_text(text, target_chars=900, overlap_chars=150):
+        for piece in _chunk_section_text(text, target_chars=900, overlap_chars=150):
             dedupe_key = normalize_heading(piece)
             if not dedupe_key or dedupe_key in seen_text:
                 continue
