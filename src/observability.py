@@ -290,6 +290,7 @@ class QueryTrace:
                             "retrieval_latency_ms": result.timings.retrieval_ms,
                             "retrieval_top_score": result.retrieval_top_score,
                             "retrieval_attempts": result.retrieval_attempts,
+                            "retrieval_rescued": result.retrieval_rescued,
                             "top_k_chunks": [
                                 {
                                     "source_id": chunk.source_id,

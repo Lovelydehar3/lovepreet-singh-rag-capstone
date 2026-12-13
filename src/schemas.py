@@ -188,6 +188,7 @@ class RAGResult(BaseModel):
     filter_relaxed: bool = False
     retrieval_top_score: float = 0.0
     retrieval_attempts: list[dict[str, Any]] = Field(default_factory=list)
+    retrieval_rescued: list[dict[str, Any]] = Field(default_factory=list)
     scope_blocked: bool = False
     scope_reason: str = ""
     verification: VerificationResult = Field(default_factory=VerificationResult)

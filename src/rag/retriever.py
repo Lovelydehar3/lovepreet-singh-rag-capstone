@@ -36,6 +36,7 @@ class RetrievalOutcome:
     top_score: float = 0.0
     satisfied: bool = False
     attempts: list[RetrievalAttempt] = field(default_factory=list)
+    rescued: list[dict] = field(default_factory=list)
     latency_ms: float = 0.0
 
 
@@ -156,6 +157,57 @@ top similarity. Otherwise the unfiltered candidates win and the outcome is
 marked as relaxed. This is deterministic and cheap: the query embedding is
 reused for every stage.
 """
+
+
+def _row_chunk_id(row: dict) -> str:
+    metadata = row.get("metadata") or {}
+    return str(metadata.get("chunk_id") or row.get("chunk_id", ""))
+
+
+def _select_with_rescue(
+    selected_rows: list[dict],
+    unfiltered_rows: list[dict],
+    *,
+    top_k: int,
+    min_relevance: float,
+) -> tuple[list[dict], list[dict]]:
+    """Add strong global candidates that the metadata filter excluded.
+
+    The rescue is intentionally narrow: only the global top-3 are considered,
+    they must beat both the relevance floor and the weakest currently selected
+    row, and duplicates are ignored. Rescued rows replace the lowest-ranked
+    filtered rows when the combined list exceeds ``top_k``.
+    """
+    if not selected_rows:
+        return [], []
+
+    floor = min(row["score"] for row in selected_rows)
+    selected_ids = {_row_chunk_id(row) for row in selected_rows}
+    rescued: list[dict] = []
+    for row in sorted(
+        unfiltered_rows, key=lambda item: item["score"], reverse=True
+    )[:3]:
+        chunk_id = _row_chunk_id(row)
+        if chunk_id in selected_ids:
+            continue
+        if row["score"] <= min_relevance or row["score"] <= floor:
+            continue
+        rescued.append(row)
+        selected_ids.add(chunk_id)
+
+    if not rescued:
+        return selected_rows, []
+
+    overflow = len(selected_rows) + len(rescued) - top_k
+    kept_filtered = selected_rows
+    if overflow > 0:
+        kept_filtered = sorted(
+            selected_rows, key=lambda row: row["score"]
+        )[overflow:]
+    combined = sorted(
+        kept_filtered + rescued, key=lambda row: row["score"], reverse=True
+    )
+    return combined[:top_k], rescued
 
 
 class Retriever:
@@ -284,11 +336,36 @@ class Retriever:
 
             if chosen is not None:
                 stage, _, rows, top_score = chosen
-                outcome.chunks = self._to_chunks(rows[:top_k], filters)
+                selected_rows = rows[:top_k]
+                rescued_ids: set[str] = set()
+                if stage != "unfiltered":
+                    unfiltered_rows = next(
+                        (
+                            candidate_rows
+                            for label, _, candidate_rows, _ in evaluations
+                            if label == "unfiltered"
+                        ),
+                        [],
+                    )
+                    selected_rows, rescued = _select_with_rescue(
+                        selected_rows,
+                        unfiltered_rows,
+                        top_k=top_k,
+                        min_relevance=min_relevance,
+                    )
+                    rescued_ids = {_row_chunk_id(row) for row in rescued}
+                outcome.chunks = self._to_chunks(
+                    selected_rows, filters, no_boost_ids=rescued_ids
+                )
                 outcome.stage = stage
                 outcome.relaxed = stage != stages[0][0]
                 outcome.top_score = top_score
                 outcome.satisfied = True
+                outcome.rescued = [
+                    {"chunk_id": chunk.chunk_id, "score": chunk.score}
+                    for chunk in outcome.chunks
+                    if chunk.chunk_id in rescued_ids
+                ]
             else:
                 best = max(evaluations, key=lambda item: item[3], default=None)
                 if best is not None:
@@ -319,18 +396,26 @@ class Retriever:
                     "top_score": round(outcome.top_score, 4),
                     "latency_ms": round(outcome.latency_ms, 2),
                     "attempts": [asdict(attempt) for attempt in outcome.attempts],
+                    "rescued": outcome.rescued,
                 },
             )
             return outcome
 
     def _to_chunks(
-        self, rows: list[dict], filters: FilterDecision
+        self,
+        rows: list[dict],
+        filters: FilterDecision,
+        *,
+        no_boost_ids: set[str] | None = None,
     ) -> list[RetrievedChunk]:
         if not rows:
             return []
+        no_boost_ids = no_boost_ids or set()
         if filters.sections and not filters.strict_sections:
             wanted = {section.casefold() for section in filters.sections}
             for row in rows:
+                if _row_chunk_id(row) in no_boost_ids:
+                    continue
                 if str(row["metadata"].get("section_leaf", "")).casefold() in wanted:
                     row["score"] = min(1.0, row["score"] + 0.04)
         rows = sorted(rows, key=lambda row: row["score"], reverse=True)

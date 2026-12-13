@@ -66,6 +66,7 @@ class RAGState(TypedDict, total=False):
 
     chunks: list[RetrievedChunk]
     retrieval_top_score: float
+    retrieval_rescued: list[dict[str, Any]]
     retrieval_ms: float
 
     answer: str
@@ -186,6 +187,7 @@ def build_graph(
             return {
                 "chunks": [],
                 "retrieval_top_score": 0.0,
+                "retrieval_rescued": [],
                 "retrieval_ms": 0.0,
                 "filter_attempts": [],
                 "refusal": True,
@@ -202,6 +204,7 @@ def build_graph(
             "filter_relaxed": outcome.relaxed,
             "filter_attempts": attempts,
             "retrieval_top_score": round(outcome.top_score, 4),
+            "retrieval_rescued": outcome.rescued,
             "retrieval_ms": round(outcome.latency_ms, 2),
         }
         if not enough_evidence:
@@ -428,6 +431,7 @@ def initial_state(question: str, session_id: str, tags: list[str]) -> RAGState:
         "citations": [],
         "repair_attempts": 0,
         "filter_attempts": [],
+        "retrieval_rescued": [],
         "refusal": False,
         "refusal_reason": "",
         "answer": "",

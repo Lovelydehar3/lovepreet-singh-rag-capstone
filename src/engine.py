@@ -159,6 +159,7 @@ class PolicyRAG:
             filter_relaxed=bool(state.get("filter_relaxed")),
             retrieval_top_score=float(state.get("retrieval_top_score") or 0.0),
             retrieval_attempts=list(state.get("filter_attempts") or []),
+            retrieval_rescued=list(state.get("retrieval_rescued") or []),
             scope_blocked=bool(state.get("scope_blocked")),
             scope_reason=str(state.get("scope_reason") or ""),
             verification=verification,

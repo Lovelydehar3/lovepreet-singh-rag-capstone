@@ -57,6 +57,7 @@ class _FakeRetriever:
                         latency_ms=3.2,
                     )
                 ],
+                rescued=[{"chunk_id": self.chunk.chunk_id, "score": self.chunk.score}],
                 latency_ms=5.0,
             )
             obs.update(
@@ -121,6 +122,9 @@ def test_local_json_trace_written_when_langfuse_disabled(tmp_path, chunk_factory
     payload = json.loads(open(result.trace_path, encoding="utf-8").read())
     assert payload["langfuse"]["enabled"] is False
     assert payload["session_id"] == "test-session-local"
+    assert payload["result"]["retrieval_rescued"] == [
+        {"chunk_id": chunk.chunk_id, "score": chunk.score}
+    ]
 
 
 def test_langfuse_trace_hierarchy_attributes_and_scores(tmp_path, monkeypatch, chunk_factory):
