@@ -11,9 +11,17 @@ from src.schemas import Citation, EvalCase, RAGResult
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def _cases() -> list[EvalCase]:
-    payload = json.loads((ROOT / "eval" / "dataset.json").read_text(encoding="utf-8"))
+def _load_cases(filename: str) -> list[EvalCase]:
+    payload = json.loads((ROOT / "eval" / filename).read_text(encoding="utf-8"))
     return [EvalCase.model_validate(item) for item in payload["cases"]]
+
+
+def _cases() -> list[EvalCase]:
+    return _load_cases("dataset.json")
+
+
+def _hard_cases() -> list[EvalCase]:
+    return _load_cases("hard_cases.json")
 
 
 def _citation(
@@ -38,12 +46,12 @@ def _citation(
 
 def test_case_suite_shape_and_ground_truth_documents():
     cases = _cases()
-    assert len(cases) == 18
-    assert len({case.id for case in cases}) == 18
+    assert len(cases) == 15
+    assert len({case.id for case in cases}) == 15
 
     in_scope = [case for case in cases if not case.expected_refusal]
     refusals = [case for case in cases if case.expected_refusal]
-    assert len(in_scope) == 14
+    assert len(in_scope) == 11
     assert len(refusals) == 4
 
     manifest = json.loads(
@@ -61,6 +69,17 @@ def test_case_suite_shape_and_ground_truth_documents():
 
     for case in refusals:
         assert not case.expected_citations, case.id
+
+
+def test_hard_cases_are_split_out():
+    hard_cases = _hard_cases()
+    assert len(hard_cases) == 3
+    assert {case.id for case in hard_cases} == {
+        "withdraw_deadline",
+        "fall_registration",
+        "presidential_scholarship_or",
+    }
+    assert not ({case.id for case in hard_cases} & {case.id for case in _cases()})
 
 
 def test_in_scope_case_passes_with_exact_citation_and_fact():

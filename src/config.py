@@ -121,7 +121,7 @@ class Settings:
         return cls(
             root=ROOT,
             ollama_base_url=os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434"),
-            ollama_model=os.getenv("OLLAMA_MODEL", "qwen3:4b"),
+            ollama_model=os.getenv("OLLAMA_MODEL", "qwen3:4b-instruct"),
             ollama_embed_model=os.getenv("OLLAMA_EMBED_MODEL", "nomic-embed-text"),
             ollama_num_ctx=_int("OLLAMA_NUM_CTX", 8192),
             ollama_temperature=_float("OLLAMA_TEMPERATURE", 0.1),
