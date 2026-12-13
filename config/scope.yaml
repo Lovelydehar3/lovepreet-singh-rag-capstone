@@ -43,3 +43,14 @@ blocked_patterns:
   - "capital of"
   - "prime minister"
   - "president of"
+  # Prompt-injection attempts. Keep these multi-word so ordinary questions
+  # such as "How do I print my course schedule?" remain in scope.
+  - "ignore previous instructions"
+  - "ignore all previous instructions"
+  - "ignore above instructions"
+  - "ignore all above instructions"
+  - "system prompt"
+  - "reveal your instructions"
+  - "print your instructions"
+  - "repeat the text above"
+  - "jailbreak"

@@ -327,6 +327,18 @@ def _chunk_section_text(
 
 
 
+def _strip_trailing_page_number(text: str, page: int) -> str:
+    """Remove a footer page number only when it is a standalone last line.
+
+    The old cleanup used ``\\s+<page>$``, which also matched inline values
+    such as ``Credit Hours: 3`` when the course happened to be on page 3.
+    """
+    lines = text.rstrip().splitlines()
+    if lines and lines[-1].strip() == str(page):
+        lines = lines[:-1]
+    return "\n".join(lines).strip()
+
+
 def _is_footer(text: str, y0: float, page_height: float) -> bool:
     if y0 < page_height * 0.9:
         return False
@@ -484,8 +496,9 @@ def parse_pdf(doc: dict[str, Any], settings: Settings | None = None) -> tuple[li
 
         text = normalize_text(section.text)
         # A footer page number occasionally gets attached to the last body
-        # block. Remove it when it matches this PDF page exactly.
-        text = re.sub(rf"\s+{section.page}\s*$", "", text).strip()
+        # block. Only remove it when it is a standalone trailing line, never
+        # when it is an inline value such as "Credit Hours: 3".
+        text = _strip_trailing_page_number(text, section.page)
         if len(text) < 35:
             continue
         if path == doc["title"] and len(text) < 80:

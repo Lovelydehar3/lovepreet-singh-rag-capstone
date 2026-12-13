@@ -52,6 +52,58 @@ def test_section_mention_must_be_in_cited_evidence(chunk_factory):
     assert any("Section names" in issue for issue in result.issues)
 
 
+def test_section_mention_in_cited_text_passes(chunk_factory):
+    cited = chunk_factory(
+        section_path=(
+            "Undergraduate Program - B.Sc. in Computer Science > Electives by Track"
+        ),
+        section_leaf="Electives by Track",
+        text=(
+            "Cybersecurity • CS460: Ethical Hacking and Penetration Testing • "
+            "CS466: Network Security and Forensics"
+        ),
+    )
+    uncited = chunk_factory(
+        "S2",
+        section_path=(
+            "Undergraduate Program - B.Sc. in Computer Science > "
+            "CS460: Ethical Hacking and Penetration Testing"
+        ),
+        section_leaf="CS460: Ethical Hacking and Penetration Testing",
+    )
+    result = verify_answer(
+        "The Cybersecurity track includes CS460: Ethical Hacking and "
+        "Penetration Testing [S1].",
+        [cited, uncited],
+    )
+    assert result.passed, result.issues
+
+
+def test_office_name_in_cited_text_passes(chunk_factory):
+    cited = chunk_factory(
+        section_path="Safety & Security",
+        section_leaf="Safety & Security",
+        text=(
+            "• Campus Safety Office: Located in Willows Student Center (open 24/7) "
+            "• Emergency Contacts: (473) 555-0111"
+        ),
+    )
+    uncited = chunk_factory(
+        "S2",
+        doc_id="international_student_guide",
+        filename="international_student_guide.pdf",
+        page=6,
+        section_path="5. Health, Wellness, and Safety > Campus Safety",
+        section_leaf="Campus Safety",
+    )
+    result = verify_answer(
+        "The emergency number is (473) 555-0111 [S1]. "
+        "It is listed for the Campus Safety Office [S1].",
+        [cited, uncited],
+    )
+    assert result.passed, result.issues
+
+
 def test_document_mention_must_match_cited_source(chunk_factory):
     result = verify_answer(
         "According to the Academic Calendar, finals are in May [S1].",

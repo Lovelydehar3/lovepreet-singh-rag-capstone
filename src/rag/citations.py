@@ -172,8 +172,13 @@ def verify_answer(
         all_cited_sections = set()
         for chunk in cited_chunks:
             all_cited_sections.update(_section_variants(chunk))
+        # A section-like phrase can legitimately appear in the body of a cited
+        # chunk even when another retrieved chunk uses it as its section name.
+        cited_text = normalize_heading(" ".join(chunk.text for chunk in cited_chunks))
         unsupported_sections = [
-            section for section in section_mentions if section not in all_cited_sections
+            section
+            for section in section_mentions
+            if section not in all_cited_sections and section not in cited_text
         ]
         if unsupported_sections:
             result.issues.append(
