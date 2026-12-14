@@ -90,15 +90,6 @@ def join_lines(lines: list[str]) -> str:
     return result
 
 
-def split_sentences(text: str) -> list[str]:
-    """Lightweight sentence splitter; good enough for chunk boundaries."""
-    text = re.sub(r"\s+", " ", text).strip()
-    if not text:
-        return []
-    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])", text)
-    return [part.strip() for part in parts if part.strip()]
-
-
 def chunk_text(text: str, target_chars: int = 900, overlap_chars: int = 150) -> list[str]:
     """Split text into page-local, sentence-aware chunks with character overlap."""
     text = normalize_text(text)
@@ -140,13 +131,3 @@ def truncate(text: str, limit: int = 320) -> str:
     if len(text) <= limit:
         return text
     return text[: limit - 1].rstrip() + "..."
-
-
-def compact(value: str) -> str:
-    """Normalize text for deterministic answer/fact comparisons."""
-    value = normalize_text(value).casefold()
-    value = value.replace("-", "-").replace("–", "-")
-    value = re.sub(r"\s*-\s*", "-", value)
-    value = re.sub(r"\s+", " ", value)
-    value = re.sub(r"[^a-z0-9%.,;:/\- ]+", "", value)
-    return value.strip()

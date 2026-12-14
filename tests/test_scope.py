@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 
 from src.config import get_settings
-from src.rag.scope import check_scope, is_greeting, load_scope_config
+from src.rag.scope import check_scope, load_scope_config
 
 
 def test_allied_institution_is_blocked():
@@ -50,11 +50,6 @@ def test_print_course_schedule_is_allowed():
 def test_empty_question_is_blocked():
     decision = check_scope("   ")
     assert decision.blocked
-
-
-def test_greeting_detection():
-    assert is_greeting("Hello, can you help me?")
-    assert not is_greeting("What is the attendance policy?")
 
 
 def test_load_scope_config_caches_per_path(tmp_path):

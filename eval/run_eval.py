@@ -51,16 +51,6 @@ def normalize(text: str) -> str:
     return " ".join((text or "").casefold().split())
 
 
-def _citation_matches(
-    result: RAGResult, expected_doc: str, expected_page: int
-) -> list[Any]:
-    return [
-        citation
-        for citation in result.citations
-        if citation.filename == expected_doc and citation.page == expected_page
-    ]
-
-
 def score_case(case: EvalCase, result: RAGResult) -> EvalScores:
     details: list[str] = []
     answer = normalize(result.answer)

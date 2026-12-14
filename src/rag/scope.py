@@ -11,18 +11,6 @@ import yaml
 from src.config import Settings, get_settings
 from src.schemas import ScopeDecision
 
-SCOPE_MESSAGE = (
-    "I can only answer questions grounded in the Cendara University policy "
-    "corpus (academic policies, exams, calendar, enrollment, fees, financial "
-    "aid, programs, and international student guidance). I do not have a "
-    "source for this question, so I will not invent an answer."
-)
-
-GREETING_PATTERN = re.compile(
-    r"^\s*(hi|hello|hey|good (morning|afternoon|evening)|namaste)\b",
-    re.IGNORECASE,
-)
-
 
 @lru_cache(maxsize=4)
 def _load_scope_file(path: str) -> dict:
@@ -68,7 +56,3 @@ def check_scope(question: str, settings: Settings | None = None) -> ScopeDecisio
             )
 
     return ScopeDecision(blocked=False)
-
-
-def is_greeting(question: str) -> bool:
-    return bool(GREETING_PATTERN.search(question.strip()))

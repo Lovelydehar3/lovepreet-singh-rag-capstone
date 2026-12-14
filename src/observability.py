@@ -350,12 +350,3 @@ class QueryTrace:
         path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
         self.trace_path = path
 
-
-def latest_trace_files(settings: Settings | None = None, limit: int = 10) -> list[Path]:
-    settings = settings or get_settings()
-    files = sorted(
-        settings.trace_dir.glob("trace_*.json"),
-        key=lambda path: path.stat().st_mtime,
-        reverse=True,
-    )
-    return files[:limit]

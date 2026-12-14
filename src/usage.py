@@ -22,10 +22,3 @@ def usage_from_message(message: Any) -> TokenUsage:
         completion_tokens=completion,
         total_tokens=total,
     )
-
-
-def merge_usage(*usages: TokenUsage) -> TokenUsage:
-    result = TokenUsage()
-    for usage in usages:
-        result = result.merge(usage)
-    return result

@@ -5,13 +5,11 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from functools import lru_cache
-from pathlib import Path
 from typing import Any
 
 import yaml
 
 from src.config import Settings, get_settings
-from src.rag.text import normalize_heading
 
 
 @dataclass(frozen=True)
@@ -114,10 +112,6 @@ def section_catalog(settings: Settings | None = None) -> tuple[SectionEntry, ...
     )
 
 
-def clear_corpus_cache() -> None:
-    section_catalog.cache_clear()
-
-
 def corpus_stats(settings: Settings | None = None) -> CorpusStats:
     settings = settings or get_settings()
     manifest = load_manifest(settings)
@@ -137,19 +131,3 @@ def corpus_stats(settings: Settings | None = None) -> CorpusStats:
         chunks=chunk_count,
         sections=len(section_keys),
     )
-
-
-def find_sections_for_text(text: str, limit: int = 8) -> list[SectionEntry]:
-    needle = normalize_heading(text)
-    matches = [
-        entry
-        for entry in section_catalog()
-        if needle and needle in normalize_heading(entry.section_path)
-    ]
-    return matches[:limit]
-
-
-def document_path(doc_id: str, settings: Settings | None = None) -> Path:
-    settings = settings or get_settings()
-    doc = get_document(doc_id, settings)
-    return settings.raw_dir / doc["filename"]

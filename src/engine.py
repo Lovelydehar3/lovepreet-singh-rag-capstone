@@ -6,7 +6,6 @@ import logging
 import time
 import uuid
 from dataclasses import dataclass
-from functools import lru_cache
 
 from src.config import Settings, get_settings
 from src.observability import QueryTrace
@@ -60,11 +59,6 @@ def build_components(settings: Settings | None = None) -> Components:
     return Components(
         settings=settings, extractor=extractor, retriever=retriever, llm=llm, graph=graph
     )
-
-
-@lru_cache(maxsize=1)
-def get_components() -> Components:
-    return build_components()
 
 
 class PolicyRAG:

@@ -10,7 +10,6 @@ from __future__ import annotations
 from src.schemas import RetrievedChunk
 
 PROMPT_VERSION = "campus-policy-rag-v1.0.0"
-REFUSAL_PREFIX = "REFUSE:"
 
 FILTER_SYSTEM = """You are a strict metadata classifier for a university policy
 retrieval system. Return JSON only. Never invent categories, document IDs, or

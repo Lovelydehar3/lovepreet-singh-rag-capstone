@@ -440,10 +440,3 @@ class Retriever:
                 )
             )
         return chunks
-
-
-def collection_count(settings: Settings | None = None) -> int:
-    try:
-        return get_collection(settings).count()
-    except IndexNotFound:
-        return 0

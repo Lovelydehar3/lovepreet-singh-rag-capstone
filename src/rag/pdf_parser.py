@@ -29,7 +29,6 @@ from src.rag.text import (
     join_lines,
     normalize_heading,
     normalize_text,
-    truncate,
 )
 from src.schemas import Chunk
 
@@ -613,10 +612,3 @@ def parser_summary(stats: list[ParseStats]) -> str:
             f"sections={item.sections:2d}{missing}"
         )
     return "\n".join(lines)
-
-
-def chunk_preview(chunk: Chunk) -> str:
-    return (
-        f"[{chunk.chunk_id}] {chunk.filename} p.{chunk.page} | {chunk.section_path} "
-        f"| {chunk.category}\n{truncate(chunk.text, 280)}"
-    )

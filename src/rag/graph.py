@@ -96,13 +96,6 @@ def _message_text(message: Any) -> str:
     return strip_reasoning(str(content)).strip()
 
 
-def _refusal_message(reason: str) -> str:
-    return (
-        "I can't answer this from the indexed Cendara University documents. "
-        f"{reason.strip()}"
-    ).strip()
-
-
 def _invoke(
     llm: ChatOllama,
     system: str,

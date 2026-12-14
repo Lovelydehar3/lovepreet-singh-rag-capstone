@@ -168,11 +168,14 @@ with st.sidebar:
         st.info("Langfuse keys are not set. Local JSON traces are still written.")
 
 examples = [
-    "What is the minimum GPA for undergraduate students?",
-    "When are the Fall 2024 final exams?",
-    "What attendance percentage is required in the Student Handbook?",
-    "What is the annual cost of the Student Health Insurance Plan for international students?",
-    "Can I get a refund after dropping a course?",
+    ("GPA rule", "What is the minimum GPA for undergraduate students?"),
+    ("Final exams", "When are the Fall 2024 final exams?"),
+    ("Attendance", "What attendance percentage is required in the Student Handbook?"),
+    (
+        "Insurance",
+        "What is the annual cost of the Student Health Insurance Plan for international students?",
+    ),
+    ("Refund trap", "Can I get a refund after dropping a course?"),
 ]
 
 st.markdown("#### Ask a policy question")
@@ -187,8 +190,8 @@ with st.form("ask_form", clear_on_submit=False):
 
 st.markdown("**Try an example**")
 example_cols = st.columns(len(examples))
-for index, (column, example) in enumerate(zip(example_cols, examples, strict=True)):
-    if column.button(f"Example {index + 1}", width="stretch"):
+for column, (label, example) in zip(example_cols, examples, strict=True):
+    if column.button(label, help=example, width="stretch"):
         st.session_state.pending_question = example
         st.rerun()
 
