@@ -1,0 +1,402 @@
+{
+  "summary": {
+    "label": "hard_known",
+    "started_at": "2026-12-14T04:53:19+00:00",
+    "elapsed_s": 19.0,
+    "model": "qwen3:4b-instruct",
+    "prompt_version": "campus-policy-rag-v1.0.0",
+    "total_cases": 3,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "in_scope_total": 3,
+    "in_scope_passed": 0,
+    "citation_exact_passed": 1,
+    "facts_passed": 0,
+    "refusal_total": 0,
+    "refusal_passed": 0,
+    "latency_ms": {
+      "mean": 5308.15,
+      "median": 5132.18,
+      "max": 9756.33
+    },
+    "tokens_total": 3821,
+    "tokens_mean": 1273.67,
+    "failures": [
+      {
+        "id": "withdraw_deadline",
+        "question": "What is the last day to withdraw from a course?",
+        "details": [
+          "Pipeline refused an in-scope question.",
+          "Missing exact citation student_handbook.pdf p3 (Academic Policies > Course Registration and Withdrawal); got: none",
+          "Missing exact citation academic_calendar.pdf p1 (Fall Semester 2024); got: none",
+          "Missing required facts: ['november 21, 2024']"
+        ]
+      },
+      {
+        "id": "fall_registration",
+        "question": "When does Fall registration open?",
+        "details": [
+          "Missing exact citation academic_calendar.pdf p1 (Fall Semester 2024); got: student_handbook.pdf p3 (Academic Policies > Course Registration and Withdrawal)",
+          "Missing required facts: ['july 15']",
+          "None of the expected facts appeared: ['conflict', 'disagree']"
+        ]
+      },
+      {
+        "id": "presidential_scholarship_or",
+        "question": "I have a 3.7 GPA, do I qualify for the Presidential Scholarship?",
+        "details": [
+          "Missing required facts: ['1450']"
+        ]
+      }
+    ]
+  },
+  "records": [
+    {
+      "id": "withdraw_deadline",
+      "question": "What is the last day to withdraw from a course?",
+      "expected_refusal": false,
+      "scores": {
+        "refusal_correct": false,
+        "citation_doc": false,
+        "citation_page": false,
+        "citation_section": false,
+        "citation_exact": false,
+        "facts_correct": false,
+        "overall_pass": false,
+        "details": [
+          "Pipeline refused an in-scope question.",
+          "Missing exact citation student_handbook.pdf p3 (Academic Policies > Course Registration and Withdrawal); got: none",
+          "Missing exact citation academic_calendar.pdf p1 (Fall Semester 2024); got: none",
+          "Missing required facts: ['november 21, 2024']"
+        ]
+      },
+      "result": {
+        "refusal": true,
+        "refusal_reason": "The last day to withdraw from a course is the end of Week 10 of the semester [S1]. Specific dates for this deadline are listed in the academic calendar, but the exact date is not provided in the evidence [S3].",
+        "answer": "I can't answer this from the indexed Cendara University documents.\n\nThe last day to withdraw from a course is the end of Week 10 of the semester [S1]. Specific dates for this deadline are listed in the academic calendar, but the exact date is not provided in the evidence [S3].",
+        "draft_answer": "The last day to withdraw from a course is the end of Week 10 of the semester [S1]. Specific dates for this deadline are listed in the academic calendar, but the exact date is not provided in the evidence [S3].",
+        "citations": [],
+        "filter_stage": "category",
+        "filter_relaxed": false,
+        "filters": {
+          "categories": [
+            "enrollment",
+            "academic_calendar"
+          ],
+          "doc_ids": [],
+          "sections": [
+            "Course Registration and Withdrawal"
+          ],
+          "confidence": 0.79,
+          "method": "rules",
+          "rationale": "category keywords: enrollment, academic_calendar; section keywords: Course Registration and Withdrawal",
+          "strict_sections": false
+        },
+        "retrieval_top_score": 0.7304,
+        "scope_blocked": false,
+        "repair_attempts": 1,
+        "verification": {
+          "passed": true,
+          "valid_ids": [],
+          "invalid_ids": [],
+          "cited_ids": [],
+          "issues": [
+            "Model returned a refusal; no citations are required."
+          ],
+          "page_mentions": [],
+          "section_mentions": [],
+          "document_mentions": []
+        },
+        "timings": {
+          "filter_ms": 6.03,
+          "retrieval_ms": 118.42,
+          "generation_ms": 9396.6,
+          "verification_ms": 0.39,
+          "total_ms": 9756.33
+        },
+        "token_usage": {
+          "prompt_tokens": 1638,
+          "completion_tokens": 164,
+          "total_tokens": 1802
+        },
+        "session_id": "eval-hard_known-withdraw_deadline",
+        "trace_id": "dad5db76fb5cfc900cf384711725ebac",
+        "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_dad5db76fb5cfc900cf384711725ebac.json",
+        "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/dad5db76fb5cfc900cf384711725ebac",
+        "evidence": [
+          {
+            "S": "S1",
+            "doc": "student_handbook.pdf",
+            "page": 3,
+            "section": "Academic Policies > Course Registration and Withdrawal",
+            "score": 0.7704
+          },
+          {
+            "S": "S2",
+            "doc": "enrollment_process.pdf",
+            "page": 3,
+            "section": "Schedule Changes: Add/Drop, Withdrawal, and Modification Procedures > 2. Course Withdrawal",
+            "score": 0.7236
+          },
+          {
+            "S": "S3",
+            "doc": "international_student_guide.pdf",
+            "page": 4,
+            "section": "3. Academic Expectations and Support > Important Dates (Fall 2024)",
+            "score": 0.6271
+          },
+          {
+            "S": "S4",
+            "doc": "enrollment_process.pdf",
+            "page": 4,
+            "section": "Schedule Changes: Add/Drop, Withdrawal, and Modification Procedures > 4. Special Considerations",
+            "score": 0.627
+          },
+          {
+            "S": "S5",
+            "doc": "academic_calendar.pdf",
+            "page": 2,
+            "section": "Summer Sessions 2025 > Session II",
+            "score": 0.6247
+          }
+        ]
+      }
+    },
+    {
+      "id": "fall_registration",
+      "question": "When does Fall registration open?",
+      "expected_refusal": false,
+      "scores": {
+        "refusal_correct": true,
+        "citation_doc": false,
+        "citation_page": false,
+        "citation_section": false,
+        "citation_exact": false,
+        "facts_correct": false,
+        "overall_pass": false,
+        "details": [
+          "Missing exact citation academic_calendar.pdf p1 (Fall Semester 2024); got: student_handbook.pdf p3 (Academic Policies > Course Registration and Withdrawal)",
+          "Missing required facts: ['july 15']",
+          "None of the expected facts appeared: ['conflict', 'disagree']"
+        ]
+      },
+      "result": {
+        "refusal": false,
+        "refusal_reason": "",
+        "answer": "Fall registration opens on May 10 [S1].",
+        "draft_answer": "Fall registration opens on May 10 [S1].",
+        "citations": [
+          {
+            "source_id": "S1",
+            "doc": "student_handbook.pdf",
+            "page": 3,
+            "section": "Academic Policies > Course Registration and Withdrawal",
+            "score": 0.6159
+          }
+        ],
+        "filter_stage": "category",
+        "filter_relaxed": false,
+        "filters": {
+          "categories": [
+            "enrollment"
+          ],
+          "doc_ids": [],
+          "sections": [],
+          "confidence": 0.57,
+          "method": "rules",
+          "rationale": "category keywords: enrollment",
+          "strict_sections": false
+        },
+        "retrieval_top_score": 0.6159,
+        "scope_blocked": false,
+        "repair_attempts": 0,
+        "verification": {
+          "passed": true,
+          "valid_ids": [
+            "S1"
+          ],
+          "invalid_ids": [],
+          "cited_ids": [
+            "S1"
+          ],
+          "issues": [],
+          "page_mentions": [],
+          "section_mentions": [],
+          "document_mentions": []
+        },
+        "timings": {
+          "filter_ms": 0.75,
+          "retrieval_ms": 43.86,
+          "generation_ms": 977.47,
+          "verification_ms": 0.91,
+          "total_ms": 1035.95
+        },
+        "token_usage": {
+          "prompt_tokens": 818,
+          "completion_tokens": 13,
+          "total_tokens": 831
+        },
+        "session_id": "eval-hard_known-fall_registration",
+        "trace_id": "aa6a21689d64eb70eb9e1f04dbfc7e5b",
+        "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_aa6a21689d64eb70eb9e1f04dbfc7e5b.json",
+        "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/aa6a21689d64eb70eb9e1f04dbfc7e5b",
+        "evidence": [
+          {
+            "S": "S1",
+            "doc": "student_handbook.pdf",
+            "page": 3,
+            "section": "Academic Policies > Course Registration and Withdrawal",
+            "score": 0.6159
+          },
+          {
+            "S": "S2",
+            "doc": "entrance_exam_guidelines.pdf",
+            "page": 2,
+            "section": "Exam Registration Process > 3. Confirm Exam Schedule",
+            "score": 0.6018
+          },
+          {
+            "S": "S3",
+            "doc": "international_student_guide.pdf",
+            "page": 4,
+            "section": "3. Academic Expectations and Support > Important Dates (Fall 2024)",
+            "score": 0.6013
+          },
+          {
+            "S": "S4",
+            "doc": "enrollment_process.pdf",
+            "page": 2,
+            "section": "Step-by-Step Registration Process > 5. Confirm Registration",
+            "score": 0.5993
+          },
+          {
+            "S": "S5",
+            "doc": "enrollment_process.pdf",
+            "page": 4,
+            "section": "Schedule Changes: Add/Drop, Withdrawal, and Modification Procedures > 4. Special Considerations",
+            "score": 0.5906
+          }
+        ]
+      }
+    },
+    {
+      "id": "presidential_scholarship_or",
+      "question": "I have a 3.7 GPA, do I qualify for the Presidential Scholarship?",
+      "expected_refusal": false,
+      "scores": {
+        "refusal_correct": true,
+        "citation_doc": true,
+        "citation_page": true,
+        "citation_section": true,
+        "citation_exact": true,
+        "facts_correct": false,
+        "overall_pass": false,
+        "details": [
+          "Missing required facts: ['1450']"
+        ]
+      },
+      "result": {
+        "refusal": false,
+        "refusal_reason": "",
+        "answer": "A GPA of 3.7 does not meet the eligibility requirement for the Presidential Scholarship, which requires a GPA of at least 3.95 [S1]. The Presidential Scholarship is awarded to incoming first-year undergraduates who are in the top 5% of applicants, with specific academic criteria including a GPA of 3.95 or higher [S1]. Therefore, a 3.7 GPA does not qualify for this scholarship [S1].",
+        "draft_answer": "A GPA of 3.7 does not meet the eligibility requirement for the Presidential Scholarship, which requires a GPA of at least 3.95 [S1]. The Presidential Scholarship is awarded to incoming first-year undergraduates who are in the top 5% of applicants, with specific academic criteria including a GPA of 3.95 or higher [S1]. Therefore, a 3.7 GPA does not qualify for this scholarship [S1].",
+        "citations": [
+          {
+            "source_id": "S1",
+            "doc": "financial_aid.pdf",
+            "page": 2,
+            "section": "2. Scholarships > 2.1 Merit Scholarships",
+            "score": 0.6654
+          }
+        ],
+        "filter_stage": "category",
+        "filter_relaxed": false,
+        "filters": {
+          "categories": [
+            "financial_aid",
+            "academic_policies"
+          ],
+          "doc_ids": [],
+          "sections": [
+            "Academic Standards",
+            "2. Scholarships"
+          ],
+          "confidence": 0.79,
+          "method": "rules",
+          "rationale": "category keywords: financial_aid, academic_policies; section keywords: Academic Standards, 2. Scholarships",
+          "strict_sections": false
+        },
+        "retrieval_top_score": 0.6654,
+        "scope_blocked": false,
+        "repair_attempts": 0,
+        "verification": {
+          "passed": true,
+          "valid_ids": [
+            "S1"
+          ],
+          "invalid_ids": [],
+          "cited_ids": [
+            "S1"
+          ],
+          "issues": [],
+          "page_mentions": [],
+          "section_mentions": [],
+          "document_mentions": []
+        },
+        "timings": {
+          "filter_ms": 0.87,
+          "retrieval_ms": 22.65,
+          "generation_ms": 5094.18,
+          "verification_ms": 0.83,
+          "total_ms": 5132.18
+        },
+        "token_usage": {
+          "prompt_tokens": 1094,
+          "completion_tokens": 94,
+          "total_tokens": 1188
+        },
+        "session_id": "eval-hard_known-presidential_scholarship_or",
+        "trace_id": "03b64bc79a7f89215809692dfc370d22",
+        "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_03b64bc79a7f89215809692dfc370d22.json",
+        "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/03b64bc79a7f89215809692dfc370d22",
+        "evidence": [
+          {
+            "S": "S1",
+            "doc": "financial_aid.pdf",
+            "page": 2,
+            "section": "2. Scholarships > 2.1 Merit Scholarships",
+            "score": 0.6654
+          },
+          {
+            "S": "S2",
+            "doc": "student_handbook.pdf",
+            "page": 2,
+            "section": "Academic Policies > Academic Standards",
+            "score": 0.6269
+          },
+          {
+            "S": "S3",
+            "doc": "financial_aid.pdf",
+            "page": 2,
+            "section": "2. Scholarships > 2.2 Competitive & Special Achievement Scholarships",
+            "score": 0.6015
+          },
+          {
+            "S": "S4",
+            "doc": "fee_structure.pdf",
+            "page": 3,
+            "section": "7. Important Notes",
+            "score": 0.5986
+          },
+          {
+            "S": "S5",
+            "doc": "financial_aid.pdf",
+            "page": 5,
+            "section": "6. Application Procedures",
+            "score": 0.5847
+          }
+        ]
+      }
+    }
+  ]
+}
