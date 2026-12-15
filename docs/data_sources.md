@@ -49,7 +49,7 @@ python -m src.rag.ingest --reset
 
 ## Runtime models (Ollama, local)
 
-- Completion: `qwen3:4b` (never a paid API)
+- Completion: `qwen3:4b-instruct` (default in `.env.example` and `src/config.py`; `qwen3:4b` also supported; never a paid API)
 - Embeddings: `nomic-embed-text`
 - Context size: 8192 (`OLLAMA_NUM_CTX`)
 

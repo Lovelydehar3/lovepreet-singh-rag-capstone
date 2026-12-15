@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "generated_at_utc": "2026-12-10T07:54:39+00:00",
+  "generated_at_utc": "2026-12-15T13:42:33+00:00",
   "dataset": "RAG-Multi-Corpus / Cendara University (synthetic)",
   "dataset_disclosure": "Cendara University is a fictional institution in a public synthetic dataset. These documents are for an academic RAG demonstration and are not official GNDEC policy.",
   "academic_year": "2024-2025",
@@ -31,6 +31,10 @@
         {
           "match": "Course Registration and Withdrawal",
           "category": "enrollment"
+        },
+        {
+          "match": "Campus Overview",
+          "category": "campus_life"
         },
         {
           "match": "Academic Policies",

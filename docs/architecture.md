@@ -39,9 +39,10 @@ scope -> extract -> retrieve -> generate -> verify -> [repair] -> finalize
   similarity is at least `MIN_RELEVANCE` (default 0.32) and, for filtered
   stages, within `FILTER_SCORE_MARGIN` (0.03) of the unfiltered top score.
   The query embedding is computed once and reused across stages.
-- `generate_node` - the evidence-grounded answer prompt (plus optional
-  `/no_think` suffix to suppress thinking tokens). `num_predict=1200`;
-  repair passes use `num_predict=2000`.
+- `generate_node` - runs the evidence-grounded answer prompt (with the
+  `/no_think` suffix to suppress thinking tokens) using the shared
+  `build_llm()` (`num_predict=2000`, `num_ctx=8192`). Filter LLM fallback uses
+  a smaller `num_predict=220` budget.
 - `verify_node` - deterministic citation verification
   (`src/rag/citations.py`).
 - `repair_node` - at most one repair attempt: the repair prompt asks the
@@ -72,6 +73,7 @@ scope -> extract -> retrieve -> generate -> verify -> [repair] -> finalize
 | `src/usage.py` | Token usage extraction from LangChain messages. |
 | `src/app.py` | Streamlit UI: ask a question, example buttons, citation cards, retrieval inspector, diagnostics. |
 | `eval/run_eval.py` | Evaluation harness: 15 ground-truth cases, gates (refusal, citation exact match, facts), JSON/Markdown output. |
+| `eval/langfuse_run.py` | Langfuse Dataset experiment runner pushing item/run scores to `campus-policy-rag-eval`. |
 
 ## Chunking and citations
 
@@ -140,7 +142,10 @@ evidence and the pipeline refuses.
 
 ## Evaluation
 
-`eval/dataset.json` defines 18 cases: 14 in-scope (exact citation match and
-required facts) and 4 out-of-syllabus (must refuse). `eval/run_eval.py`
-writes JSON + Markdown per label in `eval/results/`. See
+`eval/dataset.json` defines 15 cases: 11 in-scope (exact citation match and
+required facts) and 4 out-of-syllabus (must refuse). `eval/hard_cases.json`
+adds 3 conflicting-source and multi-criterion cases. `eval/run_eval.py`
+writes JSON + Markdown per label in `eval/results/`, and
+`eval/langfuse_run.py` runs the suite against the Langfuse dataset
+`campus-policy-rag-eval`. See
 [`eval/failure_case.md`](../eval/failure_case.md) for the failure write-up.

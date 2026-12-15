@@ -23,3 +23,8 @@ dist/
 data/processed/
 data/chroma/
 logs/
+
+# Assignment brief and submission archives (keep locally, exclude from Git)
+LLM and GenAI Mini Project.pdf
+*.zip
+*.z[0-9][0-9]
