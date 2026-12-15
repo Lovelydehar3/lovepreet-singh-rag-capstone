@@ -8,9 +8,8 @@ from functools import lru_cache
 
 import chromadb
 from chromadb.config import Settings as ChromaSettings
-from langchain_ollama import OllamaEmbeddings
 
-from src.config import Settings, get_settings
+from src.config import Settings, build_embeddings, get_settings
 from src.observability import langfuse_observation
 from src.schemas import FilterDecision, RetrievedChunk
 
@@ -46,13 +45,6 @@ def get_chroma_client(path: str) -> chromadb.ClientAPI:
         path=path,
         settings=ChromaSettings(anonymized_telemetry=False, allow_reset=True),
     )
-
-
-@lru_cache(maxsize=4)
-def get_embeddings(
-    model: str, base_url: str
-) -> OllamaEmbeddings:
-    return OllamaEmbeddings(model=model, base_url=base_url)
 
 
 def get_collection(
@@ -214,9 +206,7 @@ class Retriever:
     def __init__(self, settings: Settings | None = None) -> None:
         self.settings = settings or get_settings()
         self.collection = get_collection(self.settings)
-        self.embeddings = get_embeddings(
-            self.settings.ollama_embed_model, self.settings.ollama_base_url
-        )
+        self.embeddings = build_embeddings(self.settings)
 
     def _query(
         self,

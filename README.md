@@ -121,20 +121,33 @@ Properties:
 ## Repository layout
 
 ```
-src/app.py             Streamlit UI
-config/                corpus.yaml (documents, hints, categories), scope.yaml (blocklist)
-data/raw/pdf/          9 source PDFs (inputs, not gitignored)
-data/sample_queries.json   Sample queries with expected behavior
-data/source_manifest.json
-data/processed/        chunks.jsonl, ingest stats (rebuilt by ingest, gitignored)
-data/chroma/           persistent ChromaDB (rebuilt, gitignored)
-eval/                  dataset.json (15 ground-truth cases), run_eval.py, results/
-logs/traces/           local JSON trace fallbacks
-scripts/               fetch_data.py, sync_langfuse_prompts.py
-src/                   config, schemas, prompts, engine, graph, filters, retriever,
-                       citations, scope, ingest, observability, usage
-tests/                 pytest suite
-docs/langfuse_traces/  Exported Langfuse trace JSON
+lovepreet-singh-rag-capstone/
+├── README.md                 Problem statement, setup, architecture, evaluation
+├── .env.example              Template for Ollama, retrieval and Langfuse settings
+├── .gitignore                Ignored virtualenv, caches, generated data and logs
+├── LICENSE                   MIT license
+├── pyproject.toml            Package metadata, dependencies and console scripts
+├── config/                   corpus.yaml (documents, hints, categories), scope.yaml (blocklist)
+├── data/raw/pdf/             9 source PDFs (inputs, not gitignored)
+├── data/sample_queries.json  Sample queries with expected behavior
+├── data/source_manifest.json Pinned URLs, page counts and SHA-256 hashes
+├── data/processed/           chunks.jsonl and ingest stats (rebuilt, gitignored)
+├── data/chroma/              Persistent ChromaDB index (rebuilt, gitignored)
+├── docs/architecture.md      System design and pipeline flow
+├── docs/data_sources.md      Corpus provenance and licensing
+├── docs/langfuse_traces/     Exported Langfuse trace JSON
+├── eval/                     dataset.json, run_eval.py, failure_case.md, results/, extended/
+├── scripts/                  fetch_data.py, sync_langfuse_prompts.py
+├── src/app.py                Streamlit UI
+├── src/config.py             Settings, build_llm (num_ctx 8192), build_embeddings,
+│                             and the shared Langfuse CallbackHandler factory
+├── src/prompts.py            Versioned filter, answer and repair prompts
+├── src/rag/ingest.py         PDF chunking and Chroma index build
+├── src/rag/retriever.py      Metadata-filtered retrieval step
+├── src/rag/graph.py          LangGraph orchestration that calls the retriever
+├── src/rag/                  filters, scope, citations, corpus, text, pdf_parser
+├── src/                      schemas, engine, observability, usage, cli
+└── tests/                    pytest suite
 ```
 
 ## Evaluation

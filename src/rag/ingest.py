@@ -8,14 +8,14 @@ import sys
 import time
 from datetime import UTC, datetime
 
-from src.config import get_settings
+from src.config import build_embeddings, get_settings
 from src.rag.pdf_parser import (
     load_chunks_jsonl,
     parse_corpus,
     parser_summary,
     write_chunks_jsonl,
 )
-from src.rag.retriever import get_chroma_client, get_collection, get_embeddings
+from src.rag.retriever import get_chroma_client, get_collection
 
 
 def build_index(*, reset: bool = False, skip_parse: bool = False) -> dict:
@@ -63,9 +63,7 @@ def build_index(*, reset: bool = False, skip_parse: bool = False) -> dict:
             "If the collection exists with a different distance metric, rerun with --reset."
         ) from exc
 
-    embeddings = get_embeddings(
-        settings.ollama_embed_model, settings.ollama_base_url
-    )
+    embeddings = build_embeddings(settings)
     batch_size = 32
     started = time.perf_counter()
     for start in range(0, len(chunks), batch_size):

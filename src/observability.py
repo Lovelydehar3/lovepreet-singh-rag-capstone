@@ -19,7 +19,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from src.config import Settings, get_settings
+from src.config import Settings, get_settings, langfuse_callback_handler
 from src.schemas import RAGResult
 
 logger = logging.getLogger(__name__)
@@ -151,7 +151,6 @@ class QueryTrace:
             return self
         try:
             from langfuse import propagate_attributes
-            from langfuse.langchain import CallbackHandler
             from opentelemetry import trace as otel_trace
 
             self.langfuse_client = get_langfuse_client(self.settings)
@@ -188,10 +187,10 @@ class QueryTrace:
             self._propagate_cm = propagate_attributes(**propagate_kwargs)
             self._propagate_cm.__enter__()
 
-            self.langfuse_handler = CallbackHandler(
-                public_key=self.settings.langfuse_public_key
+            self.langfuse_handler = langfuse_callback_handler(
+                self.session_id, self.tags, settings=self.settings
             )
-            self.langfuse_enabled = True
+            self.langfuse_enabled = self.langfuse_handler is not None
         except Exception as exc:  # pragma: no cover - depends on external service
             logger.warning(
                 "Langfuse initialization failed; using local trace only: %s", exc

@@ -6,8 +6,10 @@ import os
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
+from typing import Any
 
 from dotenv import load_dotenv
+from langchain_ollama import ChatOllama, OllamaEmbeddings
 
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env", override=False)
@@ -156,3 +158,51 @@ def get_settings() -> Settings:
         )
     settings.ensure_dirs()
     return settings
+
+
+def build_llm(settings: Settings | None = None) -> ChatOllama:
+    """Build the local Ollama chat model used by the RAG graph."""
+    settings = settings or get_settings()
+    return ChatOllama(
+        model=settings.ollama_model,
+        base_url=settings.ollama_base_url,
+        temperature=settings.ollama_temperature,
+        num_ctx=settings.ollama_num_ctx,
+        num_predict=2000,
+        reasoning=settings.ollama_think,
+        stop=["\n\nQUESTION:", "\n<|im_end|>"],
+    )
+
+
+@lru_cache(maxsize=4)
+def _cached_embeddings(model: str, base_url: str) -> OllamaEmbeddings:
+    return OllamaEmbeddings(model=model, base_url=base_url)
+
+
+def build_embeddings(settings: Settings | None = None) -> OllamaEmbeddings:
+    """Build the shared Ollama embeddings model for ingestion and retrieval."""
+    settings = settings or get_settings()
+    return _cached_embeddings(settings.ollama_embed_model, settings.ollama_base_url)
+
+
+def langfuse_callback_handler(
+    session_id: str,
+    tags: list[str],
+    *,
+    settings: Settings | None = None,
+) -> Any | None:
+    """Return the shared Langfuse LangChain ``CallbackHandler``.
+
+    Langfuse v5 attaches ``session_id`` and ``tags`` through propagated trace
+    attributes (``QueryTrace`` enters that context before invoking the graph),
+    not through the handler constructor. The factory returns ``None`` when
+    Langfuse is not configured so local-only runs keep working unchanged.
+    """
+    settings = settings or get_settings()
+    if not settings.langfuse_ready:
+        return None
+
+    # Lazy import keeps Langfuse optional at module import time.
+    from langfuse.langchain import CallbackHandler
+
+    return CallbackHandler(public_key=settings.langfuse_public_key)

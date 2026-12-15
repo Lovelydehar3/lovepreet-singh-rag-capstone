@@ -23,7 +23,7 @@ from langchain_core.runnables import RunnableConfig
 from langchain_ollama import ChatOllama
 from langgraph.graph import END, START, StateGraph
 
-from src.config import Settings, get_settings
+from src.config import Settings, build_llm, get_settings
 from src.observability import langfuse_observation
 from src.prompts import build_answer_prompt, build_repair_prompt
 from src.rag.citations import (
@@ -47,6 +47,8 @@ from src.schemas import (
 from src.usage import usage_from_message
 
 logger = logging.getLogger(__name__)
+
+__all__ = ["RAGState", "build_graph", "build_llm", "initial_state"]
 
 
 class RAGState(TypedDict, total=False):
@@ -399,19 +401,6 @@ def build_graph(
     builder.add_edge("finalize", END)
 
     return builder.compile()
-
-
-def build_llm(settings: Settings | None = None) -> ChatOllama:
-    settings = settings or get_settings()
-    return ChatOllama(
-        model=settings.ollama_model,
-        base_url=settings.ollama_base_url,
-        temperature=settings.ollama_temperature,
-        num_ctx=settings.ollama_num_ctx,
-        num_predict=2000,
-        reasoning=settings.ollama_think,
-        stop=["\n\nQUESTION:", "\n<|im_end|>"],
-    )
 
 
 def initial_state(question: str, session_id: str, tags: list[str]) -> RAGState:
