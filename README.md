@@ -1,7 +1,7 @@
 # Campus Policy & Exam Rules Q&A
 
 Track: Standalone RAG (Metadata-Filtered RAG + deterministic citation
-verification) — orchestration pattern: LangGraph; LLM: `qwen3:4b`.
+verification) — orchestration implemented as a LangGraph; LLM: `qwen3:4b-instruct`.
 
 Metadata-filtered RAG over the nine Cendara University PDFs, with a
 LangGraph pipeline, deterministic citation verification, scope/refusal
@@ -13,28 +13,27 @@ Cendara University is a fictional institution in a synthetic public dataset
 ground truth; conflicting upstream CSV/Markdown facts are deliberately not
 used.
 
-## Author
-
-Lovepreet Singh — B.Tech CSE, GNDEC Ludhiana 2023–2027 (Sabudh Foundation
-Batch 17)
-
-- GitHub: <https://github.com/Lovelydehar3>
-- LinkedIn: <https://www.linkedin.com/in/lovepreet-singh-6200c8287>
 ## Track & Topic (declaration)
 
 - **Track:** RAG (standalone)
 - **Topic:** Campus Policy & Exam Rules Q&A
 - **Orchestration pattern:** Metadata-Filtered RAG + Citation Verifier (LangGraph)
-- **Ollama model:** `qwen3:4b` (`num_ctx=8192`) + `nomic-embed-text` embeddings
-- **Demo video (10 min):** <PASTE GOOGLE DRIVE LINK - "Anyone with the link can view">
+- **Ollama model:** `qwen3:4b-instruct` (`num_ctx=8192`; plain `qwen3:4b` also verified, ~9x slower) + `nomic-embed-text` embeddings
+- **Demo video (10 min):** <>
 
 ## One-command run
 
 ```powershell
-ollama pull qwen3:4b; ollama pull nomic-embed-text; python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -e ".[dev]"; copy .env.example .env; .\.venv\Scripts\python.exe -m src.rag.ingest --reset; .\.venv\Scripts\streamlit.exe run src/app.py
+ollama pull qwen3:4b-instruct; ollama pull nomic-embed-text; python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -e ".[dev]"; copy .env.example .env; .\.venv\Scripts\python.exe -m src.rag.ingest --reset; .\.venv\Scripts\streamlit.exe run src/app.py
 ```
 
-(Ollama must be running: `ollama serve`. Add Langfuse keys to `.env` for tracing.)
+Linux/macOS:
+
+```bash
+ollama pull qwen3:4b-instruct && ollama pull nomic-embed-text && python -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]" && cp .env.example .env && python -m src.rag.ingest --reset && streamlit run src/app.py
+```
+
+(Ollama must be running: `ollama serve`. Add Langfuse keys to `.env` and set `LANGFUSE_ENABLED=true` for tracing.)
 
 ## Langfuse trace & eval proof summary
 
@@ -45,15 +44,23 @@ ollama pull qwen3:4b; ollama pull nomic-embed-text; python -m venv .venv; .\.ven
 | Exact section/page citation match | 11/11 | `eval/results/final.json` |
 | Out-of-syllabus refusal | 4/4 | `eval/results/final.json` |
 | Langfuse Dataset run | `campus-policy-rag-eval` > run `final` | `python -m eval.langfuse_run --label final` |
-| Trace tree / latency / tokens / eval dashboard | screenshots | `docs/langfuse_traces/` |
-| Failure -> fix (with before/after traces) | 2 cases | `eval/failure_case.md` |
+| Trace tree / latency / tokens / eval dashboard | exported trace JSON (add screenshots) | `docs/langfuse_traces/` |
+| Failure -> fix | 2 cases | `eval/failure_case.md` |
+
+## Author
+
+Lovepreet Singh — B.Tech CSE, GNDEC Ludhiana 2023–2027 (Sabudh Foundation
+Batch 17)
+
+- GitHub: <https://github.com/Lovelydehar3>
+- LinkedIn: <https://www.linkedin.com/in/lovepreet-singh-6200c8287>
 
 ## Stack
 
 - Python >= 3.11, < 3.14
 - LangChain, LangGraph, langchain-ollama, ChromaDB (persistent)
 - Streamlit (demo UI), Langfuse (observability + evaluation datasets, optional)
-- Ollama runtime: local `qwen3:4b` (coding/agent model) and `nomic-embed-text`
+- Ollama runtime: local `qwen3:4b-instruct` and `nomic-embed-text`
   (embeddings). Never a paid API at runtime.
 - PyMuPDF for PDF parsing, pytest + ruff for development.
 
@@ -82,7 +89,7 @@ Properties:
 
 1. Install Python 3.11–3.13 and Ollama (`D:\Ollama\ollama.exe` in this
    environment). Pull the models first:
-   `ollama pull qwen3:4b`
+   `ollama pull qwen3:4b-instruct`
    `ollama pull nomic-embed-text`
    Models are stored in `D:\Ollama\models`; start the server with the model
    directory set: `OLLAMA_MODELS=D:\Ollama\models D:\Ollama\ollama.exe serve`
@@ -107,22 +114,21 @@ Properties:
 | `python -m src.cli "<question>"` | One-shot query (CLI) |
 | `streamlit run src/app.py` | Streamlit demo UI with examples and inspectable citations |
 | `python -m eval.run_eval --label final` | Run the 15-case evaluation, write JSON + Markdown |
-| `pytest` | Unit tests (41 tests) |
+| `pytest` | Unit tests (56 tests) |
 | `ruff check .` | Lint (clean) |
 | `python scripts/sync_langfuse_prompts.py` | Sync prompt templates to Langfuse Prompt Management |
 
 ## Repository layout
 
 ```
-app.py                 Backward-compatible launcher (runs src/app.py)
 src/app.py             Streamlit UI
 config/                corpus.yaml (documents, hints, categories), scope.yaml (blocklist)
 data/raw/pdf/          9 source PDFs (inputs, not gitignored)
 data/sample_queries.json   Sample queries with expected behavior
 data/source_manifest.json
-data/processed/        chunks.jsonl, ingest stats (rebuilt, gitignored)
+data/processed/        chunks.jsonl, ingest stats (rebuilt by ingest, gitignored)
 data/chroma/           persistent ChromaDB (rebuilt, gitignored)
-eval/                  dataset.json (18 ground-truth cases), run_eval.py, results/
+eval/                  dataset.json (15 ground-truth cases), run_eval.py, results/
 logs/traces/           local JSON trace fallbacks
 scripts/               fetch_data.py, sync_langfuse_prompts.py
 src/                   config, schemas, prompts, engine, graph, filters, retriever,
@@ -133,11 +139,13 @@ docs/langfuse_traces/  Exported Langfuse trace JSON
 
 ## Evaluation
 
-Artifacts in `eval/results/`: `baseline.*`, `fixcheck.*`, `fixcheck2.*`,
-`fixcheck3.*`, `final.*`.
+Artifacts in `eval/results/`: `baseline.*`, `final.*`, `final_qwen3_4b.*`,
+`final_instruct*.*`, `langfuse_final.*`, plus hard/held-out probes (`hard_*.*`, `eval/extended/`).
 
-Final run: **15/15 (100%)** - 11/11 in-scope, 11/11 exact citation matches,
+Final run (`qwen3:4b-instruct`): **15/15 (100%)** - 11/11 in-scope, 11/11 exact citation matches,
 11/11 fact checks, 4/4 out-of-syllabus refusals.
+
+Known limits: the 15 cases were used during tuning; a 3-case hard set of conflicting-source questions (`eval/results/hard_known.md`) still fails 0/3, and the verifier checks citations, not semantic faithfulness.
 
 Failure details: [`eval/failure_case.md`](eval/failure_case.md).
 
@@ -163,7 +171,6 @@ dataset `campus-policy-rag-eval`.
 - [`docs/data_sources.md`](docs/data_sources.md)
 - [`docs/demo.md`](docs/demo.md) (10-minute demo script; the demo video is
   to be recorded by the user)
-- [`docs/final_report.md`](docs/final_report.md) (completed vs manual Windows steps)
 
 ## License
 

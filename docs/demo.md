@@ -15,7 +15,7 @@ approximate; total ~10 minutes.
 - Show `.env.example` -> `.env`, then:
   `python -m src.rag.ingest --reset`
 - Show `data/processed/ingest_stats.json` and the Chroma index location
-  (`data/chroma/`). Mention: 9 PDFs, 54 pages, 181 chunks.
+  (`data/chroma/`). Mention: 9 PDFs, 54 pages, 180 chunks.
 
 ## 3:00 - 5:30 (2:30) - Streamlit UI demo
 
