@@ -68,7 +68,7 @@ The app answers from the PDFs and shows the exact source, a local trace and a La
 Install Python 3.11-3.13 and Ollama first, and keep Ollama running. Then from the repo root:
 
 ```powershell
-ollama pull qwen3:4b-instruct; ollama pull nomic-embed-text; python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -e ".[dev]"; copy .env.example .env; .\.venv\Scripts\python.exe -m src.rag.ingest --reset; .\.venv\Scripts\streamlit.exe run src/app.py
+ollama pull qwen3:4b-instruct; ollama pull nomic-embed-text; python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -e ".[dev]"; if (!(Test-Path .env)) { copy .env.example .env }; .\.venv\Scripts\python.exe -m src.rag.ingest --reset; .\.venv\Scripts\streamlit.exe run src/app.py
 ```
 
 This pulls both models, installs the dependencies, builds the Chroma index from `data/raw/pdf` and starts the Streamlit app.
@@ -87,7 +87,7 @@ Without keys the app still works and writes a local JSON trace for every questio
 Linux or macOS:
 
 ```bash
-ollama pull qwen3:4b-instruct && ollama pull nomic-embed-text && python -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]" && cp .env.example .env && python -m src.rag.ingest --reset && streamlit run src/app.py
+ollama pull qwen3:4b-instruct && ollama pull nomic-embed-text && python -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]" && { [ -f .env ] || cp .env.example .env; } && python -m src.rag.ingest --reset && streamlit run src/app.py
 ```
 
 There is no hosted demo. The model runs on a local Ollama server, so the app has to run on my machine (or any machine with Ollama). The demo video shows it running.
@@ -176,6 +176,14 @@ The holdout number is the honest one for new questions. Details and every non-pa
 | Trace tree, latency and token usage, dataset run, eval dashboard | `docs/langfuse_traces/` (screenshots and exported JSON) |
 | Pass rates | `eval/results/final.md`, `eval/results/langfuse_final.md` |
 | Failure -> fix with before/after trace IDs | `eval/failure_case.md` |
+
+![Langfuse trace tree](docs/langfuse_traces/trace_tree.png)
+
+![Latency and token usage](docs/langfuse_traces/latency_tokens.png)
+
+![Dataset run, 15 cases](docs/langfuse_traces/dataset_run.png)
+
+![Langfuse scores](docs/langfuse_traces/eval_dashboard.png)
 
 Every question gets a `session_id` and tags. The trace shows the scope check, the filter decision, the retriever span with the top-k chunks and scores, the generation, the verification, token counts and latency of each step. Chunks added by the global rescue are listed in the trace metadata.
 
