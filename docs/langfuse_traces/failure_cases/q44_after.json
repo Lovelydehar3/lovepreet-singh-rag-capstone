@@ -1,0 +1,184 @@
+{
+  "trace_id": "58925913a54cfdd717ff2af5b694e1c0",
+  "session_id": "battery-Q44",
+  "tags": [
+    "extended",
+    "battery"
+  ],
+  "created_at_utc": "2026-12-14T05:00:02+00:00",
+  "app": {
+    "model": "qwen3:4b-instruct",
+    "embedding_model": "nomic-embed-text",
+    "prompt_version": "campus-policy-rag-v1.0.0"
+  },
+  "langfuse": {
+    "enabled": true,
+    "trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/58925913a54cfdd717ff2af5b694e1c0",
+    "error": ""
+  },
+  "result": {
+    "question": "Who is the Vice President for Student Affairs?",
+    "answer": "The Vice President for Student Affairs is Dr. Susan A. Forelli [S3].",
+    "draft_answer": "The Vice President for Student Affairs is Dr. Susan A. Forelli [S3].",
+    "refusal": false,
+    "refusal_reason": "",
+    "citations": [
+      {
+        "source_id": "S3",
+        "doc_id": "student_handbook",
+        "doc_title": "Cendara University Student Handbook",
+        "filename": "student_handbook.pdf",
+        "category": "academic_policies",
+        "page": 1,
+        "section_path": "Welcome Message",
+        "section_leaf": "Welcome Message",
+        "snippet": "Dear Cendara University Students, Welcome to Cendara University! We are excited to have you as part of our vibrant, diverse, and innovative community. This handbook is designed to be your guide to campus life, helping you navigate academic expectations, student support resources, community standards, and the myriad opportunities available. If you have any questions, please reach out to Student Affairs at student.affairs@cendara.edu. Wishing you a successful year ahead, Dr. Susan A. Forelli Vice President for Student Affairs",
+        "score": 0.5804,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/student_handbook.pdf"
+      }
+    ],
+    "evidence": [
+      {
+        "source_id": "S1",
+        "chunk_id": "student_handbook-0022",
+        "doc_id": "student_handbook",
+        "doc_title": "Cendara University Student Handbook",
+        "filename": "student_handbook.pdf",
+        "category": "contacts",
+        "page": 6,
+        "section_path": "Important Contacts",
+        "section_leaf": "Important Contacts",
+        "text": "Office | Location | Phone | Email Student Affairs | Willows Student | Center, 2nd Fl. (473) | 555-0150 | student.affairs@cendara.edu Academic Advising | Arches Complex, | Room 104 (473) | 555-0172 | advising@cendara.edu Residence Life | Birch Hall, Lobby | (473) | 555-0166 | reslife@cendara.edu",
+        "score": 0.5842,
+        "distance": 0.4158,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/student_handbook.pdf"
+      },
+      {
+        "source_id": "S2",
+        "chunk_id": "international_student_guide-0016",
+        "doc_id": "international_student_guide",
+        "doc_title": "Cendara University International Student Guide",
+        "filename": "international_student_guide.pdf",
+        "category": "international",
+        "page": 5,
+        "section_path": "4. Campus Life and Community > Student Organizations",
+        "section_leaf": "Student Organizations",
+        "text": "\u2022 International Students Association (ISA): Social events, cultural festivals, and mentorship programs. \u2022 Multicultural Resource Center: Affinity groups, language exchange, and interfaith dialogues. \u2022 Student Government Association: Advocacy and leadership opportunities.",
+        "score": 0.5819,
+        "distance": 0.4181,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/international_student_guide.pdf"
+      },
+      {
+        "source_id": "S3",
+        "chunk_id": "student_handbook-0000",
+        "doc_id": "student_handbook",
+        "doc_title": "Cendara University Student Handbook",
+        "filename": "student_handbook.pdf",
+        "category": "academic_policies",
+        "page": 1,
+        "section_path": "Welcome Message",
+        "section_leaf": "Welcome Message",
+        "text": "Dear Cendara University Students, Welcome to Cendara University! We are excited to have you as part of our vibrant, diverse, and innovative community. This handbook is designed to be your guide to campus life, helping you navigate academic expectations, student support resources, community standards, and the myriad opportunities available. If you have any questions, please reach out to Student Affairs at student.affairs@cendara.edu. Wishing you a successful year ahead, Dr. Susan A. Forelli Vice President for Student Affairs",
+        "score": 0.5804,
+        "distance": 0.4196,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/student_handbook.pdf"
+      },
+      {
+        "source_id": "S4",
+        "chunk_id": "student_handbook-0023",
+        "doc_id": "student_handbook",
+        "doc_title": "Cendara University Student Handbook",
+        "filename": "student_handbook.pdf",
+        "category": "contacts",
+        "page": 7,
+        "section_path": "Important Contacts",
+        "section_leaf": "Important Contacts",
+        "text": "Office | Location | Phone | Email Health & Wellness | Arches Complex, | West End (473) | 555-0184 | healthcenter@cendara.edu Counseling Services | Willows Student | Center, 3rd Fl. (473) | 555-0135 | counseling@cendara.edu Campus Safety | Willows Student | Center, 1st Fl. (473) | 555-0111 | safety@cendara.edu Diversity, Equity & Inclusion Willows Student Center, 1st Fl. (473) | 555-0243 | odei@cendara.edu Library | Silverleaf Library, | Main Desk (473) | 555-0142 | library@cendara.edu IT Help Desk | Academic Complex, | Room 017 (473) | 555-0197 | helpdesk@cendara.edu For questions or updates to this handbook, please contact student.affairs@cendara.edu.",
+        "score": 0.5389,
+        "distance": 0.4611,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/student_handbook.pdf"
+      }
+    ],
+    "filters": {
+      "categories": [
+        "contacts"
+      ],
+      "doc_ids": [],
+      "sections": [],
+      "confidence": 0.9,
+      "method": "llm",
+      "rationale": "The question asks for a specific office holder, which falls under 'contacts' as it relates to university personnel and office roles. No document or section explicitly mentions the Vice President for Student Affairs.",
+      "strict_sections": false
+    },
+    "filter_stage": "category",
+    "filter_relaxed": false,
+    "retrieval_top_score": 0.5842,
+    "retrieval_attempts": [
+      {
+        "stage": "category",
+        "where": {
+          "category": {
+            "$in": [
+              "contacts"
+            ]
+          }
+        },
+        "result_count": 2,
+        "top_score": 0.5842,
+        "latency_ms": 2.5
+      },
+      {
+        "stage": "unfiltered",
+        "where": null,
+        "result_count": 12,
+        "top_score": 0.5842,
+        "latency_ms": 2.67
+      }
+    ],
+    "retrieval_rescued": [
+      {
+        "chunk_id": "international_student_guide-0016",
+        "score": 0.5819
+      },
+      {
+        "chunk_id": "student_handbook-0000",
+        "score": 0.5804
+      }
+    ],
+    "scope_blocked": false,
+    "scope_reason": "",
+    "verification": {
+      "passed": true,
+      "valid_ids": [
+        "S3"
+      ],
+      "invalid_ids": [],
+      "cited_ids": [
+        "S3"
+      ],
+      "issues": [],
+      "page_mentions": [],
+      "section_mentions": [],
+      "document_mentions": []
+    },
+    "token_usage": {
+      "prompt_tokens": 2189,
+      "completion_tokens": 93,
+      "total_tokens": 2282
+    },
+    "timings": {
+      "filter_ms": 7749.39,
+      "retrieval_ms": 817.09,
+      "generation_ms": 6501.32,
+      "verification_ms": 0.77,
+      "total_ms": 15084.64
+    },
+    "session_id": "battery-Q44",
+    "trace_id": "58925913a54cfdd717ff2af5b694e1c0",
+    "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_58925913a54cfdd717ff2af5b694e1c0.json",
+    "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/58925913a54cfdd717ff2af5b694e1c0",
+    "model": "qwen3:4b-instruct",
+    "prompt_version": "campus-policy-rag-v1.0.0",
+    "repair_attempts": 0
+  }
+}

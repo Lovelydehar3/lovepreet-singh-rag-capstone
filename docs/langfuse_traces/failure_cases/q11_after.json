@@ -1,0 +1,192 @@
+{
+  "trace_id": "34b3e0f99211de75a41d4e475a7f4af3",
+  "session_id": "battery-Q11",
+  "tags": [
+    "extended",
+    "battery"
+  ],
+  "created_at_utc": "2026-12-14T04:55:16+00:00",
+  "app": {
+    "model": "qwen3:4b-instruct",
+    "embedding_model": "nomic-embed-text",
+    "prompt_version": "campus-policy-rag-v1.0.0"
+  },
+  "langfuse": {
+    "enabled": true,
+    "trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/34b3e0f99211de75a41d4e475a7f4af3",
+    "error": ""
+  },
+  "result": {
+    "question": "How many credit hours is CS330 Operating Systems and what is its prerequisite?",
+    "answer": "CS330 Operating Systems has 4 credit hours and its prerequisite is CS235 [S1].",
+    "draft_answer": "CS330 Operating Systems has 4 credit hours and its prerequisite is CS235 [S1].",
+    "refusal": false,
+    "refusal_reason": "",
+    "citations": [
+      {
+        "source_id": "S1",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 4,
+        "section_path": "Undergraduate Program - B.Sc. in Computer Science > CS330: Operating Systems",
+        "section_leaf": "CS330: Operating Systems",
+        "snippet": "\u2022 Description: | Concepts and architectures of operating systems. Explores process man- | agement, CPU scheduling, memory management, file systems, and concur- | rency. \u2022 Prerequisites: CS235 \u2022 Credit Hours: 4",
+        "score": 0.7719,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      }
+    ],
+    "evidence": [
+      {
+        "source_id": "S1",
+        "chunk_id": "cs_catalog-0011",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 4,
+        "section_path": "Undergraduate Program - B.Sc. in Computer Science > CS330: Operating Systems",
+        "section_leaf": "CS330: Operating Systems",
+        "text": "\u2022 Description: | Concepts and architectures of operating systems. Explores process man- | agement, CPU scheduling, memory management, file systems, and concur- | rency. \u2022 Prerequisites: CS235 \u2022 Credit Hours: 4",
+        "score": 0.7719,
+        "distance": 0.2281,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      },
+      {
+        "source_id": "S2",
+        "chunk_id": "cs_catalog-0015",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 5,
+        "section_path": "Undergraduate Program - B.Sc. in Computer Science > CS395: Special Topics in Computer Science",
+        "section_leaf": "CS395: Special Topics in Computer Science",
+        "text": "\u2022 Prerequisites: Junior standing and instructor approval \u2022 Credit Hours: 3",
+        "score": 0.6985,
+        "distance": 0.3015,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      },
+      {
+        "source_id": "S3",
+        "chunk_id": "cs_catalog-0030",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 9,
+        "section_path": "Graduate Program - M.Sc./Ph.D. in Computer Science > CS570: Advanced Topics in Computer Vision",
+        "section_leaf": "CS570: Advanced Topics in Computer Vision",
+        "text": "\u2022 Prerequisites: CS510 or equivalent \u2022 Credit Hours: 3",
+        "score": 0.6968,
+        "distance": 0.3032,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      },
+      {
+        "source_id": "S4",
+        "chunk_id": "cs_catalog-0006",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 2,
+        "section_path": "Undergraduate Program - B.Sc. in Computer Science > CS235: Computer Organization and Architecture",
+        "section_leaf": "CS235: Computer Organization and Architecture",
+        "text": "\u2022 Description: | Study of computer hardware and system organization. Covers digital logic, | assembly language, processor design, memory hierarchy, and input/output | systems. \u2022 Prerequisites: CS130 \u2022 Credit Hours: 3",
+        "score": 0.6851,
+        "distance": 0.3149,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      },
+      {
+        "source_id": "S5",
+        "chunk_id": "cs_catalog-0012",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 4,
+        "section_path": "Undergraduate Program - B.Sc. in Computer Science > CS355: Artificial Intelligence Foundations",
+        "section_leaf": "CS355: Artificial Intelligence Foundations",
+        "text": "\u2022 Description: Introduction to AI, including search algorithms, knowledge representation, reasoning, machine learning basics, and ethical issues in AI. \u2022 Prerequisites: CS130 \u2022 Credit Hours: 3",
+        "score": 0.6788,
+        "distance": 0.3212,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      }
+    ],
+    "filters": {
+      "categories": [
+        "programs",
+        "enrollment"
+      ],
+      "doc_ids": [],
+      "sections": [],
+      "confidence": 0.69,
+      "method": "rules",
+      "rationale": "category keywords: programs, enrollment",
+      "strict_sections": false
+    },
+    "filter_stage": "category",
+    "filter_relaxed": false,
+    "retrieval_top_score": 0.7719,
+    "retrieval_attempts": [
+      {
+        "stage": "category",
+        "where": {
+          "category": {
+            "$in": [
+              "programs",
+              "enrollment"
+            ]
+          }
+        },
+        "result_count": 12,
+        "top_score": 0.7719,
+        "latency_ms": 2.78
+      },
+      {
+        "stage": "unfiltered",
+        "where": null,
+        "result_count": 12,
+        "top_score": 0.7719,
+        "latency_ms": 1.7
+      }
+    ],
+    "retrieval_rescued": [],
+    "scope_blocked": false,
+    "scope_reason": "",
+    "verification": {
+      "passed": true,
+      "valid_ids": [
+        "S1"
+      ],
+      "invalid_ids": [],
+      "cited_ids": [
+        "S1"
+      ],
+      "issues": [],
+      "page_mentions": [],
+      "section_mentions": [],
+      "document_mentions": []
+    },
+    "token_usage": {
+      "prompt_tokens": 761,
+      "completion_tokens": 24,
+      "total_tokens": 785
+    },
+    "timings": {
+      "filter_ms": 1.03,
+      "retrieval_ms": 855.17,
+      "generation_ms": 1407.41,
+      "verification_ms": 0.67,
+      "total_ms": 2278.15
+    },
+    "session_id": "battery-Q11",
+    "trace_id": "34b3e0f99211de75a41d4e475a7f4af3",
+    "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_34b3e0f99211de75a41d4e475a7f4af3.json",
+    "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/34b3e0f99211de75a41d4e475a7f4af3",
+    "model": "qwen3:4b-instruct",
+    "prompt_version": "campus-policy-rag-v1.0.0",
+    "repair_attempts": 0
+  }
+}

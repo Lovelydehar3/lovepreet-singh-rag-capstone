@@ -1,0 +1,192 @@
+{
+  "trace_id": "b7ee4729a110d863d4682833ac229b4f",
+  "session_id": "battery-Q10",
+  "tags": [
+    "extended",
+    "battery"
+  ],
+  "created_at_utc": "2026-12-14T04:54:53+00:00",
+  "app": {
+    "model": "qwen3:4b-instruct",
+    "embedding_model": "nomic-embed-text",
+    "prompt_version": "campus-policy-rag-v1.0.0"
+  },
+  "langfuse": {
+    "enabled": true,
+    "trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/b7ee4729a110d863d4682833ac229b4f",
+    "error": ""
+  },
+  "result": {
+    "question": "Which electives are offered in the Cybersecurity track?",
+    "answer": "The electives offered in the Cybersecurity track are CS460: Ethical Hacking and Penetration Testing and CS466: Network Security and Forensics [S3].",
+    "draft_answer": "The electives offered in the Cybersecurity track are CS460: Ethical Hacking and Penetration Testing and CS466: Network Security and Forensics [S3].",
+    "refusal": false,
+    "refusal_reason": "",
+    "citations": [
+      {
+        "source_id": "S3",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 5,
+        "section_path": "Undergraduate Program - B.Sc. in Computer Science > Electives by Track",
+        "section_leaf": "Electives by Track",
+        "snippet": "Software Engineering \u2022 CS425: Advanced Software Engineering \u2022 CS432: DevOps and Continuous Integration Artificial Intelligence \u2022 CS441: Machine Learning \u2022 CS445: Natural Language Processing Cybersecurity \u2022 CS460: Ethical Hacking and Penetration Testing \u2022 CS466: Network Security and Forensics",
+        "score": 0.6829,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      }
+    ],
+    "evidence": [
+      {
+        "source_id": "S1",
+        "chunk_id": "cs_catalog-0008",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 3,
+        "section_path": "Undergraduate Program - B.Sc. in Computer Science > CS271: Principles of Cybersecurity",
+        "section_leaf": "CS271: Principles of Cybersecurity",
+        "text": "\u2022 Description: | An introductory course to cybersecurity concepts. Examines secure cod- | ing, cryptography basics, network security, and ethical issues in cyberse- | curity. \u2022 Prerequisites: CS130 \u2022 Credit Hours: 3",
+        "score": 0.7169,
+        "distance": 0.2831,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      },
+      {
+        "source_id": "S2",
+        "chunk_id": "cs_catalog-0026",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 8,
+        "section_path": "Graduate Program - M.Sc./Ph.D. in Computer Science > CS542: Cybersecurity Principles",
+        "section_leaf": "CS542: Cybersecurity Principles",
+        "text": "\u2022 Description: Comprehensive survey of cybersecurity threats, defense mechanisms, cryptography, secure protocols, and regulatory frameworks. \u2022 Prerequisites: Undergraduate cybersecurity or equivalent \u2022 Credit Hours: 3",
+        "score": 0.7164,
+        "distance": 0.2836,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      },
+      {
+        "source_id": "S3",
+        "chunk_id": "cs_catalog-0017",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 5,
+        "section_path": "Undergraduate Program - B.Sc. in Computer Science > Electives by Track",
+        "section_leaf": "Electives by Track",
+        "text": "Software Engineering \u2022 CS425: Advanced Software Engineering \u2022 CS432: DevOps and Continuous Integration Artificial Intelligence \u2022 CS441: Machine Learning \u2022 CS445: Natural Language Processing Cybersecurity \u2022 CS460: Ethical Hacking and Penetration Testing \u2022 CS466: Network Security and Forensics",
+        "score": 0.6829,
+        "distance": 0.3171,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      },
+      {
+        "source_id": "S4",
+        "chunk_id": "cs_catalog-0000",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 1,
+        "section_path": "Undergraduate Program - B.Sc. in Computer Science > Tracks Offered",
+        "section_leaf": "Tracks Offered",
+        "text": "\u2022 Software Engineering | \u2022 Artificial Intelligence | \u2022 Cybersecurity",
+        "score": 0.6748,
+        "distance": 0.3252,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      },
+      {
+        "source_id": "S5",
+        "chunk_id": "cs_catalog-0020",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 6,
+        "section_path": "Undergraduate Program - B.Sc. in Computer Science > CS460: Ethical Hacking and Penetration Testing",
+        "section_leaf": "CS460: Ethical Hacking and Penetration Testing",
+        "text": "\u2022 Description: | Techniques and tools used in ethical hacking, penetration testing, vulner- | ability assessment, and incident reporting within legal and ethical frame- | works. \u2022 Prerequisites: CS271 \u2022 Credit Hours: 3",
+        "score": 0.6622,
+        "distance": 0.3378,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      }
+    ],
+    "filters": {
+      "categories": [
+        "programs"
+      ],
+      "doc_ids": [],
+      "sections": [],
+      "confidence": 0.0,
+      "method": "llm",
+      "rationale": "The question asks about electives in a specific track (Cybersecurity), which falls under academic programs, but no document explicitly names or covers this detail.",
+      "strict_sections": false
+    },
+    "filter_stage": "category",
+    "filter_relaxed": false,
+    "retrieval_top_score": 0.7169,
+    "retrieval_attempts": [
+      {
+        "stage": "category",
+        "where": {
+          "category": {
+            "$in": [
+              "programs"
+            ]
+          }
+        },
+        "result_count": 12,
+        "top_score": 0.7169,
+        "latency_ms": 2.89
+      },
+      {
+        "stage": "unfiltered",
+        "where": null,
+        "result_count": 12,
+        "top_score": 0.7169,
+        "latency_ms": 1.76
+      }
+    ],
+    "retrieval_rescued": [],
+    "scope_blocked": false,
+    "scope_reason": "",
+    "verification": {
+      "passed": true,
+      "valid_ids": [
+        "S3"
+      ],
+      "invalid_ids": [],
+      "cited_ids": [
+        "S3"
+      ],
+      "issues": [],
+      "page_mentions": [],
+      "section_mentions": [
+        "cs460: ethical hacking and penetration testing"
+      ],
+      "document_mentions": []
+    },
+    "token_usage": {
+      "prompt_tokens": 2035,
+      "completion_tokens": 107,
+      "total_tokens": 2142
+    },
+    "timings": {
+      "filter_ms": 13189.26,
+      "retrieval_ms": 811.78,
+      "generation_ms": 7801.75,
+      "verification_ms": 0.83,
+      "total_ms": 21816.52
+    },
+    "session_id": "battery-Q10",
+    "trace_id": "b7ee4729a110d863d4682833ac229b4f",
+    "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_b7ee4729a110d863d4682833ac229b4f.json",
+    "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/b7ee4729a110d863d4682833ac229b4f",
+    "model": "qwen3:4b-instruct",
+    "prompt_version": "campus-policy-rag-v1.0.0",
+    "repair_attempts": 0
+  }
+}

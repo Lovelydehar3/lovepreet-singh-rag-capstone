@@ -1,0 +1,196 @@
+{
+  "trace_id": "1ad313a1eb7b8db6e84393c1be0c77e8",
+  "session_id": "eval-final-summer1_adddrop",
+  "tags": [
+    "eval",
+    "final",
+    "calendar",
+    "deadlines"
+  ],
+  "created_at_utc": "2026-12-14T04:47:56+00:00",
+  "app": {
+    "model": "qwen3:4b-instruct",
+    "embedding_model": "nomic-embed-text",
+    "prompt_version": "campus-policy-rag-v1.0.0"
+  },
+  "langfuse": {
+    "enabled": true,
+    "trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/1ad313a1eb7b8db6e84393c1be0c77e8",
+    "error": ""
+  },
+  "result": {
+    "question": "What is the last day to add or drop a course in Summer Session I 2025?",
+    "answer": "The last day to add or drop a course in Summer Session I 2025 is May 29, 2025 [S2].",
+    "draft_answer": "The last day to add or drop a course in Summer Session I 2025 is May 29, 2025 [S2].",
+    "refusal": false,
+    "refusal_reason": "",
+    "citations": [
+      {
+        "source_id": "S2",
+        "doc_id": "academic_calendar",
+        "doc_title": "Cendara University Academic Calendar 2024-2025",
+        "filename": "academic_calendar.pdf",
+        "category": "academic_calendar",
+        "page": 2,
+        "section_path": "Summer Sessions 2025 > Session I",
+        "section_leaf": "Session I",
+        "snippet": "Session I Begins: May 27, 2025\n\nLast Day to Add/Drop Courses: May 29, 2025\n\nJuneteenth Holiday: June 19, 2025\n\nSession I Ends: June 27, 2025",
+        "score": 0.7563,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/academic_calendar.pdf"
+      }
+    ],
+    "evidence": [
+      {
+        "source_id": "S1",
+        "chunk_id": "academic_calendar-0005",
+        "doc_id": "academic_calendar",
+        "doc_title": "Cendara University Academic Calendar 2024-2025",
+        "filename": "academic_calendar.pdf",
+        "category": "academic_calendar",
+        "page": 2,
+        "section_path": "Summer Sessions 2025 > Session II",
+        "section_leaf": "Session II",
+        "text": "Session II Begins: July 1, 2025\n\nLast Day to Add/Drop Courses: July 3, 2025\n\nIndependence Day (Closed): July 4, 2025\n\nSession II Ends: July 30, 2025",
+        "score": 0.7617,
+        "distance": 0.2383,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/academic_calendar.pdf"
+      },
+      {
+        "source_id": "S2",
+        "chunk_id": "academic_calendar-0004",
+        "doc_id": "academic_calendar",
+        "doc_title": "Cendara University Academic Calendar 2024-2025",
+        "filename": "academic_calendar.pdf",
+        "category": "academic_calendar",
+        "page": 2,
+        "section_path": "Summer Sessions 2025 > Session I",
+        "section_leaf": "Session I",
+        "text": "Session I Begins: May 27, 2025\n\nLast Day to Add/Drop Courses: May 29, 2025\n\nJuneteenth Holiday: June 19, 2025\n\nSession I Ends: June 27, 2025",
+        "score": 0.7563,
+        "distance": 0.2437,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/academic_calendar.pdf"
+      },
+      {
+        "source_id": "S3",
+        "chunk_id": "academic_calendar-0001",
+        "doc_id": "academic_calendar",
+        "doc_title": "Cendara University Academic Calendar 2024-2025",
+        "filename": "academic_calendar.pdf",
+        "category": "academic_calendar",
+        "page": 1,
+        "section_path": "Fall Semester 2024",
+        "section_leaf": "Fall Semester 2024",
+        "text": "Online Course Registration: July 15 - August 11, 2024\n\nResidence Halls Open: August 19, 2024\n\nNew Student Orientation Begins: August 22, 2024\n\nFirst Day of Classes: August 26, 2024\n\nLast Day to Add/Drop Courses: September 2, 2024\n\nCensus Date (Official Enrollment Confirmation): September 23, 2024\n\nMidterm Break (No Classes): October 11 - 13, 2024\n\nMidterm Grades Due: October 17, 2024\n\nSpring 2025 Registration Opens: November 4, 2024\n\nLast Day to Withdraw from a Course: November 21, 2024\n\nThanksgiving Holiday (University Closed): November 28 - 29, 2024\n\nLast Day of Classes: December 6, 2024\n\nFinal Examinations: December 9 - 13, 2024\n\nEnd of Fall Semester / Residence Halls Close (5:00 PM): December 13, 2024\n\nFinal Grades Due (Faculty Submission Deadline): December 20, 2024",
+        "score": 0.6794,
+        "distance": 0.3206,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/academic_calendar.pdf"
+      },
+      {
+        "source_id": "S4",
+        "chunk_id": "enrollment_process-0009",
+        "doc_id": "enrollment_process",
+        "doc_title": "Cendara University Enrollment Procedures",
+        "filename": "enrollment_process.pdf",
+        "category": "enrollment",
+        "page": 3,
+        "section_path": "Schedule Changes: Add/Drop, Withdrawal, and Modification Procedures > 1. Add/Drop Period",
+        "section_leaf": "1. Add/Drop Period",
+        "text": "\u2022 Timeframe: - Add/drop is permitted through the second week of classes in standard semesters (see Academic Calendar for exact dates). \u2022 How to Add/Drop: - Log in to MyCendara and access \"Enrollment Management.\" - Search and add available courses, or drop current ones directly from your schedule. - Changes are reflected instantly; always confirm your updated course list.",
+        "score": 0.6726,
+        "distance": 0.3274,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/enrollment_process.pdf"
+      },
+      {
+        "source_id": "S5",
+        "chunk_id": "student_handbook-0007",
+        "doc_id": "student_handbook",
+        "doc_title": "Cendara University Student Handbook",
+        "filename": "student_handbook.pdf",
+        "category": "enrollment",
+        "page": 3,
+        "section_path": "Academic Policies > Course Registration and Withdrawal",
+        "section_leaf": "Course Registration and Withdrawal",
+        "text": "\u2022 Registration opens twice a year: May 10 for Fall, November 15 for Spring. \u2022 Add/Drop Period: First two weeks of the semester. \u2022 Withdrawal deadline: End of Week 10. W on transcript, no impact on GPA. \u2022 Late withdrawal requests require approval from the Dean of Students.",
+        "score": 0.672,
+        "distance": 0.328,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/student_handbook.pdf"
+      }
+    ],
+    "filters": {
+      "categories": [
+        "academic_calendar",
+        "enrollment"
+      ],
+      "doc_ids": [],
+      "sections": [],
+      "confidence": 0.69,
+      "method": "rules",
+      "rationale": "category keywords: academic_calendar, enrollment",
+      "strict_sections": false
+    },
+    "filter_stage": "category",
+    "filter_relaxed": false,
+    "retrieval_top_score": 0.7617,
+    "retrieval_attempts": [
+      {
+        "stage": "category",
+        "where": {
+          "category": {
+            "$in": [
+              "academic_calendar",
+              "enrollment"
+            ]
+          }
+        },
+        "result_count": 12,
+        "top_score": 0.7617,
+        "latency_ms": 4.38
+      },
+      {
+        "stage": "unfiltered",
+        "where": null,
+        "result_count": 12,
+        "top_score": 0.7617,
+        "latency_ms": 3.26
+      }
+    ],
+    "retrieval_rescued": [],
+    "scope_blocked": false,
+    "scope_reason": "",
+    "verification": {
+      "passed": true,
+      "valid_ids": [
+        "S2"
+      ],
+      "invalid_ids": [],
+      "cited_ids": [
+        "S2"
+      ],
+      "issues": [],
+      "page_mentions": [],
+      "section_mentions": [
+        "session i"
+      ],
+      "document_mentions": []
+    },
+    "token_usage": {
+      "prompt_tokens": 1070,
+      "completion_tokens": 34,
+      "total_tokens": 1104
+    },
+    "timings": {
+      "filter_ms": 2.02,
+      "retrieval_ms": 33.54,
+      "generation_ms": 2577.36,
+      "verification_ms": 0.64,
+      "total_ms": 2632.11
+    },
+    "session_id": "eval-final-summer1_adddrop",
+    "trace_id": "1ad313a1eb7b8db6e84393c1be0c77e8",
+    "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_1ad313a1eb7b8db6e84393c1be0c77e8.json",
+    "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/1ad313a1eb7b8db6e84393c1be0c77e8",
+    "model": "qwen3:4b-instruct",
+    "prompt_version": "campus-policy-rag-v1.0.0",
+    "repair_attempts": 0
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "trace_id": "eed1f37c17cdc14ad6380f87f721ac3a",
+  "session_id": "eval-final-spring_finals",
+  "tags": [
+    "eval",
+    "final",
+    "calendar",
+    "exams"
+  ],
+  "created_at_utc": "2026-12-14T04:47:53+00:00",
+  "app": {
+    "model": "qwen3:4b-instruct",
+    "embedding_model": "nomic-embed-text",
+    "prompt_version": "campus-policy-rag-v1.0.0"
+  },
+  "langfuse": {
+    "enabled": true,
+    "trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/eed1f37c17cdc14ad6380f87f721ac3a",
+    "error": ""
+  },
+  "result": {
+    "question": "When are the Spring 2025 final examinations?",
+    "answer": "The Spring 2025 final examinations are from May 2 to May 7, 2025 [S1].",
+    "draft_answer": "The Spring 2025 final examinations are from May 2 to May 7, 2025 [S1].",
+    "refusal": false,
+    "refusal_reason": "",
+    "citations": [
+      {
+        "source_id": "S1",
+        "doc_id": "academic_calendar",
+        "doc_title": "Cendara University Academic Calendar 2024-2025",
+        "filename": "academic_calendar.pdf",
+        "category": "academic_calendar",
+        "page": 2,
+        "section_path": "Spring Semester 2025",
+        "section_leaf": "Spring Semester 2025",
+        "snippet": "Residence Halls Reopen: January 6, 2025\n\nNew Student Orientation (Spring Entrants): January 7, 2025\n\nFirst Day of Classes: January 8, 2025\n\nLast Day to Add/Drop Courses: January 15, 2025\n\nLast Day to Apply for Spring 2025 Graduation: January 17, 2025\n\nCensus Date (Official Enrollment Confirmation): February 3, 2025\n\nPresident's Day (University Closed): February 17, 2025\n\nSpring Break (No Classes, University Offices Open March 17-19): March 17 - 21, 2025\n\nMidterm Grades Due: March 27, 2025\n\nSummer & Fall 2025 Registration Opens: April 11, 2025\n\nLast Day to Withdraw from a Course: April 17, 2025\n\nUndergraduate Research Symposium: April 24, 2025\n\nLast Day of Classes: April 30, 2025\n\nFinal Examinations: May 2 - 7, 2025\n\nSpring Semester Ends / Residence Halls Close (12:00 PM): May 8, 2025\n\nFinal Grades Due (Faculty Submission Deadline): May 14, 2025\n\nSpring Commencement Ceremony: May 17, 2025",
+        "score": 0.7334,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/academic_calendar.pdf"
+      }
+    ],
+    "evidence": [
+      {
+        "source_id": "S1",
+        "chunk_id": "academic_calendar-0003",
+        "doc_id": "academic_calendar",
+        "doc_title": "Cendara University Academic Calendar 2024-2025",
+        "filename": "academic_calendar.pdf",
+        "category": "academic_calendar",
+        "page": 2,
+        "section_path": "Spring Semester 2025",
+        "section_leaf": "Spring Semester 2025",
+        "text": "Residence Halls Reopen: January 6, 2025\n\nNew Student Orientation (Spring Entrants): January 7, 2025\n\nFirst Day of Classes: January 8, 2025\n\nLast Day to Add/Drop Courses: January 15, 2025\n\nLast Day to Apply for Spring 2025 Graduation: January 17, 2025\n\nCensus Date (Official Enrollment Confirmation): February 3, 2025\n\nPresident's Day (University Closed): February 17, 2025\n\nSpring Break (No Classes, University Offices Open March 17-19): March 17 - 21, 2025\n\nMidterm Grades Due: March 27, 2025\n\nSummer & Fall 2025 Registration Opens: April 11, 2025\n\nLast Day to Withdraw from a Course: April 17, 2025\n\nUndergraduate Research Symposium: April 24, 2025\n\nLast Day of Classes: April 30, 2025\n\nFinal Examinations: May 2 - 7, 2025\n\nSpring Semester Ends / Residence Halls Close (12:00 PM): May 8, 2025\n\nFinal Grades Due (Faculty Submission Deadline): May 14, 2025\n\nSpring Commencement Ceremony: May 17, 2025",
+        "score": 0.7334,
+        "distance": 0.3066,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/academic_calendar.pdf"
+      },
+      {
+        "source_id": "S2",
+        "chunk_id": "academic_calendar-0007",
+        "doc_id": "academic_calendar",
+        "doc_title": "Cendara University Academic Calendar 2024-2025",
+        "filename": "academic_calendar.pdf",
+        "category": "academic_calendar",
+        "page": 3,
+        "section_path": "Additional Key Academic Deadlines",
+        "section_leaf": "Additional Key Academic Deadlines",
+        "text": "\u2022 Transcript Request Deadline (Fall): December 18, 2024 | \u2022 Graduation Application Deadlines: | - Fall 2024: September 27, 2024 | - Spring 2025: January 17, 2025 | \u2022 Incomplete Grade Submission Deadline (Fall): January 13, 2025 | \u2022 Course Withdrawal Deadlines: | - Fall 2024: November 21, 2024 | - Spring 2025: April 17, 2025 | \u2022 Degree Conferral Dates: | - Fall 2024: December 20, 2024 | - Spring 2025: May 17, 2025",
+        "score": 0.6698,
+        "distance": 0.3302,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/academic_calendar.pdf"
+      },
+      {
+        "source_id": "S3",
+        "chunk_id": "academic_calendar-0001",
+        "doc_id": "academic_calendar",
+        "doc_title": "Cendara University Academic Calendar 2024-2025",
+        "filename": "academic_calendar.pdf",
+        "category": "academic_calendar",
+        "page": 1,
+        "section_path": "Fall Semester 2024",
+        "section_leaf": "Fall Semester 2024",
+        "text": "Online Course Registration: July 15 - August 11, 2024\n\nResidence Halls Open: August 19, 2024\n\nNew Student Orientation Begins: August 22, 2024\n\nFirst Day of Classes: August 26, 2024\n\nLast Day to Add/Drop Courses: September 2, 2024\n\nCensus Date (Official Enrollment Confirmation): September 23, 2024\n\nMidterm Break (No Classes): October 11 - 13, 2024\n\nMidterm Grades Due: October 17, 2024\n\nSpring 2025 Registration Opens: November 4, 2024\n\nLast Day to Withdraw from a Course: November 21, 2024\n\nThanksgiving Holiday (University Closed): November 28 - 29, 2024\n\nLast Day of Classes: December 6, 2024\n\nFinal Examinations: December 9 - 13, 2024\n\nEnd of Fall Semester / Residence Halls Close (5:00 PM): December 13, 2024\n\nFinal Grades Due (Faculty Submission Deadline): December 20, 2024",
+        "score": 0.6525,
+        "distance": 0.3475,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/academic_calendar.pdf"
+      },
+      {
+        "source_id": "S4",
+        "chunk_id": "entrance_exam_guidelines-0006",
+        "doc_id": "entrance_exam_guidelines",
+        "doc_title": "Cendara University Entrance Exam Information",
+        "filename": "entrance_exam_guidelines.pdf",
+        "category": "examinations",
+        "page": 2,
+        "section_path": "Exam Dates and Locations",
+        "section_leaf": "Exam Dates and Locations",
+        "text": "Exam Type Main Session 1 Main | Session 2 | Format | Location Science Aptitude Exam May 10, | 2024 | July 6, | 2024 | Paper- | based Beckett Hall | Testing Center | Mathematics | Proficiency Exam May 17, | 2024 | July 13, | 2024 | Computer- | based Pearson | Computer Lab A | Critical | Reasoning Essay May 24, | 2024 | July 20, | 2024 | Online | Remote | (proctored via Cendara) | Graduate Subject | Exams By appointment By appointment Varies | As per | department | guidelines Late registration and make-up testing may be available for documented emergencies-contact exams@cendara.edu for assistance.",
+        "score": 0.6448,
+        "distance": 0.3552,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/entrance_exxam_guidelines.pdf"
+      },
+      {
+        "source_id": "S5",
+        "chunk_id": "international_student_guide-0013",
+        "doc_id": "international_student_guide",
+        "doc_title": "Cendara University International Student Guide",
+        "filename": "international_student_guide.pdf",
+        "category": "international",
+        "page": 4,
+        "section_path": "3. Academic Expectations and Support > Important Dates (Fall 2024)",
+        "section_leaf": "Important Dates (Fall 2024)",
+        "text": "\u2022 Classes Begin: August 21 | \u2022 Last Day to Add/Drop: August 30 | \u2022 Midterm Exams: October 14-18 | \u2022 Thanksgiving Break: November 27-December 1 | \u2022 Final Exams: December 10-17",
+        "score": 0.6416,
+        "distance": 0.3584,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/international_student_guide.pdf"
+      }
+    ],
+    "filters": {
+      "categories": [],
+      "doc_ids": [],
+      "sections": [
+        "Spring Semester 2025"
+      ],
+      "confidence": 0.55,
+      "method": "rules",
+      "rationale": "section keywords: Spring Semester 2025",
+      "strict_sections": false
+    },
+    "filter_stage": "unfiltered",
+    "filter_relaxed": false,
+    "retrieval_top_score": 0.6934,
+    "retrieval_attempts": [
+      {
+        "stage": "unfiltered",
+        "where": null,
+        "result_count": 12,
+        "top_score": 0.6934,
+        "latency_ms": 3.74
+      }
+    ],
+    "retrieval_rescued": [],
+    "scope_blocked": false,
+    "scope_reason": "",
+    "verification": {
+      "passed": true,
+      "valid_ids": [
+        "S1"
+      ],
+      "invalid_ids": [],
+      "cited_ids": [
+        "S1"
+      ],
+      "issues": [],
+      "page_mentions": [],
+      "section_mentions": [],
+      "document_mentions": []
+    },
+    "token_usage": {
+      "prompt_tokens": 1516,
+      "completion_tokens": 29,
+      "total_tokens": 1545
+    },
+    "timings": {
+      "filter_ms": 0.73,
+      "retrieval_ms": 68.58,
+      "generation_ms": 2514.92,
+      "verification_ms": 1.07,
+      "total_ms": 2599.33
+    },
+    "session_id": "eval-final-spring_finals",
+    "trace_id": "eed1f37c17cdc14ad6380f87f721ac3a",
+    "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_eed1f37c17cdc14ad6380f87f721ac3a.json",
+    "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/eed1f37c17cdc14ad6380f87f721ac3a",
+    "model": "qwen3:4b-instruct",
+    "prompt_version": "campus-policy-rag-v1.0.0",
+    "repair_attempts": 0
+  }
+}

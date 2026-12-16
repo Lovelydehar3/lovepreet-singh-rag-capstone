@@ -1,0 +1,211 @@
+{
+  "trace_id": "6116441fb2fc59d04e6d79d223f1e3a0",
+  "session_id": "battery-Q37",
+  "tags": [
+    "extended",
+    "battery"
+  ],
+  "created_at_utc": "2026-12-14T04:58:40+00:00",
+  "app": {
+    "model": "qwen3:4b-instruct",
+    "embedding_model": "nomic-embed-text",
+    "prompt_version": "campus-policy-rag-v1.0.0"
+  },
+  "langfuse": {
+    "enabled": true,
+    "trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/6116441fb2fc59d04e6d79d223f1e3a0",
+    "error": ""
+  },
+  "result": {
+    "question": "What is the campus emergency phone number?",
+    "answer": "The campus emergency phone number is (473) 555-0111 [S2]. This number is listed under \"Emergency Contacts\" in the student handbook and is also associated with the Campus Safety Office in the Willows Student Center [S4].",
+    "draft_answer": "The campus emergency phone number is (473) 555-0111 [S2]. This number is listed under \"Emergency Contacts\" in the student handbook and is also associated with the Campus Safety Office in the Willows Student Center [S4].",
+    "refusal": false,
+    "refusal_reason": "",
+    "citations": [
+      {
+        "source_id": "S2",
+        "doc_id": "student_handbook",
+        "doc_title": "Cendara University Student Handbook",
+        "filename": "student_handbook.pdf",
+        "category": "safety",
+        "page": 6,
+        "section_path": "Safety & Security",
+        "section_leaf": "Safety & Security",
+        "snippet": "\u2022 Campus Safety Office: Located in Willows Student Center (open 24/7) \u2022 Emergency Contacts: (473) 555-0111 (emergency), (473) 555-0120 (non-emergency) \u2022 Safe Ride Program: Free rides from 6:00 PM to 2:00 AM daily \u2022 Blue Light Phones: 25 locations across campus for immediate assistance \u2022 Fire Drills & Emergency Procedures: Conducted each semester-see posted instructions. \u2022 Personal Property Tips: - Lock doors and bikes at all times. - Report suspicious activity. - Register laptops and valuables with Campus Safety.",
+        "score": 0.6567,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/student_handbook.pdf"
+      },
+      {
+        "source_id": "S4",
+        "doc_id": "student_handbook",
+        "doc_title": "Cendara University Student Handbook",
+        "filename": "student_handbook.pdf",
+        "category": "contacts",
+        "page": 7,
+        "section_path": "Important Contacts",
+        "section_leaf": "Important Contacts",
+        "snippet": "Office | Location | Phone | Email Health & Wellness | Arches Complex, | West End (473) | 555-0184 | healthcenter@cendara.edu Counseling Services | Willows Student | Center, 3rd Fl. (473) | 555-0135 | counseling@cendara.edu Campus Safety | Willows Student | Center, 1st Fl. (473) | 555-0111 | safety@cendara.edu Diversity, Equity & Inclusion Willows Student Center, 1st Fl. (473) | 555-0243 | odei@cendara.edu Library | Silverleaf Library, | Main Desk (473) | 555-0142 | library@cendara.edu IT Help Desk | Academic Complex, | Room 017 (473) | 555-0197 | helpdesk@cendara.edu For questions or updates to this handbook, please contact student.affairs@cendara.edu.",
+        "score": 0.6156,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/student_handbook.pdf"
+      }
+    ],
+    "evidence": [
+      {
+        "source_id": "S1",
+        "chunk_id": "international_student_guide-0021",
+        "doc_id": "international_student_guide",
+        "doc_title": "Cendara University International Student Guide",
+        "filename": "international_student_guide.pdf",
+        "category": "international",
+        "page": 6,
+        "section_path": "5. Health, Wellness, and Safety > Campus Safety",
+        "section_leaf": "Campus Safety",
+        "text": "For emergencies, dial 911 from any phone. Non-emergency Campus Security: (747) 229-6500",
+        "score": 0.7184,
+        "distance": 0.2816,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/international_student_guide.pdf"
+      },
+      {
+        "source_id": "S2",
+        "chunk_id": "student_handbook-0020",
+        "doc_id": "student_handbook",
+        "doc_title": "Cendara University Student Handbook",
+        "filename": "student_handbook.pdf",
+        "category": "safety",
+        "page": 6,
+        "section_path": "Safety & Security",
+        "section_leaf": "Safety & Security",
+        "text": "\u2022 Campus Safety Office: Located in Willows Student Center (open 24/7) \u2022 Emergency Contacts: (473) 555-0111 (emergency), (473) 555-0120 (non-emergency) \u2022 Safe Ride Program: Free rides from 6:00 PM to 2:00 AM daily \u2022 Blue Light Phones: 25 locations across campus for immediate assistance \u2022 Fire Drills & Emergency Procedures: Conducted each semester-see posted instructions. \u2022 Personal Property Tips: - Lock doors and bikes at all times. - Report suspicious activity. - Register laptops and valuables with Campus Safety.",
+        "score": 0.6567,
+        "distance": 0.3433,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/student_handbook.pdf"
+      },
+      {
+        "source_id": "S3",
+        "chunk_id": "student_handbook-0022",
+        "doc_id": "student_handbook",
+        "doc_title": "Cendara University Student Handbook",
+        "filename": "student_handbook.pdf",
+        "category": "contacts",
+        "page": 6,
+        "section_path": "Important Contacts",
+        "section_leaf": "Important Contacts",
+        "text": "Office | Location | Phone | Email Student Affairs | Willows Student | Center, 2nd Fl. (473) | 555-0150 | student.affairs@cendara.edu Academic Advising | Arches Complex, | Room 104 (473) | 555-0172 | advising@cendara.edu Residence Life | Birch Hall, Lobby | (473) | 555-0166 | reslife@cendara.edu",
+        "score": 0.6196,
+        "distance": 0.3804,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/student_handbook.pdf"
+      },
+      {
+        "source_id": "S4",
+        "chunk_id": "student_handbook-0023",
+        "doc_id": "student_handbook",
+        "doc_title": "Cendara University Student Handbook",
+        "filename": "student_handbook.pdf",
+        "category": "contacts",
+        "page": 7,
+        "section_path": "Important Contacts",
+        "section_leaf": "Important Contacts",
+        "text": "Office | Location | Phone | Email Health & Wellness | Arches Complex, | West End (473) | 555-0184 | healthcenter@cendara.edu Counseling Services | Willows Student | Center, 3rd Fl. (473) | 555-0135 | counseling@cendara.edu Campus Safety | Willows Student | Center, 1st Fl. (473) | 555-0111 | safety@cendara.edu Diversity, Equity & Inclusion Willows Student Center, 1st Fl. (473) | 555-0243 | odei@cendara.edu Library | Silverleaf Library, | Main Desk (473) | 555-0142 | library@cendara.edu IT Help Desk | Academic Complex, | Room 017 (473) | 555-0197 | helpdesk@cendara.edu For questions or updates to this handbook, please contact student.affairs@cendara.edu.",
+        "score": 0.6156,
+        "distance": 0.3844,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/student_handbook.pdf"
+      },
+      {
+        "source_id": "S5",
+        "chunk_id": "international_student_guide-0020",
+        "doc_id": "international_student_guide",
+        "doc_title": "Cendara University International Student Guide",
+        "filename": "international_student_guide.pdf",
+        "category": "international",
+        "page": 5,
+        "section_path": "5. Health, Wellness, and Safety > Campus Safety",
+        "section_leaf": "Campus Safety",
+        "text": "\u2022 24/7 Campus Security patrols and emergency call boxes throughout campus. \u2022 Night Owl free campus shuttle (operates 7:00 p.m.-2:00 a.m.). \u2022 Safety App: Cendara Guardian (real-time alerts and check-in).",
+        "score": 0.6101,
+        "distance": 0.3899,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/international_student_guide.pdf"
+      }
+    ],
+    "filters": {
+      "categories": [
+        "safety",
+        "contacts"
+      ],
+      "doc_ids": [],
+      "sections": [],
+      "confidence": 0.69,
+      "method": "rules",
+      "rationale": "category keywords: safety, contacts",
+      "strict_sections": false
+    },
+    "filter_stage": "unfiltered",
+    "filter_relaxed": true,
+    "retrieval_top_score": 0.7184,
+    "retrieval_attempts": [
+      {
+        "stage": "category",
+        "where": {
+          "category": {
+            "$in": [
+              "safety",
+              "contacts"
+            ]
+          }
+        },
+        "result_count": 3,
+        "top_score": 0.6567,
+        "latency_ms": 2.65
+      },
+      {
+        "stage": "unfiltered",
+        "where": null,
+        "result_count": 12,
+        "top_score": 0.7184,
+        "latency_ms": 2.17
+      }
+    ],
+    "retrieval_rescued": [],
+    "scope_blocked": false,
+    "scope_reason": "",
+    "verification": {
+      "passed": true,
+      "valid_ids": [
+        "S2",
+        "S4"
+      ],
+      "invalid_ids": [],
+      "cited_ids": [
+        "S2",
+        "S4"
+      ],
+      "issues": [],
+      "page_mentions": [],
+      "section_mentions": [
+        "campus safety"
+      ],
+      "document_mentions": [
+        "student_handbook"
+      ]
+    },
+    "token_usage": {
+      "prompt_tokens": 1051,
+      "completion_tokens": 57,
+      "total_tokens": 1108
+    },
+    "timings": {
+      "filter_ms": 0.73,
+      "retrieval_ms": 30.83,
+      "generation_ms": 3826.19,
+      "verification_ms": 1.3,
+      "total_ms": 3874.25
+    },
+    "session_id": "battery-Q37",
+    "trace_id": "6116441fb2fc59d04e6d79d223f1e3a0",
+    "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_6116441fb2fc59d04e6d79d223f1e3a0.json",
+    "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/6116441fb2fc59d04e6d79d223f1e3a0",
+    "model": "qwen3:4b-instruct",
+    "prompt_version": "campus-policy-rag-v1.0.0",
+    "repair_attempts": 0
+  }
+}

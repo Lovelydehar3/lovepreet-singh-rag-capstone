@@ -1,0 +1,201 @@
+{
+  "trace_id": "ba873ee61446254c7201c2817ed2b0c6",
+  "session_id": "battery-Q20",
+  "tags": [
+    "extended",
+    "battery"
+  ],
+  "created_at_utc": "2026-12-14T04:56:56+00:00",
+  "app": {
+    "model": "qwen3:4b-instruct",
+    "embedding_model": "nomic-embed-text",
+    "prompt_version": "campus-policy-rag-v1.0.0"
+  },
+  "langfuse": {
+    "enabled": true,
+    "trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/ba873ee61446254c7201c2817ed2b0c6",
+    "error": ""
+  },
+  "result": {
+    "question": "What are the value and GPA requirement of the Graduate Dean's Award?",
+    "answer": "The Graduate Dean's Award requires a minimum GPA of 3.85 for new graduate students [S2]. The value of the award is $5,000 to $9,000 per year, renewable up to two years [S2].",
+    "draft_answer": "The Graduate Dean's Award requires a minimum GPA of 3.85 for new graduate students [S2]. The value of the award is $5,000 to $9,000 per year, renewable up to two years [S2].",
+    "refusal": false,
+    "refusal_reason": "",
+    "citations": [
+      {
+        "source_id": "S2",
+        "doc_id": "financial_aid",
+        "doc_title": "Cendara University Financial Aid Guide",
+        "filename": "financial_aid.pdf",
+        "category": "financial_aid",
+        "page": 2,
+        "section_path": "2. Scholarships > 2.1 Merit Scholarships",
+        "section_leaf": "2.1 Merit Scholarships",
+        "snippet": "Scholarship | Name | Eligibility Value | per Year | Renewable | Special Criteria Presidential Scholarship Incoming first-year | undergraduates; top | 5% of applicants | (GPA \u22653.95, SAT \u2265 1450/ACT \u226533, or IB 40+) $18,000 | 4 | years Leadership & | community | contribution Cardinal | Scholar | Award All new | undergraduates with | strong academics | (GPA \u22653.6) $7,000 - $12,000 4 years Automatic consideration Graduate | Dean's | Award New graduate | students, | outstanding prior | GPA (\u22653.85) $5,000 - $9,000 Up to | 2 | years Department | recommendation | required Provost | Transfer | Award Transfer students (\u2265 | 30 credits, GPA \u2265 | 3.75) $6,000 | 2 | years",
+        "score": 0.6228,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/financial_aid.pdf"
+      }
+    ],
+    "evidence": [
+      {
+        "source_id": "S1",
+        "chunk_id": "student_handbook-0002",
+        "doc_id": "student_handbook",
+        "doc_title": "Cendara University Student Handbook",
+        "filename": "student_handbook.pdf",
+        "category": "academic_policies",
+        "page": 2,
+        "section_path": "Academic Policies > Academic Standards",
+        "section_leaf": "Academic Standards",
+        "text": "All students must maintain satisfactory academic progress, defined as a minimum cumulative GPA of 2.0 for undergraduates and 3.0 for graduate students, and complete at least 67% of attempted credits per semester.",
+        "score": 0.6469,
+        "distance": 0.3931,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/student_handbook.pdf"
+      },
+      {
+        "source_id": "S2",
+        "chunk_id": "financial_aid-0003",
+        "doc_id": "financial_aid",
+        "doc_title": "Cendara University Financial Aid Guide",
+        "filename": "financial_aid.pdf",
+        "category": "financial_aid",
+        "page": 2,
+        "section_path": "2. Scholarships > 2.1 Merit Scholarships",
+        "section_leaf": "2.1 Merit Scholarships",
+        "text": "Scholarship | Name | Eligibility Value | per Year | Renewable | Special Criteria Presidential Scholarship Incoming first-year | undergraduates; top | 5% of applicants | (GPA \u22653.95, SAT \u2265 1450/ACT \u226533, or IB 40+) $18,000 | 4 | years Leadership & | community | contribution Cardinal | Scholar | Award All new | undergraduates with | strong academics | (GPA \u22653.6) $7,000 - $12,000 4 years Automatic consideration Graduate | Dean's | Award New graduate | students, | outstanding prior | GPA (\u22653.85) $5,000 - $9,000 Up to | 2 | years Department | recommendation | required Provost | Transfer | Award Transfer students (\u2265 | 30 credits, GPA \u2265 | 3.75) $6,000 | 2 | years",
+        "score": 0.6228,
+        "distance": 0.3772,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/financial_aid.pdf"
+      },
+      {
+        "source_id": "S3",
+        "chunk_id": "fee_structure-0001",
+        "doc_id": "fee_structure",
+        "doc_title": "Cendara University Undergraduate and Graduate Fee Structure",
+        "filename": "fee_structure.pdf",
+        "category": "fees",
+        "page": 1,
+        "section_path": "1. Tuition",
+        "section_leaf": "1. Tuition",
+        "text": "Tuition varies by degree level and academic program. The following ranges represent annual full-time enrollment (24-30 credits undergraduate, 18-24 credits graduate): Program/Degree Tuition Range (Per Year) Bachelor of Arts/Science/Engineering | $24,000 - $29,000 | Bachelor of Business | Administration/Nursing $26,000 - $32,000 Bachelor of Education | $23,500 - $26,500 | Master of Arts/Science/Engineering | $13,500 - $18,200 | Master of Business | Administration/Public Health $17,800 - $21,400 Doctor of Philosophy (Ph.D.) | $16,500 - $23,000 | Graduate Certificate Programs | $9,800 - $12,500 (per certificate) \u2022 Part-Time Tuition: Calculated per credit hour, typically $900 - $1,200/credit (undergraduate); $1,050 - $1,500/credit (graduate) \u2022 International students: Add $2,000 - $5,000 annually for certain programs",
+        "score": 0.5945,
+        "distance": 0.4055,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/fee_structure.pdf"
+      },
+      {
+        "source_id": "S4",
+        "chunk_id": "student_handbook-0003",
+        "doc_id": "student_handbook",
+        "doc_title": "Cendara University Student Handbook",
+        "filename": "student_handbook.pdf",
+        "category": "academic_policies",
+        "page": 2,
+        "section_path": "Academic Policies > Grading System",
+        "section_leaf": "Grading System",
+        "text": "Cendara University uses the following grading scale: Grade | Percentage | GPA Points | Description A | 93-100% | 4.00 | Excellent | A- | 90-92% | 3.70 | B+ | 87-89% | 3.30 | Very Good | B | 83-86% | 3.00 | Good | B- | 80-82% | 2.70 | C+ | 77-79% | 2.30 | Satisfactory | C | 73-76% | 2.00 | C- | 70-72% | 1.70 | D | 60-69% | 1.00 | Marginal Pass | F | 0-59% | 0.00 | Fail",
+        "score": 0.5648,
+        "distance": 0.4352,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/student_handbook.pdf"
+      },
+      {
+        "source_id": "S5",
+        "chunk_id": "student_handbook-0006",
+        "doc_id": "student_handbook",
+        "doc_title": "Cendara University Student Handbook",
+        "filename": "student_handbook.pdf",
+        "category": "academic_policies",
+        "page": 3,
+        "section_path": "Academic Policies > Academic Integrity Policy",
+        "section_leaf": "Academic Integrity Policy",
+        "text": "\u2022 Plagiarism: All work must be original. Copying or paraphrasing without | citation is prohibited. | \u2022 Cheating: Using unauthorized materials during exams or assignments is | strictly forbidden. | \u2022 Collaboration: Only permitted when expressly authorized by the in- | structor. | \u2022 Consequences: Violations may result in a failing grade, formal warning, | suspension, or expulsion.",
+        "score": 0.5094,
+        "distance": 0.4906,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/student_handbook.pdf"
+      }
+    ],
+    "filters": {
+      "categories": [
+        "academic_policies"
+      ],
+      "doc_ids": [],
+      "sections": [
+        "Academic Standards"
+      ],
+      "confidence": 0.67,
+      "method": "rules",
+      "rationale": "category keywords: academic_policies; section keywords: Academic Standards",
+      "strict_sections": false
+    },
+    "filter_stage": "category",
+    "filter_relaxed": false,
+    "retrieval_top_score": 0.6069,
+    "retrieval_attempts": [
+      {
+        "stage": "category",
+        "where": {
+          "category": {
+            "$in": [
+              "academic_policies"
+            ]
+          }
+        },
+        "result_count": 6,
+        "top_score": 0.6069,
+        "latency_ms": 3.07
+      },
+      {
+        "stage": "unfiltered",
+        "where": null,
+        "result_count": 12,
+        "top_score": 0.6228,
+        "latency_ms": 2.81
+      }
+    ],
+    "retrieval_rescued": [
+      {
+        "chunk_id": "financial_aid-0003",
+        "score": 0.6228
+      },
+      {
+        "chunk_id": "fee_structure-0001",
+        "score": 0.5945
+      }
+    ],
+    "scope_blocked": false,
+    "scope_reason": "",
+    "verification": {
+      "passed": true,
+      "valid_ids": [
+        "S2"
+      ],
+      "invalid_ids": [],
+      "cited_ids": [
+        "S2"
+      ],
+      "issues": [],
+      "page_mentions": [],
+      "section_mentions": [],
+      "document_mentions": []
+    },
+    "token_usage": {
+      "prompt_tokens": 1296,
+      "completion_tokens": 55,
+      "total_tokens": 1351
+    },
+    "timings": {
+      "filter_ms": 0.87,
+      "retrieval_ms": 20.78,
+      "generation_ms": 3399.93,
+      "verification_ms": 1.09,
+      "total_ms": 3438.52
+    },
+    "session_id": "battery-Q20",
+    "trace_id": "ba873ee61446254c7201c2817ed2b0c6",
+    "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_ba873ee61446254c7201c2817ed2b0c6.json",
+    "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/ba873ee61446254c7201c2817ed2b0c6",
+    "model": "qwen3:4b-instruct",
+    "prompt_version": "campus-policy-rag-v1.0.0",
+    "repair_attempts": 0
+  }
+}

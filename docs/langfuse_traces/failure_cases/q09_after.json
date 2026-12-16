@@ -1,0 +1,192 @@
+{
+  "trace_id": "b9369db1624f533efa749206efb8171d",
+  "session_id": "battery-Q09",
+  "tags": [
+    "extended",
+    "battery"
+  ],
+  "created_at_utc": "2026-12-14T04:54:50+00:00",
+  "app": {
+    "model": "qwen3:4b-instruct",
+    "embedding_model": "nomic-embed-text",
+    "prompt_version": "campus-policy-rag-v1.0.0"
+  },
+  "langfuse": {
+    "enabled": true,
+    "trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/b9369db1624f533efa749206efb8171d",
+    "error": ""
+  },
+  "result": {
+    "question": "What is the prerequisite and credit hours for CS290 Database Systems?",
+    "answer": "The prerequisite for CS290 Database Systems is CS130, and it carries 3 credit hours [S1].",
+    "draft_answer": "The prerequisite for CS290 Database Systems is CS130, and it carries 3 credit hours [S1].",
+    "refusal": false,
+    "refusal_reason": "",
+    "citations": [
+      {
+        "source_id": "S1",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 3,
+        "section_path": "Undergraduate Program - B.Sc. in Computer Science > CS290: Database Systems",
+        "section_leaf": "CS290: Database Systems",
+        "snippet": "\u2022 Description: | Introduction to relational database design, SQL, normalization, trans- | actions, and database application development. | Includes hands-on lab | projects. \u2022 Prerequisites: CS130 \u2022 Credit Hours: 3",
+        "score": 0.7823,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      }
+    ],
+    "evidence": [
+      {
+        "source_id": "S1",
+        "chunk_id": "cs_catalog-0009",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 3,
+        "section_path": "Undergraduate Program - B.Sc. in Computer Science > CS290: Database Systems",
+        "section_leaf": "CS290: Database Systems",
+        "text": "\u2022 Description: | Introduction to relational database design, SQL, normalization, trans- | actions, and database application development. | Includes hands-on lab | projects. \u2022 Prerequisites: CS130 \u2022 Credit Hours: 3",
+        "score": 0.7823,
+        "distance": 0.2177,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      },
+      {
+        "source_id": "S2",
+        "chunk_id": "cs_catalog-0024",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 7,
+        "section_path": "Graduate Program - M.Sc./Ph.D. in Computer Science > CS515: Advanced Database Systems",
+        "section_leaf": "CS515: Advanced Database Systems",
+        "text": "\u2022 Description: Concepts in database theory, distributed databases, NoSQL, data warehousing, and big data management techniques. \u2022 Prerequisites: Undergraduate databases \u2022 Credit Hours: 3",
+        "score": 0.7569,
+        "distance": 0.2431,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      },
+      {
+        "source_id": "S3",
+        "chunk_id": "cs_catalog-0015",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 5,
+        "section_path": "Undergraduate Program - B.Sc. in Computer Science > CS395: Special Topics in Computer Science",
+        "section_leaf": "CS395: Special Topics in Computer Science",
+        "text": "\u2022 Prerequisites: Junior standing and instructor approval \u2022 Credit Hours: 3",
+        "score": 0.734,
+        "distance": 0.266,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      },
+      {
+        "source_id": "S4",
+        "chunk_id": "cs_catalog-0030",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 9,
+        "section_path": "Graduate Program - M.Sc./Ph.D. in Computer Science > CS570: Advanced Topics in Computer Vision",
+        "section_leaf": "CS570: Advanced Topics in Computer Vision",
+        "text": "\u2022 Prerequisites: CS510 or equivalent \u2022 Credit Hours: 3",
+        "score": 0.7314,
+        "distance": 0.2686,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      },
+      {
+        "source_id": "S5",
+        "chunk_id": "cs_catalog-0028",
+        "doc_id": "cs_catalog",
+        "doc_title": "Cendara University Department of Computer Science Catalog 2024-2025",
+        "filename": "dept_of_Computer_Science_Catalog.pdf",
+        "category": "programs",
+        "page": 8,
+        "section_path": "Graduate Program - M.Sc./Ph.D. in Computer Science > CS560: Distributed Systems",
+        "section_leaf": "CS560: Distributed Systems",
+        "text": "\u2022 Description: Study of distributed computing architectures, synchronization, fault tolerance, distributed storage, and cloud computing. \u2022 Prerequisites: Graduate standing \u2022 Credit Hours: 3",
+        "score": 0.7099,
+        "distance": 0.2901,
+        "source_url": "https://raw.githubusercontent.com/udayallu/RAG-Multi-Corpus/main/datasets/Cendara%20University/pdf/dept_of_Computer_Science_Catalog.pdf"
+      }
+    ],
+    "filters": {
+      "categories": [
+        "programs",
+        "enrollment"
+      ],
+      "doc_ids": [],
+      "sections": [],
+      "confidence": 0.69,
+      "method": "rules",
+      "rationale": "category keywords: programs, enrollment",
+      "strict_sections": false
+    },
+    "filter_stage": "category",
+    "filter_relaxed": false,
+    "retrieval_top_score": 0.7823,
+    "retrieval_attempts": [
+      {
+        "stage": "category",
+        "where": {
+          "category": {
+            "$in": [
+              "programs",
+              "enrollment"
+            ]
+          }
+        },
+        "result_count": 12,
+        "top_score": 0.7823,
+        "latency_ms": 4.58
+      },
+      {
+        "stage": "unfiltered",
+        "where": null,
+        "result_count": 12,
+        "top_score": 0.7823,
+        "latency_ms": 1.96
+      }
+    ],
+    "retrieval_rescued": [],
+    "scope_blocked": false,
+    "scope_reason": "",
+    "verification": {
+      "passed": true,
+      "valid_ids": [
+        "S1"
+      ],
+      "invalid_ids": [],
+      "cited_ids": [
+        "S1"
+      ],
+      "issues": [],
+      "page_mentions": [],
+      "section_mentions": [],
+      "document_mentions": []
+    },
+    "token_usage": {
+      "prompt_tokens": 739,
+      "completion_tokens": 27,
+      "total_tokens": 766
+    },
+    "timings": {
+      "filter_ms": 0.99,
+      "retrieval_ms": 21.86,
+      "generation_ms": 1516.03,
+      "verification_ms": 0.89,
+      "total_ms": 1553.4
+    },
+    "session_id": "battery-Q09",
+    "trace_id": "b9369db1624f533efa749206efb8171d",
+    "trace_path": "E:\\MINI Project\\campus-policy-rag-capstone\\logs\\traces\\trace_b9369db1624f533efa749206efb8171d.json",
+    "langfuse_trace_url": "https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/b9369db1624f533efa749206efb8171d",
+    "model": "qwen3:4b-instruct",
+    "prompt_version": "campus-policy-rag-v1.0.0",
+    "repair_attempts": 0
+  }
+}
