@@ -166,8 +166,8 @@ The 15 cases were enough to find real bugs but too easy to trust, so I wrote two
 
 | Set | Questions | PASS | PARTIAL | FAIL |
 | --- | --- | --- | --- | --- |
-| Battery (used while fixing) | 58 | 50 | 7 | 1 |
-| Holdout (never seen while fixing) | 32 | 27 | 4 | 1 |
+| Battery | 58 | 50 | 7 | 1 |
+| Holdout | 32 | 27 | 4 | 1 |
 
 The holdout number is the honest one for new questions. Details and every non-pass are in [`eval/extended/README.md`](eval/extended/README.md).
 
@@ -188,21 +188,15 @@ The holdout number is the honest one for new questions. Details and every non-pa
 
 ![Langfuse trace tree](docs/langfuse_traces/trace_tree1.png)
 
-**Additional trace tree**
-
-![Additional Langfuse trace tree](docs/langfuse_traces/trace_tree2.png)
-
 **Metadata filtering**
 
-![Metadata filtering](docs/langfuse_traces/metadata_filter1.png)
+![Metadata filter extraction output](docs/langfuse_traces/metadata_filter1.png)
 
-![Metadata filtering details](docs/langfuse_traces/metadata_filter2.png)
-
-**Retriever top-k results**
+**Retriever top-k results and generation context**
 
 ![Retriever top-k results](docs/langfuse_traces/retriever_topk1.png)
 
-![Retriever top-k details](docs/langfuse_traces/retriever_topk2.png)
+![Generation context with retrieved evidence](docs/langfuse_traces/retriever_topk2.png)
 
 **Session and tags**
 
@@ -212,7 +206,9 @@ The holdout number is the honest one for new questions. Details and every non-pa
 
 ![Latency and token usage](docs/langfuse_traces/latency_tokens1.png)
 
-![Latency and token details](docs/langfuse_traces/latency_tokens2.png)
+**Prompt Management**
+
+![Langfuse Prompt Management](docs/langfuse_traces/prompt_management1.png)
 
 **Dataset run and evaluation**
 
@@ -220,25 +216,9 @@ The holdout number is the honest one for new questions. Details and every non-pa
 
 ![Dataset items](docs/langfuse_traces/dataset_items1.png)
 
-![Dataset items](docs/langfuse_traces/dataset_items2.png)
-
-![Dataset items](docs/langfuse_traces/dataset_items3.png)
-
-![Dataset items](docs/langfuse_traces/dataset_items4.png)
-
-**Evaluation dashboard and scores**
-
-![Langfuse evaluation dashboard](docs/langfuse_traces/eval_dashboard1.png)
-
-![Evaluation scores](docs/langfuse_traces/eval_scores1.png)
-
-![Evaluation scores](docs/langfuse_traces/eval_scores2.png)
-
-![Evaluation scores](docs/langfuse_traces/eval_scores3.png)
-
-![Evaluation scores](docs/langfuse_traces/eval_scores4.png)
-
 ![Evaluation score summary](docs/langfuse_traces/eval_scores_summary1.png)
+
+![Trace-level scores](docs/langfuse_traces/eval_dashboard1.png)
 
 **Scope refusal**
 
