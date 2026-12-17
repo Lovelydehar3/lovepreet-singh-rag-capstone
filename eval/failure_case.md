@@ -1,9 +1,9 @@
 # Failure cases: what broke and how I fixed it
 
-I found seven real failures while building this project. For each one I give the question, what the system answered, the root cause, the fix and a before/after trace. Trace links use this prefix:
+I found seven real failures while building this project. For each one I give the question, what the system answered, the root cause, the fix and the relevant trace IDs. Trace links use this prefix:
 `https://cloud.langfuse.com/project/cmxhv9a150522ad0m81jt6oy5/traces/<id>`.
 
-The result files of the runs are kept in the repo (`eval/results/baseline.json`, `final_instruct.json`, `final.json`, `eval/extended/battery_results.json`). A local copy of every trace cited below is in `docs/langfuse_traces/failure_cases/`, named `<case>_before.json` and `<case>_after.json`, so the evidence does not depend on the cloud project.
+The result files of the runs are kept in the repo (`eval/results/baseline.json`, `final_instruct.json`, `final.json`, `eval/extended/battery_results.json`). A local copy of the retained traces cited below is in `docs/langfuse_traces/failure_cases/`. Where both a failing before-run and a passing after-run trace were retained, they are stored as `<case>_before.json` and `<case>_after.json` so the evidence does not depend on the cloud project (for `entrance_retake`, the failing single-case check was not retained, so `entrance_retake_before.json` holds the earlier baseline pass trace).
 
 ## Summary
 
@@ -39,7 +39,7 @@ Question: "How many retakes are allowed for an entrance exam?"
 - Fix: rewrote the repair prompt to output only the corrected answer, added `/no_think` to the prompts, and gave the repair path a larger output limit.
 - After: pass with the exact citation (`entrance_exam_guidelines.pdf` p3).
 
-Traces: baseline pass `1599eadc94f3485b84d46469633264e7`, final pass `86c40b90e7526412be4264f9e73e6529`. I did not keep the trace of the failing single-case check, only its description above.
+Traces: baseline pass `1599eadc94f3485b84d46469633264e7` (saved as `entrance_retake_before.json`), final pass `86c40b90e7526412be4264f9e73e6529` (`entrance_retake_after.json`). I did not keep a trace of the failing single-case check, only its description above.
 
 ## 3. spring_finals (a table row cut in half)
 
