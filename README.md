@@ -1,6 +1,7 @@
 # Campus Policy & Exam Rules Q&A
 
 **Author:** Lovepreet Singh · B.Tech CSE, Guru Nanak Dev Engineering College, Ludhiana (2023–2027) · Sabudh Foundation, Batch 17
+
 [GitHub](https://github.com/Lovelydehar3) | [LinkedIn](https://www.linkedin.com/in/lovepreet-singh-6200a8287)
 
 ## Track and topic
@@ -31,16 +32,16 @@ After parsing there are 54 pages and 180 chunks. The PDFs are my only ground tru
 
 ## How it works
 
-```
+```text
 question
-  -> scope guard      refuse other institutions, unrelated topics, prompt injection
-  -> filter extract   rules (and a small LLM fallback) choose document/category filters
-  -> retrieve         filtered Chroma search, relax the filter if it hides better evidence,
-                      rescue the best unfiltered chunks the filter missed
-  -> generate         the model answers only from the numbered evidence, with [S#] markers
-  -> verify           deterministic citation check
-  -> repair (once)    ask the model to fix only the citations, then verify again
-  -> finalize         answer + citation cards built from chunk metadata, or a refusal
+   -> scope guard      refuse other institutions, unrelated topics, prompt injection
+   -> filter extract   rules (and a small LLM fallback) choose document/category filters
+   -> retrieve         filtered Chroma search, relax the filter if it hides better evidence,
+                       rescue the best unfiltered chunks the filter missed
+   -> generate         the model answers only from the numbered evidence, with [S#] markers
+   -> verify           deterministic citation check
+   -> repair (once)    ask the model to fix only the citations, then verify again
+   -> finalize         answer + citation cards built from chunk metadata, or a refusal
 ```
 
 Choices I made on purpose:
@@ -57,25 +58,29 @@ More detail is in [`docs/architecture.md`](docs/architecture.md).
 
 The app answers from the PDFs and shows the exact source, a local trace and a Langfuse trace link for every question.
 
-![Streamlit app with corpus stats and a GPA answer](docs/screenshots/streamlit-ui-overview.png)
+![Streamlit app overview](docs/screenshots/app_overview1.png)
 
-![Citation card with token diagnostics and trace links](docs/screenshots/citation-card-and-trace-links.png)
+![Course prerequisite answer with citation](docs/screenshots/app_citation1.png)
 
-![Refusal for a question about another university](docs/screenshots/out-of-scope-refusal.png)
+![Citation card and trace links](docs/screenshots/app_citation2.png)
+
+![Student Affairs answer](docs/screenshots/app_student_affairs1.png)
+
+![Out-of-scope refusal](docs/screenshots/app_refusal1.png)
 
 ## One-command run (Windows PowerShell)
 
 Install Python 3.11-3.13 and Ollama first, and keep Ollama running. Then from the repo root:
 
 ```powershell
-ollama pull qwen3:4b-instruct; ollama pull nomic-embed-text; python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -e ".[dev]"; copy .env.example .env; .\.venv\Scripts\python.exe -m src.rag.ingest --reset; .\.venv\Scripts\streamlit.exe run src/app.py
+ollama pull qwen3:4b-instruct; ollama pull nomic-embed-text; python -m venv .venv; .\\.venv\\Scripts\\python.exe -m pip install -e ".[dev]"; copy .env.example .env; .\\.venv\\Scripts\\python.exe -m src.rag.ingest --reset; .\\.venv\\Scripts\\streamlit.exe run src/app.py
 ```
 
 This pulls both models, installs the dependencies, builds the Chroma index from `data/raw/pdf` and starts the Streamlit app.
 
 For Langfuse tracing, put these in `.env` (free Hobby project):
 
-```
+```text
 LANGFUSE_ENABLED=true
 LANGFUSE_PUBLIC_KEY=...
 LANGFUSE_SECRET_KEY=...
@@ -107,7 +112,7 @@ Other commands:
 
 ## Repository layout
 
-```
+```text
 README.md, .env.example, pyproject.toml, LICENSE
 config/                corpus.yaml (documents, categories), scope.yaml (refusal guard)
 data/raw/pdf/          the 9 source PDFs
@@ -176,10 +181,70 @@ The holdout number is the honest one for new questions. Details and every non-pa
 | Trace tree, latency and token usage, dataset run, eval dashboard | `docs/langfuse_traces/` (screenshots and exported JSON) |
 | Pass rates | `eval/results/final.md`, `eval/results/langfuse_final.md` |
 | Failure -> fix with before/after trace IDs | `eval/failure_case.md` |
-[Langfuse trace tree](docs/langfuse_traces/trace_tree.png)
-[Latency and token usage](docs/langfuse_traces/latency_tokens.png)
-[Dataset run, 15 cases](docs/langfuse_traces/dataset_run.png)
-[Langfuse scores](docs/langfuse_traces/eval_dashboard.png)
+
+### Langfuse screenshots
+
+**Trace tree**
+
+![Langfuse trace tree](docs/langfuse_traces/trace_tree1.png)
+
+**Additional trace tree**
+
+![Additional Langfuse trace tree](docs/langfuse_traces/trace_tree2.png)
+
+**Metadata filtering**
+
+![Metadata filtering](docs/langfuse_traces/metadata_filter1.png)
+
+![Metadata filtering details](docs/langfuse_traces/metadata_filter2.png)
+
+**Retriever top-k results**
+
+![Retriever top-k results](docs/langfuse_traces/retriever_topk1.png)
+
+![Retriever top-k details](docs/langfuse_traces/retriever_topk2.png)
+
+**Session and tags**
+
+![Langfuse session and tags](docs/langfuse_traces/trace_session_tags1.png)
+
+**Latency and token usage**
+
+![Latency and token usage](docs/langfuse_traces/latency_tokens1.png)
+
+![Latency and token details](docs/langfuse_traces/latency_tokens2.png)
+
+**Dataset run and evaluation**
+
+![Langfuse dataset run](docs/langfuse_traces/dataset_run1.png)
+
+![Dataset items](docs/langfuse_traces/dataset_items1.png)
+
+![Dataset items](docs/langfuse_traces/dataset_items2.png)
+
+![Dataset items](docs/langfuse_traces/dataset_items3.png)
+
+![Dataset items](docs/langfuse_traces/dataset_items4.png)
+
+**Evaluation dashboard and scores**
+
+![Langfuse evaluation dashboard](docs/langfuse_traces/eval_dashboard1.png)
+
+![Evaluation scores](docs/langfuse_traces/eval_scores1.png)
+
+![Evaluation scores](docs/langfuse_traces/eval_scores2.png)
+
+![Evaluation scores](docs/langfuse_traces/eval_scores3.png)
+
+![Evaluation scores](docs/langfuse_traces/eval_scores4.png)
+
+![Evaluation score summary](docs/langfuse_traces/eval_scores_summary1.png)
+
+**Scope refusal**
+
+![Scope refusal trace](docs/langfuse_traces/scope_refusal_trace1.png)
+
+![Scope refusal details](docs/langfuse_traces/scope_refusal_details1.png)
 
 Every question gets a `session_id` and tags. The trace shows the scope check, the filter decision, the retriever span with the top-k chunks and scores, the generation, the verification, token counts and latency of each step. Chunks added by the global rescue are listed in the trace metadata.
 
