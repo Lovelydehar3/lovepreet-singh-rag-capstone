@@ -1,6 +1,6 @@
 # Campus Policy & Exam Rules Q&A
 
-**Author:** Lovepreet Singh · B.Tech CSE, Guru Nanak Dev Engineering College, Ludhiana (2023–2027) · Sabudh Foundation, Batch 17
+**Author:** Lovepreet Singh · B.Tech CSE (2023–2027) · Sabudh Foundation, Batch 17
 
 [GitHub](https://github.com/Lovelydehar3) | [LinkedIn](https://www.linkedin.com/in/lovepreet-singh-6200a8287)
 
@@ -14,7 +14,7 @@
 | Ollama model | `qwen3:4b-instruct` (4B Qwen3), `num_ctx=8192` |
 | Embeddings | `nomic-embed-text` through `OllamaEmbeddings` |
 | Observability | Langfuse `CallbackHandler`, `session_id`, tags, Prompt Management, Datasets |
-| Demo video (10 min) | [Google Drive link](PASTE-DRIVE-LINK-HERE) |
+| Demo video (10 min) | [Google Drive link](https://drive.google.com/file/d/1HraMNFxT0Mv5Se0Z6U6x8JY6PvxeQzOD/view?usp=sharing) |
 
 I also ran the same 15 evaluation cases on plain `qwen3:4b` (15/15, about 73 s per question on my laptop). The instruct variant gave the same score about nine times faster, so I use it as the default. You can switch back by setting `OLLAMA_MODEL=qwen3:4b` in `.env`.
 

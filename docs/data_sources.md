@@ -27,7 +27,7 @@ counts, sha256, source URLs).
 
 - Cendara University is a **fictional institution** in a synthetic public
   dataset. The documents are for an academic RAG demonstration and are not
-  official GNDEC policy.
+  official policy of any real institution.
 - Upstream CSV/Markdown files for the same dataset contain facts that
   conflict with the PDFs. They are deliberately **not** used as ground
   truth; the PDFs carry real PDF page numbers and headings.

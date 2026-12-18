@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "generated_at_utc": "2026-12-15T13:42:33+00:00",
   "dataset": "RAG-Multi-Corpus / Cendara University (synthetic)",
-  "dataset_disclosure": "Cendara University is a fictional institution in a public synthetic dataset. These documents are for an academic RAG demonstration and are not official GNDEC policy.",
+  "dataset_disclosure": "Cendara University is a fictional institution in a public synthetic dataset. These documents are synthetic materials for an academic RAG demonstration and do not represent official policy of any real institution.",
   "academic_year": "2024-2025",
   "source_repo": "https://github.com/udayallu/RAG-Multi-Corpus",
   "source_license": "MIT",

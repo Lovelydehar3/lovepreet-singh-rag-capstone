@@ -104,7 +104,7 @@ def build_manifest(config: dict, force: bool, verify_only: bool) -> dict:
         "dataset_disclosure": (
             "Cendara University is a fictional institution in a public synthetic "
             "dataset. These documents are for an academic RAG demonstration and "
-            "are not official GNDEC policy."
+            "do not represent official policy of any real institution."
         ),
         "academic_year": config["academic_year"],
         "source_repo": config["source_repo"],

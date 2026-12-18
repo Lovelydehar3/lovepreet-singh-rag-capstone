@@ -7,8 +7,6 @@
 # Matching is case-insensitive and uses word boundaries.
 
 blocked_entities:
-  - "GNDEC"
-  - "Guru Nanak Dev Engineering College"
   - "IIT"
   - "NIT"
   - "MIT"
